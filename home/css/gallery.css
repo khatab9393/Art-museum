@@ -1,0 +1,106 @@
+/* Collection pages only: Gallery, Art, Paintings, Statues and the page of one artwork.
+   Colours come from style.css */
+
+/* ---------- Full-screen wall ---------- */
+.wall-page { overflow: hidden; background: var(--wall); }
+.wall-page .wall { position: fixed; inset: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wall-page .wall.is-dragging { cursor: grabbing; }
+.wall-art { background: var(--plaster); }
+.wall-statues { background: var(--fresco); }
+.wall-plane { position: absolute; inset: 0; transition: transform .5s var(--ease); }
+.wall.is-dragging .wall-plane { transform: scale(.94); }
+
+/* ---------- Pictures on the wall ---------- */
+.tile { position: absolute; left: 0; top: 0; color: var(--ink); text-decoration: none; will-change: transform; -webkit-user-drag: none; }
+.tile img { width: 100%; object-fit: cover; background: var(--wall-dark); transition: transform .6s var(--ease); }
+.tile:hover img, .tile:focus-visible img { transform: translateY(-6px); }
+.tile strong, .tile span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+.tile strong { margin-top: 12px; font-size: .95rem; }
+.tile span { font-size: var(--text-sm); color: var(--ink-soft); }
+/* Paintings hang in a gold frame */
+.is-paintings img { padding: 9px; background: #fff; border: 5px solid var(--gold); box-shadow: 0 0 0 1px var(--chocolate), 0 18px 34px -14px rgba(58, 36, 23, .55); }
+/* Statues stand in a rounded niche */
+.is-statues img { border-radius: 110px 110px 6px 6px; box-shadow: 0 22px 34px -20px rgba(58, 36, 23, .7); }
+/* Prints, drawings and objects sit on white paper */
+.is-art img { padding: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 28px -16px rgba(58, 36, 23, .45); }
+
+/* ---------- Big page name ---------- */
+.wall-title { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; margin: 0; font-size: clamp(4rem, 19vw, 19rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; pointer-events: none; opacity: 0; }
+
+/* ---------- Header and footer: there, but out of sight ----------
+   They slide in when the mouse touches the top or the bottom edge,
+   or when someone reaches them with the Tab key. */
+.wall-page .site-header { position: fixed; inset: 0 0 auto; transform: translateY(-100%); }
+.wall-page .site-footer { position: fixed; inset: auto 0 0; z-index: 45; padding-block: var(--space-4); transform: translateY(100%); transition: transform .5s var(--ease); max-height: 80vh; overflow-y: auto; }
+.wall-page.show-header .site-header, .wall-page .site-header:focus-within,
+.wall-page.show-footer .site-footer, .wall-page .site-footer:focus-within { transform: none; }
+
+/* ---------- Bar at the bottom ---------- */
+.wall-bar { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 40; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; background: var(--chocolate); color: var(--cream); border-radius: 30px; box-shadow: 0 18px 40px -14px rgba(58, 36, 23, .7); }
+.wall-tabs, .wall-tools { display: flex; gap: 2px; }
+.wall-tools { padding-left: 6px; border-left: 1px solid rgba(251, 241, 227, .25); }
+.wall-bar a, .wall-bar button { display: grid; place-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius); background: transparent; color: inherit; font: 600 .95rem var(--font-body); text-decoration: none; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
+.wall-bar a:hover, .wall-bar button:hover { background: rgba(251, 241, 227, .16); }
+.wall-bar a[aria-current="page"] { background: var(--caramel); color: var(--chocolate); }
+.wall-bar :focus-visible { outline-color: var(--caramel); }
+
+/* ---------- Search window ---------- */
+.finder { width: min(1040px, 94vw); max-width: none; height: 88vh; max-height: none; padding: clamp(18px, 3vw, 36px); border: 0; border-radius: 24px; background: var(--plaster); color: var(--ink); overscroll-behavior: contain; }
+.finder::backdrop { background: rgba(58, 36, 23, .7); }
+.finder-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.finder-top h2 { margin: 0; }
+.finder #finder-count { margin: var(--space-3) 0; color: var(--ink-soft); }
+
+/* ---------- Search results and "more to see" ---------- */
+.results, .more-row, .art-list { list-style: none; margin: 0; padding: 0; }
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: var(--space-4); }
+.card { display: block; color: var(--ink); text-decoration: none; }
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-box); transition: transform .7s var(--ease); }
+.card:hover img { transform: translateY(-5px); }
+.card strong { display: block; margin-top: var(--space-2); line-height: 1.3; }
+.card span { font-size: var(--text-sm); color: var(--ink-soft); }
+
+/* ---------- One artwork ---------- */
+.artwork { padding-block: var(--space-5) var(--space-6); }
+.artwork-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(var(--space-4), 5vw, var(--space-6)); align-items: start; }
+.artwork-main { margin: 0; padding: clamp(8px, 1.2vw, 18px); background: #fff; border: 5px solid var(--frame-edge); box-shadow: 0 30px 60px -24px rgba(58, 36, 23, .5); justify-self: center; }
+.artwork-main img { width: auto; max-height: 82vh; }
+.artwork h1 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 4.2rem); font-weight: 800; }
+.artwork-by { font-size: var(--text-lg); color: var(--ink-soft); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin: var(--space-4) 0; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.facts dt { font-size: var(--text-sm); color: var(--ink-soft); }
+.facts dd { margin: 0; font-weight: 600; line-height: 1.4; }
+.artwork-credit { font-size: var(--text-sm); color: var(--ink-soft); }
+.artwork h2 { margin-top: var(--space-6); }
+.close-ups { columns: 2; column-gap: var(--space-3); }
+.close-ups img { width: 100%; margin-bottom: var(--space-3); border-radius: var(--radius-box); }
+.artwork-steps { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); }
+.more-art { padding-bottom: var(--space-6); }
+.more-row { display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 8px var(--space-3); }
+.more-row li { flex: 0 0 min(200px, 44vw); scroll-snap-align: start; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 800px) { .artwork-top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .wall-bar { flex-direction: column; gap: 4px; border-radius: 26px; }
+  .wall-tools { padding: 4px 0 0; border: 0; border-top: 1px solid rgba(251, 241, 227, .25); }
+  .wall-tools button { flex: 1; }
+  .wall-bar a, .wall-bar button { padding: 0 14px; }
+  .is-statues img { border-radius: 70px 70px 6px 6px; }
+}
+@media (max-width: 520px) { .close-ups { columns: 1; } .results { grid-template-columns: 1fr 1fr; gap: var(--space-3); } }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .wall-title { animation: title-show 1.7s ease both; }
+  @keyframes title-show { 0% { opacity: 0; transform: translateY(40px); } 25%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.12); } }
+  /* Pictures appear from the middle outwards */
+  .tile { animation: tile-in 1s var(--ease) both; animation-delay: calc(.95s + var(--wait, 0ms)); }
+  @keyframes tile-in { from { opacity: 0; scale: .7; } }
+  .wall-bar { animation: bar-in .8s var(--ease) 1.2s both; }
+  @keyframes bar-in { from { opacity: 0; translate: 0 30px; } }
+  .finder[open] { animation: rise-in .5s var(--ease) both; }
+  .artwork-text > * { animation: rise-in .7s var(--ease) both; }
+  /* The picture you click grows into the picture on its own page */
+  ::view-transition-group(artwork) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+}

@@ -39,7 +39,9 @@
       return '<span class="word" aria-hidden="true"><span>' + word + "</span></span>";
     }).join(" ");
 
-    var intro = gsap.timeline({ defaults: { ease: ease } });
+    /* Wait until the museum name has gone */
+    var opening = document.querySelector(".opening");
+    var intro = gsap.timeline({ defaults: { ease: ease }, delay: opening ? 1.6 : 0 });
     intro
       .from(".hero h1 .word > span", { yPercent: 110, duration: 1.2, stagger: 0.045 })
       .from(".hero-intro", { y: 24, opacity: 0, duration: 1 }, "-=0.9")

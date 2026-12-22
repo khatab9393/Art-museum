@@ -1,0 +1,98 @@
+/* Home page only. Colours come from style.css */
+
+/* ---------- Museum name, shown each time Home opens ---------- */
+.opening { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--wall); color: var(--ink); pointer-events: none; animation: opening-away .6s ease 1.5s forwards; }
+.opening span { font-size: clamp(7rem, 32vw, 32rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; animation: name-show 1.8s ease both; }
+/* The same motion as the page names in the Collection */
+@keyframes name-show { 0% { opacity: 0; transform: translateY(40px); } 25%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.12); } }
+@keyframes opening-away { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Hero: pictures that circle around the headline ---------- */
+.hero { min-height: max(600px, min(calc(100vh - var(--header-h)), 940px)); padding-block: 0; }
+.hero::before { content: none; }
+.hero-grid { display: block; }
+/* The text lets the mouse through, so you can drag anywhere. The buttons still work. */
+.hero-text { position: relative; z-index: 2; max-width: 660px; margin-inline: auto; text-align: center; pointer-events: none; }
+.hero-text a { pointer-events: auto; }
+.hero-grid h1 { font-size: clamp(2.3rem, 1rem + min(3.3vw, 5.4vh), 4.4rem); margin-bottom: var(--space-3); }
+.hero .hero-intro { margin: 0 auto var(--space-4); max-width: 38ch; }
+.hero .btn-row { justify-content: center; }
+.orbit { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.orbit.is-dragging { cursor: grabbing; }
+.orbit a { position: absolute; left: 50%; top: 50%; display: block; will-change: transform; -webkit-user-drag: none; }
+.ring { position: absolute; left: 50%; top: 50%; border: 1.5px solid rgba(58, 36, 23, .28); border-radius: 50%; pointer-events: none; }
+.orbit img { width: 100%; height: 100%; object-fit: cover; transition: scale .4s var(--ease); }
+.orbit a:hover img, .orbit a:focus-visible img { scale: 1.12; }
+
+/* Frames, the same as on the Collection walls */
+.frame-paintings { padding: 4px; background: #fff; border: 3px solid var(--gold); box-shadow: 0 0 0 1px var(--chocolate), 0 14px 26px -10px rgba(58, 36, 23, .55); }
+.frame-statues { overflow: hidden; border-radius: 60px 60px 5px 5px; box-shadow: 0 16px 26px -12px rgba(58, 36, 23, .7); }
+.frame-art { padding: 7px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 24px -12px rgba(58, 36, 23, .5); }
+
+/* ---------- From the collection: three rows ---------- */
+.from-collection { overflow: clip; }
+.lane { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); padding-block: clamp(20px, 2.6vw, 36px); border-top: 1px solid var(--line); }
+.lane-right { flex-direction: row-reverse; }
+.lane-name { flex: 0 0 33%; color: var(--ink); text-decoration: none; }
+.lane-right .lane-name { text-align: right; }
+.lane-name b { display: block; font-size: clamp(3rem, 5.7vw, 5rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; transition: letter-spacing .7s var(--ease), color .4s ease; }
+.lane-name span { display: inline-block; margin-top: 10px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.lane-name:hover b, .lane-name:focus-visible b { letter-spacing: -.02em; color: var(--accent); }
+/* Each picture takes space by its shape, so all pictures in a row are equally tall */
+.lane-work { flex: var(--shape) 1 0; color: var(--ink-soft); text-decoration: none; font-size: var(--text-sm); }
+.lane-work img { width: 100%; aspect-ratio: var(--shape); object-fit: cover; transition: translate .6s var(--ease); }
+.lane-work:hover img, .lane-work:focus-visible img { translate: 0 -6px; }
+.lane-work span { display: block; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Plan your visit: four squares ---------- */
+.visit-section { background: var(--wall); }
+.visit-squares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(var(--space-3), 2.6vw, var(--space-5)); padding-bottom: 44px; }
+.visit-squares li:nth-child(even) { translate: 0 44px; }
+.visit-squares a { display: block; color: var(--ink); text-decoration: none; }
+.square { position: relative; display: block; aspect-ratio: 1; padding: 11px; background: #fff; border: 6px solid var(--gold); box-shadow: 0 0 0 1px var(--chocolate), 0 24px 44px -18px rgba(58, 36, 23, .6); transition: transform .6s var(--ease); }
+.visit-squares a:hover .square { transform: translateY(-6px); }
+.square-inside { position: relative; display: block; height: 100%; overflow: hidden; container-type: inline-size; }
+.square img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+/* The cover with the big name. It clears to show the picture, and returns under the mouse. */
+.square-name { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(160deg, #F7E1BE, var(--caramel)); color: var(--chocolate); opacity: 0; transition: opacity .45s ease; }
+.square-name b { font-size: calc(100cqi / var(--chars) * 1.5); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.visit-squares strong { display: block; margin-top: var(--space-3); font-size: var(--h3); line-height: 1.2; letter-spacing: -.015em; }
+.visit-squares small { display: block; margin-top: 4px; font-size: 1rem; line-height: 1.45; color: var(--ink-soft); }
+.visit-squares a:hover .square-name, .visit-squares a:focus-visible .square-name { opacity: 1; }
+
+@media (max-width: 1000px) { .visit-squares { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); } }
+@media (max-width: 860px) {
+  .lane, .lane-right { flex-flow: row wrap; }
+  .lane-name { flex-basis: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .lane-right .lane-name { flex-direction: row-reverse; }
+  .hero { min-height: 800px; padding-block: 0; }
+  .hero-text { max-width: 560px; }
+}
+@media (max-width: 480px) {
+  .visit-squares { gap: var(--space-4) var(--space-3); padding-bottom: 28px; }
+  .visit-squares li:nth-child(even) { translate: 0 28px; }
+  .square { padding: 6px; border-width: 4px; }
+  .visit-squares strong { font-size: 1.1rem; }
+  .visit-squares small { font-size: .92rem; }
+}
+
+/* ---------- Motion of the squares ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Rows of the collection: from the left, from the right, from the left */
+  .lane { --from: -1; }
+  .lane-right { --from: 1; }
+  .lane.is-waiting > * { opacity: 0; transform: translateX(calc(var(--from) * 70vw)) rotate(calc(var(--from) * 5deg)); }
+  .lane > * { transition: transform 1.3s var(--ease), opacity .6s ease; transition-delay: calc(var(--n, 0) * 110ms); }
+  /* Before a square is reached, its cover hides the picture */
+  .will-play .square-name { opacity: 1; }
+  .will-play .square-name b { opacity: 0; }
+  /* Reached: the name rises, waits, grows away, and the picture appears */
+  .is-playing .square-name { animation: cover-away 2.1s ease var(--d) both; }
+  .is-playing .square-name b { animation: name-show 1.8s ease var(--d) both; }
+  @keyframes cover-away { 0%, 78% { opacity: 1; } 100% { opacity: 0; } }
+  /* Mouse or Tab key: the name rises again and stays */
+  .is-done a:hover .square-name b, .is-done a:focus-visible .square-name b { animation: name-rise .6s var(--ease) both; }
+  @keyframes name-rise { from { opacity: 0; transform: translateY(40px); } }
+}
+/* Visitors who turned motion off see the name without movement */
+@media (prefers-reduced-motion: reduce) { .opening span { animation: none; } }

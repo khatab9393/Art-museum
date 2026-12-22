@@ -10,8 +10,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+  <!-- Museum name, shown each time Home opens -->
+  <div class="opening" aria-hidden="true"><span>Arté</span></div>
+
   <!-- Skip link -->
   <a class="skip-link" href="#main">Skip to content</a>
   <!-- Header -->
@@ -72,6 +76,8 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero">
+      <!-- Circling pictures: filled in by js/home.js -->
+      <div class="orbit" id="orbit" role="group" aria-label="Pictures from the collection"></div>
       <div class="wrap hero-grid">
         <div class="hero-text">
           <h1>Paintings, sculpture and a few vintage cars, under one roof</h1>
@@ -81,12 +87,6 @@
             <a class="btn btn-quiet" href="hours-prices.html">Plan your visit</a>
           </div>
         </div>
-        <figure class="hero-art">
-          <div class="hero-art-frame">
-            <img src="images/cypriot-statue.jpg" width="900" height="1193" alt="Ancient limestone statue of a standing woman in a long plain robe, with a headdress and layered necklaces, holding a flower to her chest">
-          </div>
-          <figcaption class="art-credit">Limestone statue of a woman, Cyprus, early 6th century BCE. Photo: The Met, Open Access</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -98,33 +98,57 @@
       </div>
     </nav>
 
-    <!-- From the collection -->
-    <section class="section collection-wall">
+    <!-- From the collection: three rows that slide in from the sides (js/home.js) -->
+    <section class="section from-collection">
       <div class="wrap">
         <div class="section-head">
           <h2>From the collection</h2>
-          <p>Clay figures from ancient Cyprus, and a Ford that still has its running boards.</p>
+          <p>Three rooms, and a few works from each.</p>
         </div>
-        <ul class="wall-row" data-reveal-stagger>
-          <li><a href="statues.html"><figure class="hang"><div class="frame"><img src="images/cypriot-warriors.jpg" width="700" height="678" loading="lazy" alt="Two terracotta warriors from ancient Cyprus in tall pointed helmets, one holding a round shield, standing on a shared base"></div><figcaption class="wall-label"><strong>Terracotta warriors</strong><span>Cyprus, 6th century BCE</span><span class="art-credit">Photo: The Met, Open Access</span></figcaption></figure></a></li>
-          <li><a href="statues.html"><figure class="hang"><div class="frame"><img src="images/cypriot-shrine.jpg" width="600" height="750" loading="lazy" alt="Terracotta model of a small shrine from ancient Cyprus, with a figure inside its arched opening"></div><figcaption class="wall-label"><strong>Model of a shrine</strong><span>Cyprus, about 600 to 480 BCE</span><span class="art-credit">Photo: The Met, Open Access</span></figcaption></figure></a></li>
-          <li><a href="statues.html"><figure class="hang"><div class="frame"><img src="images/cypriot-figurines.jpg" width="900" height="715" loading="lazy" alt="Five pale clay figurines of women from ancient Cyprus with bird-like faces and large earrings, standing side by side"></div><figcaption class="wall-label"><strong>Bird-faced figurines</strong><span>Cyprus, Late Bronze Age</span><span class="art-credit">Photo: The Met, Open Access</span></figcaption></figure></a></li>
-          <li><a href="cars.html"><figure class="hang"><div class="frame"><img src="images/ford-model-t.jpg" width="800" height="652" loading="lazy" alt="Black and white photo of a 1926 Ford Model T roadster with its folding top up"></div><figcaption class="wall-label"><strong>Ford Model T roadster</strong><span>United States, 1926</span><span class="art-credit">Photo: Smithsonian, CC0</span></figcaption></figure></a></li>
-        </ul>
+        <div class="lane">
+          <a class="lane-name" href="paintings.html"><b>Paintings</b><span>See all 67</span></a>
+          <a class="lane-work" href="artwork.html?id=437980" style="--shape:0.792;--n:1"><img class="frame-paintings" src="images/art/437980/small.webp" alt="" loading="lazy"><span>Cypresses</span></a>
+          <a class="lane-work" href="artwork.html?id=436947" style="--shape:1.328;--n:2"><img class="frame-paintings" src="images/art/436947/small.webp" alt="" loading="lazy"><span>Boating</span></a>
+          <a class="lane-work" href="artwork.html?id=436575" style="--shape:0.878;--n:3"><img class="frame-paintings" src="images/art/436575/small.webp" alt="" loading="lazy"><span>Toledo</span></a>
+        </div>
+        <div class="lane lane-right">
+          <a class="lane-name" href="statues.html"><b>Statues</b><span>See all 19</span></a>
+          <a class="lane-work" href="artwork.html?id=322609" style="--shape:0.582;--n:1"><img class="frame-statues" src="images/art/322609/small.webp" alt="" loading="lazy"><span>Lamassu</span></a>
+          <a class="lane-work" href="artwork.html?id=204812" style="--shape:0.750;--n:2"><img class="frame-statues" src="images/art/204812/small.webp" alt="" loading="lazy"><span>Ugolino</span></a>
+          <a class="lane-work" href="artwork.html?id=255408" style="--shape:0.750;--n:3"><img class="frame-statues" src="images/art/255408/small.webp" alt="" loading="lazy"><span>Veiled Dancer</span></a>
+          <a class="lane-work" href="artwork.html?id=11999" style="--shape:0.800;--n:4"><img class="frame-statues" src="images/art/11999/small.webp" alt="" loading="lazy"><span>Diana</span></a>
+        </div>
+        <div class="lane">
+          <a class="lane-name" href="art.html"><b>Art</b><span>See all 18</span></a>
+          <a class="lane-work" href="artwork.html?id=36461" style="--shape:0.699;--n:1"><img class="frame-art" src="images/art/36461/small.webp" alt="" loading="lazy"><span>Sudden Shower</span></a>
+          <a class="lane-work" href="artwork.html?id=24671" style="--shape:0.750;--n:2"><img class="frame-art" src="images/art/24671/small.webp" alt="" loading="lazy"><span>Armor of Henry II</span></a>
+          <a class="lane-work" href="artwork.html?id=449533" style="--shape:1.239;--n:3"><img class="frame-art" src="images/art/449533/small.webp" alt="" loading="lazy"><span>Tughra</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- Plan your visit -->
-    <section class="section">
+    <!-- Plan your visit: the name in each square plays when you reach it (js/home.js) -->
+    <section class="section visit-section">
       <div class="wrap">
         <div class="section-head"><h2>Plan your visit</h2></div>
-        <div class="visit-layout">
-          <figure class="visit-art" data-reveal>
-            <img src="images/cypriot-statue.jpg" width="900" height="1193" loading="lazy" alt="Close view of the limestone statue's face, headdress and beaded necklaces">
-            <figcaption class="art-credit">From Cyprus, about 2,600 years old. Photo: The Met, Open Access</figcaption>
-          </figure>
-          <ul class="visit-links" data-reveal-stagger><li><a href="hours-prices.html"><strong>Opening hours &amp; prices</strong><span>When we're open and what a ticket costs.</span></a></li><li><a href="exhibitions.html"><strong>Exhibitions</strong><span>What's on now, with online booking.</span></a></li><li><a href="rules.html"><strong>Museum rules</strong><span>What to know before you walk in.</span></a></li><li><a href="contact.html"><strong>Contact</strong><span>Questions, school groups and directions.</span></a></li></ul>
-        </div>
+        <ul class="visit-squares">
+          <li style="--d:0ms"><a href="hours-prices.html">
+            <span class="square"><span class="square-inside"><img src="images/art/437881/1.webp" alt="" loading="lazy" style="--focus:50% 30%"><span class="square-name" aria-hidden="true"><b style="--chars:6">Hours</b></span></span></span>
+            <strong>Opening hours &amp; prices</strong><small>When we're open and what a ticket costs.</small>
+          </a></li>
+          <li style="--d:160ms"><a href="exhibitions.html">
+            <span class="square"><span class="square-inside"><img src="images/art/437654/1.webp" alt="" loading="lazy" style="--focus:50% 50%"><span class="square-name" aria-hidden="true"><b style="--chars:11">Exhibitions</b></span></span></span>
+            <strong>Exhibitions</strong><small>What's on now, with online booking.</small>
+          </a></li>
+          <li style="--d:320ms"><a href="rules.html">
+            <span class="square"><span class="square-inside"><img src="images/art/438817/1.webp" alt="" loading="lazy" style="--focus:50% 60%"><span class="square-name" aria-hidden="true"><b style="--chars:6">Rules</b></span></span></span>
+            <strong>Museum rules</strong><small>What to know before you walk in.</small>
+          </a></li>
+          <li style="--d:480ms"><a href="contact.html">
+            <span class="square"><span class="square-inside"><img src="images/art/436322/1.webp" alt="" loading="lazy" style="--focus:50% 35%"><span class="square-name" aria-hidden="true"><b style="--chars:7">Contact</b></span></span></span>
+            <strong>Contact</strong><small>Questions, school groups and directions.</small>
+          </a></li>
+        </ul>
       </div>
     </section>
 
@@ -204,5 +228,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
+  <script src="js/gallery-data.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
