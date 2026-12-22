@@ -1,0 +1,27 @@
+{
+  "name": "met-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A bilingual (Turkish/English) digital gallery of 100 open access masterpieces from The Met.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "artworks": "node scripts/build-artworks.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "vite build && node tests/browser/run.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "fuse.js": "^7.5.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.34.0",
+    "vite": "^8.4.4"
+  }
+}
