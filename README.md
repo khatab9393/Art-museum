@@ -8,7 +8,7 @@ Visitors can look through the museum's collection, read about its artists and hi
 
 The site has 20 pages in 5 groups:
 
-1. Start here: Home, Log in, About us, FAQ
+1. Start here: Home, Sign up, About us, FAQ
 2. Visit: Contact, Exhibitions, Gift shop, Opening hours and prices
 3. Artists and history: Artists, Biography, History, Meet our team
 4. Collection: Art, Paintings, Statues, Gallery

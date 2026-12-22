@@ -103,28 +103,94 @@
   band.addEventListener("pointerleave", function () { autoSpeed = reduce ? 0 : 0.6; });
 })();
 
-/* Log in: form checks */
+/* Account: saved in this browser only (the site has no server) */
+var arteAccount = {
+  key: "arte-user",
+  get: function () {
+    try { return JSON.parse(localStorage.getItem(this.key)); } catch (e) { return null; }
+  },
+  set: function (user) {
+    try { localStorage.setItem(this.key, JSON.stringify(user)); } catch (e) {}
+  },
+  clear: function () {
+    try { localStorage.removeItem(this.key); } catch (e) {}
+  }
+};
+
+/* Header: show who is signed in */
 (function () {
-  var form = document.getElementById("login-form");
+  var user = arteAccount.get();
+  if (!user) return;
+  var label = user.guest ? "Guest" : "Hi, " + user.name.split(" ")[0];
+  document.querySelectorAll(".btn-login").forEach(function (btn) {
+    btn.textContent = label;
+    btn.classList.add("is-user");
+    btn.title = user.guest ? "Browsing as a guest" : "Signed in as " + user.email;
+  });
+})();
+
+/* Sign up: form checks, guest mode */
+(function () {
+  var form = document.getElementById("signup-form");
   if (!form) return;
+  var name = document.getElementById("name");
   var email = document.getElementById("email");
   var password = document.getElementById("password");
-  var status = document.getElementById("login-status");
+  var confirm = document.getElementById("confirm");
+  var terms = document.getElementById("terms");
+  var news = document.getElementById("news");
+  var status = document.getElementById("signup-status");
   var showBtn = document.querySelector(".show-password");
+  var strength = document.querySelector(".strength");
+  var submit = form.querySelector(".signup-submit");
+  var submitText = submit.querySelector(".signup-submit-text");
+  var guestBtn = document.getElementById("guest-btn");
+  var signedIn = document.getElementById("signed-in");
+  var signedInText = document.getElementById("signed-in-text");
+  var signOut = document.getElementById("sign-out");
+  var guestParts = [document.querySelector(".or-divider"), guestBtn, document.querySelector(".guest-note")];
+
+  function showSignedIn(user) {
+    signedInText.textContent = user.guest
+      ? "You're looking around as a guest. Make an account below any time to book tickets."
+      : "You're signed in as " + user.name + " (" + user.email + ")." + (user.news ? " You get our museum news." : "");
+    signedIn.hidden = false;
+    guestParts.forEach(function (el) { el.hidden = true; });
+    if (!user.guest) form.hidden = true;
+    signOut.textContent = user.guest ? "Leave guest mode" : "Sign out";
+  }
+
+  var existing = arteAccount.get();
+  if (existing) showSignedIn(existing);
+
+  signOut.addEventListener("click", function () {
+    arteAccount.clear();
+    location.reload();
+  });
 
   showBtn.addEventListener("click", function () {
     var hidden = password.type === "password";
-    password.type = hidden ? "text" : "password";
+    password.type = confirm.type = hidden ? "text" : "password";
     showBtn.textContent = hidden ? "Hide" : "Show";
     showBtn.setAttribute("aria-pressed", hidden ? "true" : "false");
   });
 
-  var submit = form.querySelector(".login-submit");
-  var submitText = submit ? submit.querySelector(".login-submit-text") : null;
+  function score(value) {
+    if (!value) return 0;
+    var points = 0;
+    if (value.length >= 8) points++;
+    if (/\d|[^A-Za-z0-9]/.test(value)) points++;
+    if (value.length >= 12 && /[a-z]/.test(value) && /[A-Z]/.test(value)) points++;
+    return Math.max(1, points);
+  }
+  password.addEventListener("input", function () {
+    strength.dataset.level = score(password.value);
+    if (password.getAttribute("aria-invalid") === "true") checkPassword();
+    if (confirm.value && confirm.getAttribute("aria-invalid") === "true") checkConfirm();
+  });
 
   function setError(input, message) {
-    var box = document.getElementById(input.id + "-error");
-    box.textContent = message;
+    document.getElementById(input.id + "-error").textContent = message;
     input.setAttribute("aria-invalid", message ? "true" : "false");
     if (message) {
       input.classList.remove("shake");
@@ -133,6 +199,12 @@
     }
   }
 
+  function checkName() {
+    var value = name.value.trim();
+    if (!value) { setError(name, "Enter your name."); return false; }
+    if (value.length < 2) { setError(name, "Your name needs at least 2 letters."); return false; }
+    setError(name, ""); return true;
+  }
   function checkEmail() {
     var value = email.value.trim();
     if (!value) { setError(email, "Enter your email address."); return false; }
@@ -140,25 +212,55 @@
     setError(email, ""); return true;
   }
   function checkPassword() {
-    if (!password.value) { setError(password, "Enter your password."); return false; }
-    if (password.value.length < 8) { setError(password, "Your password has at least 8 characters."); return false; }
+    var value = password.value;
+    if (!value) { setError(password, "Choose a password."); return false; }
+    if (value.length < 8) { setError(password, "Use at least 8 characters."); return false; }
+    if (!/\d|[^A-Za-z0-9]/.test(value)) { setError(password, "Add a number or a symbol."); return false; }
     setError(password, ""); return true;
   }
+  function checkConfirm() {
+    if (!confirm.value) { setError(confirm, "Type your password again."); return false; }
+    if (confirm.value !== password.value) { setError(confirm, "The passwords don't match."); return false; }
+    setError(confirm, ""); return true;
+  }
+  function checkTerms() {
+    setError(terms, terms.checked ? "" : "Please agree to the museum rules.");
+    return terms.checked;
+  }
 
-  email.addEventListener("blur", function () { if (email.getAttribute("aria-invalid") === "true") checkEmail(); });
-  password.addEventListener("blur", function () { if (password.getAttribute("aria-invalid") === "true") checkPassword(); });
+  var checks = [[name, checkName], [email, checkEmail], [password, checkPassword], [confirm, checkConfirm]];
+  checks.forEach(function (pair) {
+    pair[0].addEventListener("blur", function () { if (pair[0].value) pair[1](); });
+    pair[0].addEventListener("input", function () { if (pair[0].getAttribute("aria-invalid") === "true") pair[1](); });
+  });
+  terms.addEventListener("change", function () { if (terms.getAttribute("aria-invalid") === "true") checkTerms(); });
+
+  function goHome() { setTimeout(function () { location.href = "index.html"; }, 1400); }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     status.textContent = "";
-    if (submit && submitText) { submit.classList.remove("is-done"); submitText.textContent = "Log in"; }
-    var okEmail = checkEmail();
-    var okPassword = checkPassword();
-    if (!okEmail) { email.focus(); return; }
-    if (!okPassword) { password.focus(); return; }
-    status.textContent = "You're logged in as " + email.value.trim() + ".";
-    password.value = "";
-    if (submit && submitText) { submit.classList.add("is-done"); submitText.textContent = "Logged in"; }
+    var results = [checkName(), checkEmail(), checkPassword(), checkConfirm(), checkTerms()];
+    var fields = [name, email, password, confirm, terms];
+    var firstBad = results.indexOf(false);
+    if (firstBad !== -1) { fields[firstBad].focus(); return; }
+
+    var user = { name: name.value.trim(), email: email.value.trim(), news: news.checked, joined: new Date().toISOString() };
+    arteAccount.set(user);
+    password.value = confirm.value = "";
+    strength.dataset.level = 0;
+    submit.classList.add("is-done");
+    submit.disabled = true;
+    submitText.textContent = "Account created";
+    status.textContent = "Welcome, " + user.name.split(" ")[0] + "!" + (user.news ? " We'll send museum news to " + user.email + "." : "") + " Taking you to the museum…";
+    goHome();
+  });
+
+  guestBtn.addEventListener("click", function () {
+    arteAccount.set({ guest: true });
+    guestBtn.disabled = true;
+    guestBtn.textContent = "Entering as guest…";
+    goHome();
   });
 })();
 
