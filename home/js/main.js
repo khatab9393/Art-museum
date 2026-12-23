@@ -5,16 +5,68 @@
   if (!toggle || !menu) return;
   var closeBtn = menu.querySelector(".menu-close");
 
+  /* Pictures for each room: id, width and height, all from js/gallery-data.js.
+     The size keeps the right space free before a picture has loaded. */
+  var PICTURES = [
+    [[436535, 1280, 1002], [435868, 1280, 1032], [436947, 1280, 964], [437980, 1030, 1300]],
+    [[437654, 1280, 844], [435844, 1280, 1006], [435888, 1280, 1206], [436038, 908, 1300]],
+    [[436532, 1029, 1300], [437397, 1087, 1300], [437869, 1109, 1300], [436819, 964, 1300]],
+    [[45434, 1280, 861], [196439, 950, 1300], [36490, 1280, 864], [318622, 964, 1300]],
+    [[436528, 1280, 1015], [435882, 1280, 1028], [436575, 1141, 1300], [435683, 1280, 775]]
+  ];
+  function addPictures() {
+    menu.querySelectorAll(".room").forEach(function (room, i) {
+      if (!PICTURES[i] || room.querySelector(".room-strip")) return;
+      var once = PICTURES[i].map(function (p) { return '<img src="images/art/' + p[0] + '/small.webp" width="' + p[1] + '" height="' + p[2] + '" alt="" decoding="async">'; }).join("");
+      var strip = document.createElement("div");
+      strip.className = "room-strip";
+      strip.setAttribute("aria-hidden", "true");
+      strip.innerHTML = '<div class="room-track">' + once + once + "</div>";
+      room.append(strip);
+    });
+  }
+
+  /* Get the pictures ready just before they are needed: when the mouse or a finger
+     reaches a menu button, or a moment after the page has loaded. */
+  function prepare() {
+    addPictures();
+    menu.querySelectorAll(".room-strip img").forEach(function (img) { if (img.decode) img.decode().catch(function () {}); });
+  }
+  ["pointerover", "focusin"].forEach(function (type) { toggle.addEventListener(type, prepare, { once: true }); });
+  window.addEventListener("load", function () { setTimeout(prepare, 2500); });
+
+  /* The scrollbar goes away while the menu is open. This fills its place, so the page doesn't jump. */
+  function holdPage(on) {
+    var bar = window.innerWidth - document.documentElement.clientWidth;
+    if (on) document.body.style.paddingRight = bar ? bar + "px" : "";
+    document.body.classList.toggle("menu-open", on);
+    if (!on) document.body.style.paddingRight = "";
+  }
+
+  var closing = 0, covering = 0;
   function openMenu() {
+    clearTimeout(closing);
+    menu.classList.remove("is-closing");
+    addPictures();
+    if (!document.body.classList.contains("menu-open")) holdPage(true);
     menu.hidden = false;
+    /* Once the menu covers everything, the page behind it is not drawn at all */
+    covering = setTimeout(function () { document.body.classList.add("menu-covers"); }, 1300);
     toggle.setAttribute("aria-expanded", "true");
-    document.body.classList.add("menu-open");
     closeBtn.focus();
   }
   function closeMenu() {
-    menu.hidden = true;
+    /* Let the rooms slide out first, then hide the menu */
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    clearTimeout(covering);
+    document.body.classList.remove("menu-covers");
+    menu.classList.add("is-closing");
+    closing = setTimeout(function () {
+      menu.hidden = true;
+      menu.classList.remove("is-closing");
+      holdPage(false);
+    }, calm ? 0 : 430);
     toggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("menu-open");
     toggle.focus();
   }
 
@@ -22,7 +74,7 @@
   closeBtn.addEventListener("click", closeMenu);
 
   document.addEventListener("keydown", function (e) {
-    if (menu.hidden) return;
+    if (menu.hidden || menu.classList.contains("is-closing")) return;
     if (e.key === "Escape") closeMenu();
     if (e.key === "Tab") {
       var items = menu.querySelectorAll("a, button");
@@ -61,6 +113,8 @@
   }
 
   function frame() {
+    /* Rests while the menu covers it */
+    if (document.body.classList.contains("menu-open")) { requestAnimationFrame(frame); return; }
     if (!dragging) {
       velocity += (-autoSpeed - velocity) * 0.04;
       x += velocity;

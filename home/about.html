@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
   <!-- Skip link -->
@@ -35,7 +37,6 @@
   <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="All pages" hidden>
     <div class="wrap">
       <div class="site-menu-top">
-        <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
         <button class="menu-close" type="button">Close</button>
       </div>
       <div class="floor-plan">
@@ -70,87 +71,75 @@
 
   <!-- Main content -->
   <main id="main">
-    <!-- Page title -->
-    <section class="about-head">
+    <!-- Title, with three strips of moving pictures beside it (js/about.js) -->
+    <section class="about-hero">
       <div class="wrap">
-        <p class="breadcrumb"><a href="index.html">Home</a> / About us</p>
-        <h1>About the museum</h1>
-        <p class="about-lead">A home for paintings, sculpture, botanical art and more, open to everyone who wants to look closely.</p>
-      </div>
-    </section>
-
-    <!-- What we do -->
-    <section class="section">
-      <div class="wrap about-story">
-        <h2>What we do</h2>
-        <div>
-          <p class="read-reveal">We collect, care for and show works of art, and we help people enjoy them. Our galleries move from paintings and sculpture to a few less expected rooms: botanical drawings, vintage cars, and pictures of castles and historic buildings.</p>
-          <p>Each work has a small label beside it with its title, maker, date and material, so you can read as much or as little as you like. Exhibitions change through the year, and some can be booked online. The rest of the museum is open to walk around at your own pace.</p>
+        <div class="about-title">
+          <h1 aria-label="About the museum"><span class="up"><span>About</span></span> <span class="up"><span>the</span></span> <span class="up"><span>museum</span></span></h1>
+          <p>A home for paintings, sculpture, botanical art and more, open to everyone who wants to look closely.</p>
         </div>
       </div>
+      <div class="strips" aria-hidden="true">
+        <div class="strip"><div class="strip-track"><img class="frame-paintings" src="images/art/437980/small.webp" width="1030" height="1300" alt=""><img class="frame-statues" src="images/art/255408/small.webp" width="975" height="1300" alt=""><img class="frame-art" src="images/art/45434/small.webp" width="1280" height="861" alt=""><img class="frame-paintings" src="images/art/435844/small.webp" width="1280" height="1006" alt=""></div></div>
+        <div class="strip"><div class="strip-track"><img class="frame-paintings" src="images/art/436819/small.webp" width="964" height="1300" alt=""><img class="frame-statues" src="images/art/204812/small.webp" width="975" height="1300" alt=""><img class="frame-paintings" src="images/art/436947/small.webp" width="1280" height="964" alt=""><img class="frame-art" src="images/art/24671/small.webp" width="975" height="1300" alt=""></div></div>
+        <div class="strip"><div class="strip-track"><img class="frame-paintings" src="images/art/436528/small.webp" width="1280" height="1015" alt=""><img class="frame-art" src="images/art/337497/small.webp" width="959" height="1300" alt=""><img class="frame-statues" src="images/art/253370/small.webp" width="873" height="1300" alt=""><img class="frame-paintings" src="images/art/437654/small.webp" width="1280" height="844" alt=""></div></div>
+      </div>
     </section>
 
-    <!-- What you'll find -->
-    <section class="section" style="padding-top:0">
+    <!-- What we do: the words light up as you scroll, and the pictures drift -->
+    <section class="about-story">
+      <div class="floats" aria-hidden="true">
+        <div class="float" style="left:3%;top:9%;--w:13vw" data-speed="0.16"><img class="frame-paintings" src="images/art/436532/small.webp" width="1029" height="1300" alt="" loading="lazy"></div>
+        <div class="float" style="left:9%;bottom:6%;--w:11vw" data-speed="-0.1"><img class="frame-statues" src="images/art/39328/small.webp" width="975" height="1300" alt="" loading="lazy"></div>
+        <div class="float" style="right:2%;top:14%;--w:16vw" data-speed="-0.12"><img class="frame-art" src="images/art/36490/small.webp" width="1280" height="864" alt="" loading="lazy"></div>
+        <div class="float" style="right:8%;bottom:4%;--w:10vw" data-speed="0.14"><img class="frame-statues" src="images/art/196439/small.webp" width="950" height="1300" alt="" loading="lazy"></div>
+      </div>
+      <div class="about-words">
+        <h2>What we do</h2>
+        <p class="read-reveal">We collect, care for and show works of art, and we help people enjoy them. Our galleries move from paintings and sculpture to a few less expected rooms: botanical drawings, vintage cars, and pictures of castles and historic buildings.</p>
+        <p>Each work has a small label beside it with its title, maker, date and material, so you can read as much or as little as you like. Exhibitions change through the year, and some can be booked online. The rest of the museum is open to walk around at your own pace.</p>
+      </div>
+    </section>
+
+    <!-- What you'll find: rows slide in from the sides -->
+    <section class="section about-finds">
       <div class="wrap">
         <div class="section-head">
           <h2>What you'll find</h2>
           <p>Six parts of the collection, each with its own page.</p>
         </div>
-        <ul class="collection-rows" data-reveal-stagger>
-          <li><a href="paintings.html">
-            <span class="collection-name">Paintings</span>
-            <span class="collection-desc">Landscapes, portraits and still lifes.</span>
-          </a></li>
-          <li><a href="statues.html">
-            <span class="collection-name">Statues</span>
-            <span class="collection-desc">Sculpture in marble, bronze and wood.</span>
-          </a></li>
-          <li><a href="biography.html">
-            <span class="collection-name">Portraits &amp; biographies</span>
-            <span class="collection-desc">The faces in the collection and their stories.</span>
-          </a></li>
-          <li><a href="herbarium.html">
-            <span class="collection-name">Botanical art</span>
-            <span class="collection-desc">Plant drawings and pressed specimens.</span>
-          </a></li>
-          <li><a href="cars.html">
-            <span class="collection-name">Cars</span>
-            <span class="collection-desc">Vintage cars kept as design objects.</span>
-          </a></li>
-          <li><a href="castles.html">
-            <span class="collection-name">Castles &amp; museums</span>
-            <span class="collection-desc">Historic buildings in paintings and prints.</span>
-          </a></li>
-        </ul>
+        <a class="find" href="paintings.html"><b>Paintings</b><span>Landscapes, portraits and still lifes.</span><i><img class="frame-paintings" src="images/art/435809/small.webp" width="1280" height="955" alt="" loading="lazy"></i></a>
+        <a class="find find-right" href="statues.html"><b>Statues</b><span>Sculpture in marble, bronze and wood.</span><i><img class="frame-statues" src="images/art/204758/small.webp" width="979" height="1300" alt="" loading="lazy"></i></a>
+        <a class="find" href="biography.html"><b>Portraits</b><span>The faces in the collection and their stories.</span><i><img class="frame-paintings" src="images/art/437869/small.webp" width="1109" height="1300" alt="" loading="lazy"></i></a>
+        <a class="find find-right" href="herbarium.html"><b>Botanical art</b><span>Plant drawings and pressed specimens.</span><i><img class="frame-art" src="images/art/39664/small.webp" width="1280" height="629" alt="" loading="lazy"></i></a>
+        <a class="find" href="cars.html"><b>Cars</b><span>Vintage cars kept as design objects.</span><i><img class="frame-art" src="images/ford-model-t.jpg" width="800" height="652" alt="" loading="lazy"></i></a>
+        <a class="find find-right" href="castles.html"><b>Castles</b><span>Historic buildings in paintings and prints.</span><i><img class="frame-paintings" src="images/art/436575/small.webp" width="1141" height="1300" alt="" loading="lazy"></i></a>
       </div>
     </section>
 
-    <!-- How we work -->
-    <section class="section about-values">
+    <!-- How we work: three tall columns, like the menu -->
+    <section class="about-work">
+      <div class="wrap section-head"><h2>How we work</h2></div>
+      <div class="pillars">
+        <div class="pillar"><h3>Care for every piece</h3><p>Light, temperature and handling are kept steady so the works last for the next visitors too.</p><div class="pillar-pic"><img src="images/art/437881/1.webp" width="1157" height="1300" alt="" loading="lazy"></div></div>
+        <div class="pillar"><h3>Open to everyone</h3><p>Clear labels, step-free routes and quiet hours help every visitor feel at home in the galleries.</p><div class="pillar-pic"><img src="images/art/438817/1.webp" width="1199" height="1300" alt="" loading="lazy"></div></div>
+        <div class="pillar"><h3>Learning by looking</h3><p>Talks, school visits and short guides help people notice more in what they see.</p><div class="pillar-pic"><img src="images/art/437658/1.webp" width="1280" height="870" alt="" loading="lazy"></div></div>
+      </div>
+    </section>
+
+    <!-- Team and visit: the names play when you reach them -->
+    <section class="section visit-section">
       <div class="wrap">
-        <div class="section-head"><h2>How we work</h2></div>
-        <ul class="principles" data-reveal-stagger>
-          <li><h3>Care for every piece</h3><p>Light, temperature and handling are kept steady so the works last for the next visitors too.</p></li>
-          <li><h3>Open to everyone</h3><p>Clear labels, step-free routes and quiet hours help every visitor feel at home in the galleries.</p></li>
-          <li><h3>Learning by looking</h3><p>Talks, school visits and short guides help people notice more in what they see.</p></li>
+        <ul class="visit-squares about-duo">
+          <li style="--d:0ms"><a href="team.html">
+            <span class="square"><span class="square-inside"><img src="images/art/435868/1.webp" alt="" loading="lazy" style="--focus:50% 40%"><span class="square-name" aria-hidden="true"><b style="--chars:9">Team</b></span></span></span>
+            <strong>The people behind this site</strong><small>Meet the five of us who designed and built these pages.</small>
+          </a></li>
+          <li style="--d:160ms"><a href="hours-prices.html">
+            <span class="square"><span class="square-inside"><img src="images/art/437310/1.webp" alt="" loading="lazy" style="--focus:50% 50%"><span class="square-name" aria-hidden="true"><b style="--chars:9">Visit</b></span></span></span>
+            <strong>Come and see it in person</strong><small>Check opening hours and ticket prices before you set off.</small>
+          </a></li>
         </ul>
-      </div>
-    </section>
-
-    <!-- Team and visit -->
-    <section class="section">
-      <div class="wrap teaser-grid" data-reveal-stagger>
-        <div class="teaser">
-          <h2>The people behind this site</h2>
-          <p>Meet the five of us who designed and built these pages.</p>
-          <a class="btn btn-quiet" href="team.html">Meet our team</a>
-        </div>
-        <div class="teaser tinted">
-          <h2>Come and see it in person</h2>
-          <p>Check opening hours and ticket prices before you set off.</p>
-          <a class="btn" href="hours-prices.html">Plan your visit</a>
-        </div>
       </div>
     </section>
   </main>
@@ -172,6 +161,12 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>

@@ -1,46 +1,99 @@
 # Arté
 
-Arté is a website for an art museum, built as a group project for our frontend course at Near East University. It is made with plain HTML, CSS and JavaScript, with no framework, no build step and no backend.
+Arté is a website for a made-up art museum. We are building it as a group project for our frontend course at Near East University, using plain HTML, CSS and JavaScript. There is no framework and nothing to install.
 
-Visitors can look through the museum's collection, read about its artists and history, plan a visit and book tickets for exhibitions. The artworks shown are free-to-use public-domain images.
+You can look through 104 real artworks, read the story behind each one and plan a visit. All the artworks are in the public domain.
+
+## Open the site
+
+Download the repo and open `home/index.html` in a browser. Stay online, because the font and the scrolling library load from the internet.
 
 ## Pages
 
-The site has 20 pages in 5 groups:
+The site has 20 pages in five "rooms" of four. Eight are done. The other links are already in the menu, but they won't open until someone adds the page.
 
-1. Start here: Home, Sign up, About us, FAQ
-2. Visit: Contact, Exhibitions, Gift shop, Opening hours and prices
-3. Artists and history: Artists, Biography, History, Meet our team
-4. Collection: Art, Paintings, Statues, Gallery
-5. Special collections: Herbarium, Cars, Castles, Museum rules
+| Room | Done | Still to do |
+| --- | --- | --- |
+| Start here | Home, Sign up, About us, FAQ | |
+| Visit | | Contact, Exhibitions, Gift shop, Opening hours & prices |
+| Artists & history | | Artists, Portraits & biographies, History, Meet our team |
+| Collection | Art, Paintings, Statues, Gallery | |
+| Special collections | | Botanical art, Cars, Castles & museums, Museum rules |
 
-## Running it
+There is also `artwork.html`, which shows one artwork at a time. It isn't in the menu. You get there by clicking a picture.
 
-Open `home/index.html` in a browser. Every page, the shared stylesheet (`home/css/style.css`) and the scripts (`home/js/`) are in the `home` folder.
+## The Collection (Batuhan's part)
 
-## The Collection pages
+Batuhan built this first as a separate app called 100 Masterpieces. He picked 100 works from The Metropolitan Museum of Art, wrote a story for each and made a wall of pictures that you can drag forever in any direction. We rebuilt it as normal pages so it runs without a build step and looks like the rest of Arté.
 
-Gallery, Art, Paintings and Statues are full-screen walls you can drag in any direction. They were built from Batuhan's gallery. Each work opens in `artwork.html` with its story, details and close-ups.
+Paintings, Statues and Art each have their own wall, and Gallery has everything together. Art is where prints, drawings, folding screens, armour and ceramics go. We added four pieces from ancient Cyprus to the statues, which is why the total is 104.
 
-- Gallery shows everything.
-- Paintings has the paintings, Statues has the statues and carved figures, and Art has the rest: prints, drawings, screens, armour and ceramics.
+Drag with the mouse or a finger, scroll, or use the arrow keys. The bar at the bottom switches walls and has the search. The normal header and footer are hidden here because they covered the pictures. Move the mouse to the top or bottom edge of the screen and they slide in.
 
-On these four pages the shared header and footer are hidden so they don't cover the pictures. Move the mouse to the top or bottom edge to see them, or use the Menu button in the bar.
+Clicking a picture opens its story, its details and, for most works, some close-ups. Previous and Next stay on the same wall.
 
-- `home/js/gallery-data.js`: texts and details. `room` says which page a work is on.
-- `home/js/gallery.js`: the draggable wall, used by all four pages.
-- `home/js/artwork.js`: the page of one artwork.
-- `home/css/gallery.css`: styles for these pages only.
-- `home/images/art`: pictures, one folder per artwork.
+## Home
 
-## The Home page
+The museum's name fills the screen for a moment each time Home opens. After that, pictures circle around the headline. You can spin them, or click one to open it.
 
-- `home/js/home.js`: the pictures that circle in the hero and the Plan your visit squares. To change a circling picture, swap its number for another id from `gallery-data.js`.
-- `home/css/home.css`: styles for Home only.
-- The museum name shows each time Home opens. It is the `opening` part at the top of `index.html`.
+Further down, three rows of works slide in from the sides, one row for each wall. The four squares under "Plan your visit" show their name first and then a painting.
+
+## About us
+
+About us uses the same motion as Home and the menu. Strips of pictures move beside the title. As you scroll, the text lights up word by word, the rows slide in from the sides and three tall columns close like the rooms in the menu.
+
+## FAQ and Sign up
+
+These two pages have the same look and motion as About us.
+
+On FAQ, a row of portraits passes under the search, and each topic slides in with its questions. You can search, or pick a topic. A link such as `faq.html#q-photos` opens that question.
+
+On Sign up, the form hangs in a gold frame beside moving pictures. There is no server, so an account is only saved in the visitor's own browser. The password is checked but never saved.
+
+## The menu
+
+The menu is the same on every page. Each room is a tall column with artworks moving through it, and the columns slide in from the top and bottom when it opens. On a phone they become rows. Press Escape or Close to leave.
+
+## Files
+
+Everything is in the `home` folder.
+
+| File | What it does |
+| --- | --- |
+| `css/style.css` | Colours, fonts, header, menu, footer and buttons for every page |
+| `css/home.css` | Home. The frames and squares are used on About us, FAQ and Sign up too |
+| `css/about.css` | About us. The rising titles and moving strips are used on FAQ and Sign up too |
+| `css/faq.css` | FAQ only |
+| `css/signup.css` | Sign up only |
+| `css/gallery.css` | The four walls and the artwork page |
+| `js/main.js` | The menu on every page, plus the FAQ search and the sign up form |
+| `js/motion.js` | Smooth scrolling and the headline animation on Home |
+| `js/home.js` | Circling pictures, sliding rows and squares, for Home, About us and FAQ |
+| `js/about.js` | The moving strips on About us, FAQ and Sign up, and the drifting pictures on About us |
+| `js/gallery.js` | The draggable wall and its search |
+| `js/artwork.js` | Fills in the artwork page |
+| `js/gallery-data.js` | Titles, artists, stories and details for all 104 works |
+| `images/art` | One folder of pictures for each work |
+
+Some things you may want to change:
+
+- To move a work to another wall, change its `room` in `gallery-data.js`.
+- To swap a picture that circles on Home, change its number in `PATHS` in `home.js`. The numbers are the ids in `gallery-data.js`. `ROUND` sets how many seconds one circle takes.
+- To swap a picture in the menu, change its number in `PICTURES` in `main.js`.
+
+## Adding your page
+
+1. Make a new branch from `main`.
+2. Copy `home/about.html` and give it the file name the menu already uses, for example `contact.html` or `cars.html`.
+3. Change the title and everything inside `<main>`. Leave the header, menu and footer alone, except for `aria-current="page"`, which belongs on the link to your own page.
+4. If you need extra styles, put them in your own file, such as `css/cars.css`. Two people editing `style.css` at once causes conflicts.
+5. Only use pictures that are free to use, and put them in `home/images`.
+6. Push your branch and open a pull request.
 
 ## Credits
 
-- Gallery pictures and catalogue details: [The Met Open Access](https://www.metmuseum.org/hubs/open-access), CC0. The stories were written for this project.
-- The gallery's design was inspired by [197historiasilustradas.com](https://www.197historiasilustradas.com/).
-- This project has no link to The Metropolitan Museum of Art.
+Khatab made Home, Sign up, About us, FAQ and the menu. Batuhan made the original gallery, chose its 100 works and wrote their stories.
+
+The artwork pictures and details come from [The Met's open access collection](https://www.metmuseum.org/hubs/open-access) and are CC0. The design of the draggable wall was inspired by [197 Historias Ilustradas](https://www.197historiasilustradas.com/). Smooth scrolling and some of the animation use [GSAP](https://gsap.com/) and [Lenis](https://lenis.darkroom.engineering/).
+
+Arté is not a real museum and has no link to The Metropolitan Museum of Art.

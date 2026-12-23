@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/faq.css">
 </head>
 <body>
   <!-- Skip link -->
@@ -35,7 +38,6 @@
   <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="All pages" hidden>
     <div class="wrap">
       <div class="site-menu-top">
-        <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
         <button class="menu-close" type="button">Close</button>
       </div>
       <div class="floor-plan">
@@ -73,8 +75,7 @@
     <!-- Page title, search and topics -->
     <section class="faq-head">
       <div class="wrap">
-        <p class="breadcrumb"><a href="index.html">Home</a> / FAQ</p>
-        <h1>Questions &amp; answers</h1>
+        <h1 aria-label="Questions and answers"><span class="up"><span>Questions</span></span> <span class="up"><span>&amp;</span></span> <span class="up"><span>answers</span></span></h1>
         <p class="faq-lead">Quick answers about visiting, tickets and the collection.</p>
         <div class="faq-search">
           <label class="visually-hidden" for="faq-search">Search questions</label>
@@ -83,14 +84,17 @@
         </div>
         <div class="chips" role="group" aria-label="Topics"><button class="chip" type="button" data-topic="all" aria-pressed="true">All <span class="chip-count">13</span></button><button class="chip" type="button" data-topic="visit" aria-pressed="false">Visiting <span class="chip-count">4</span></button><button class="chip" type="button" data-topic="tickets" aria-pressed="false">Tickets <span class="chip-count">3</span></button><button class="chip" type="button" data-topic="collection" aria-pressed="false">The collection <span class="chip-count">2</span></button><button class="chip" type="button" data-topic="access" aria-pressed="false">Accessibility <span class="chip-count">2</span></button><button class="chip" type="button" data-topic="account" aria-pressed="false">Your account <span class="chip-count">2</span></button></div>
       </div>
+      <!-- Portraits passing by (js/about.js) -->
+      <div class="faces" aria-hidden="true"><div class="row-track"><img class="frame-paintings" src="images/art/436532/small.webp" width="1029" height="1300" alt=""><img class="frame-paintings" src="images/art/437869/small.webp" width="1109" height="1300" alt=""><img class="frame-paintings" src="images/art/436819/small.webp" width="964" height="1300" alt=""><img class="frame-paintings" src="images/art/437394/small.webp" width="1233" height="1300" alt=""><img class="frame-paintings" src="images/art/440723/small.webp" width="1060" height="1300" alt=""><img class="frame-paintings" src="images/art/436545/small.webp" width="958" height="1300" alt=""><img class="frame-paintings" src="images/art/438815/small.webp" width="1280" height="1021" alt=""><img class="frame-paintings" src="images/art/459106/small.webp" width="976" height="1300" alt=""><img class="frame-paintings" src="images/art/435802/small.webp" width="1021" height="1300" alt=""><img class="frame-paintings" src="images/art/437879/small.webp" width="1161" height="1300" alt=""></div></div>
     </section>
 
     <!-- Questions and answers -->
-    <section class="section">
+    <section class="section faq-body">
       <div class="wrap faq-list">
         <p class="faq-count" id="faq-count" aria-live="polite"></p>
         <section class="faq-group">
-          <h2>Visiting</h2>
+          <div class="faq-topic"><h2>Visiting</h2><i><img class="frame-paintings" src="images/art/437654/small.webp" width="1280" height="844" alt=""></i></div>
+          <div class="faq-items">
           <details class="faq-item" id="q-hours" data-topic="visit">
             <summary><span class="faq-q">When are you open?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>Opening times and holiday closures are on the <a href="hours-prices.html">Opening hours &amp; prices</a> page.</p></div>
@@ -107,9 +111,11 @@
             <summary><span class="faq-q">Can I bring a bag or food inside?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>Small bags are fine. Large bags, food and drinks stay outside the galleries. The full list is on <a href="rules.html">Museum rules</a>.</p></div>
           </details>
+          </div>
         </section>
-        <section class="faq-group">
-          <h2>Tickets</h2>
+        <section class="faq-group faq-right">
+          <div class="faq-topic"><h2>Tickets</h2><i><img class="frame-paintings" src="images/art/435844/small.webp" width="1280" height="1006" alt=""></i></div>
+          <div class="faq-items">
           <details class="faq-item" id="q-book" data-topic="tickets">
             <summary><span class="faq-q">Do I need to book?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>You can walk in to see the main collection. Some exhibitions have timed tickets, which you can book on the <a href="exhibitions.html">Exhibitions</a> page.</p></div>
@@ -122,9 +128,11 @@
             <summary><span class="faq-q">Can I change or cancel a booking?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>Yes, up to a day before your visit. Open the booking from your account, or <a href="contact.html">contact us</a>.</p></div>
           </details>
+          </div>
         </section>
         <section class="faq-group">
-          <h2>The collection</h2>
+          <div class="faq-topic"><h2>The collection</h2><i><img class="frame-art" src="images/art/45434/small.webp" width="1280" height="861" alt=""></i></div>
+          <div class="faq-items">
           <details class="faq-item" id="q-online" data-topic="collection">
             <summary><span class="faq-q">Can I see the collection online?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>Yes. Start at <a href="art.html">Art</a> for an overview, or open the <a href="gallery.html">Gallery</a> to browse every image on the site.</p></div>
@@ -133,9 +141,11 @@
             <summary><span class="faq-q">Where do the images on this site come from?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>We only show public-domain artworks that are free to use, and we don't use photos from any museum without permission.</p></div>
           </details>
+          </div>
         </section>
-        <section class="faq-group">
-          <h2>Accessibility</h2>
+        <section class="faq-group faq-right">
+          <div class="faq-topic"><h2>Accessibility</h2><i><img class="frame-paintings" src="images/art/438817/small.webp" width="1199" height="1300" alt=""></i></div>
+          <div class="faq-items">
           <details class="faq-item" id="q-step-free" data-topic="access">
             <summary><span class="faq-q">Is the museum step-free?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>Yes. Every room can be reached without stairs, and there are lifts between floors. Seats are placed in most rooms.</p></div>
@@ -144,9 +154,11 @@
             <summary><span class="faq-q">Do you have quiet hours?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>Yes, there's a quieter time with softer lighting and no tours. The times are on the <a href="hours-prices.html">Opening hours &amp; prices</a> page.</p></div>
           </details>
+          </div>
         </section>
         <section class="faq-group">
-          <h2>Your account</h2>
+          <div class="faq-topic"><h2>Your account</h2><i><img class="frame-paintings" src="images/art/435868/small.webp" width="1280" height="1032" alt=""></i></div>
+          <div class="faq-items">
           <details class="faq-item" id="q-account" data-topic="account">
             <summary><span class="faq-q">How do I get an account?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>Make one on the <a href="signup.html">Sign up</a> page. It only takes your name, email and a password. You can also look around as a guest without an account.</p></div>
@@ -155,6 +167,7 @@
             <summary><span class="faq-q">I forgot my password. What now?</span><span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="answer"><p>Ask at the front desk or <a href="contact.html">contact us</a> to reset it.</p></div>
           </details>
+          </div>
         </section>
         <div class="faq-empty" id="faq-empty" hidden>
           <p id="faq-empty-text"></p>
@@ -163,16 +176,19 @@
       </div>
     </section>
 
-    <!-- Still have a question -->
-    <section class="section" style="padding-top:0">
+    <!-- Contact and rules: the names play when you reach them (js/home.js) -->
+    <section class="section visit-section">
       <div class="wrap">
-        <div class="faq-help">
-          <div>
-            <h2>Still have a question?</h2>
-            <p>Write to us and we'll get back to you.</p>
-          </div>
-          <a class="btn" href="contact.html">Contact us</a>
-        </div>
+        <ul class="visit-squares about-duo">
+          <li style="--d:0ms"><a href="contact.html">
+            <span class="square"><span class="square-inside"><img src="images/art/436322/1.webp" alt="" loading="lazy" style="--focus:50% 35%"><span class="square-name" aria-hidden="true"><b style="--chars:9">Contact</b></span></span></span>
+            <strong>Still have a question?</strong><small>Write to us and we'll get back to you.</small>
+          </a></li>
+          <li style="--d:160ms"><a href="rules.html">
+            <span class="square"><span class="square-inside"><img src="images/art/437926/1.webp" alt="" loading="lazy" style="--focus:50% 25%"><span class="square-name" aria-hidden="true"><b style="--chars:9">Rules</b></span></span></span>
+            <strong>Museum rules</strong><small>What to know before you walk in.</small>
+          </a></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -194,6 +210,12 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>
