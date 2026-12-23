@@ -1,4 +1,4 @@
-/* Home page only: the circling pictures, the collection rows and the Plan your visit squares */
+/* Home, About us, FAQ and Sign up: the circling pictures, rows that slide in, and squares that show their name */
 
 /* ---------- Pictures that circle like planets ----------
    Two rings fill the whole first screen: one goes around the headline,
@@ -117,7 +117,7 @@
     if (begin === null) begin = now + wait;
     var gone = last === null ? 0 : Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (seen && now >= begin) {
+    if (seen && now >= begin && !document.body.classList.contains("menu-open")) {
       speed += ((over ? 0.12 : 1) - speed) * 0.06;
       if (!drag) { turn += gone * speed * Math.PI * 2 / ROUND + push; push *= 0.94; }
       var t = Math.min(1, (now - begin) / 2200);
@@ -127,10 +127,10 @@
   });
 })();
 
-/* ---------- From the collection: each row slides in when you reach it ---------- */
+/* ---------- Rows and columns slide in when you reach them ---------- */
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll(".lane").forEach(function (lane) {
+  document.querySelectorAll(".lane, .find, .pillars, .faq-group").forEach(function (lane) {
     lane.classList.add("is-waiting");
     new IntersectionObserver(function (entries, watcher) {
       if (!entries[0].isIntersecting) return;
@@ -140,7 +140,7 @@
   });
 })();
 
-/* ---------- Plan your visit: names play when you reach the squares ---------- */
+/* ---------- Squares: names play when you reach them ---------- */
 (function () {
   var squares = document.querySelector(".visit-squares");
   if (!squares || matchMedia("(prefers-reduced-motion: reduce)").matches) return;

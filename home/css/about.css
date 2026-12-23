@@ -1,0 +1,104 @@
+/* About us. FAQ and Sign up use the rising title words, the strips and the two wide squares too.
+   The frames and squares are in home.css */
+
+/* ---------- Title and moving strips ---------- */
+.about-hero { position: relative; overflow: hidden; display: grid; align-items: center; min-height: max(560px, min(calc(100vh - var(--header-h)), 900px)); background: linear-gradient(175deg, #FBF1E3 0%, #F7E1BE 40%, #EDBF83 78%, #D9A066 100%); color: var(--chocolate); }
+.about-title { position: relative; z-index: 1; width: 50%; }
+.about-title h1 { margin-bottom: var(--space-4); font-size: clamp(3.4rem, 8.2vw, 8.4rem); font-weight: 800; letter-spacing: -.05em; line-height: .9; }
+.about-title p { font-size: var(--text-lg); max-width: 34ch; }
+.up { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .06em .14em 0; margin: -.06em -.06em -.14em 0; }
+.up > span { display: inline-block; }
+.strips { position: absolute; inset: -14% -5% -14% 53%; display: flex; gap: 22px; transform: rotate(7deg); }
+.strip { flex: 1; }
+.strip-track { display: flex; flex-direction: column; gap: 22px; padding-bottom: 22px; will-change: transform; }
+.strip-track img { width: 100%; height: auto; box-shadow: none; }
+
+/* ---------- What we do ---------- */
+.about-story { position: relative; overflow: clip; padding: clamp(90px, 13vw, 200px) clamp(16px, 4vw, 48px); }
+.about-words { position: relative; z-index: 1; max-width: 700px; margin-inline: auto; text-align: center; }
+.about-words p { margin-inline: auto; color: var(--ink-soft); }
+.about-words .read-reveal { margin-bottom: var(--space-5); font-size: clamp(1.45rem, 1rem + 1.7vw, 2.3rem); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); }
+.read-reveal .rr-word { color: color-mix(in srgb, var(--ink) 18%, transparent); transition: color .4s ease; }
+.read-reveal .rr-word.is-lit { color: var(--ink); }
+.float { position: absolute; width: min(var(--w), 260px); will-change: transform; }
+.float img { width: 100%; }
+
+/* ---------- What you'll find ---------- */
+.about-finds { overflow: clip; background: var(--wall); }
+.find { position: relative; isolation: isolate; display: grid; grid-template-columns: 1.7fr 1fr 170px; align-items: center; gap: var(--space-4); padding: 14px 18px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.find:last-child { border-bottom: 1px solid var(--line); }
+.find::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #F7E1BE, var(--caramel)); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); }
+.find:hover::before, .find:focus-visible::before { transform: none; }
+.find:hover, .find:focus-visible { color: var(--chocolate); }
+.find b { font-size: clamp(2.4rem, 6.6vw, 6rem); font-weight: 800; letter-spacing: -.05em; line-height: 1.05; white-space: nowrap; }
+.find i { display: block; }
+.find img { width: 100%; height: 118px; object-fit: cover; transition: scale .7s var(--ease), rotate .7s var(--ease); }
+.find:hover img, .find:focus-visible img { scale: 1.18; rotate: -3deg; }
+
+/* ---------- How we work ---------- */
+.about-work { overflow: clip; padding-top: clamp(var(--space-5), 8vw, var(--space-7)); background: var(--chocolate); color: var(--cream); }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; overflow: hidden; }
+.pillar { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 48px) clamp(18px, 3vw, 48px) 0; background: #F7E1BE; color: var(--chocolate); }
+.pillar:nth-child(2) { background: #F2D1A4; }
+.pillar:nth-child(3) { background: #EDBF83; }
+.pillar h3 { font-size: clamp(1.9rem, 3.5vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.pillar p { flex: 1; margin-bottom: var(--space-5); color: #5A3A26; }
+.pillar-pic { overflow: hidden; padding: 12px 12px 0; background: #fff; border: 6px solid var(--gold); border-bottom: 0; }
+.pillar-pic img { width: 100%; height: clamp(220px, 27vw, 420px); object-fit: cover; object-position: 50% 30%; transition: transform 1s var(--ease); }
+.pillar:hover .pillar-pic img { transform: scale(1.06); }
+
+/* ---------- Team and visit ---------- */
+.about-duo { grid-template-columns: 1fr 1fr; }
+.about-duo .square { aspect-ratio: 16 / 10; }
+.about-duo .square-name b { font-size: calc(100cqi / var(--chars) * 2); }
+.about-duo strong { font-size: var(--h2); letter-spacing: -.03em; }
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 860px) {
+  .about-hero { display: block; min-height: 0; padding-top: var(--space-6); }
+  .about-title { width: auto; }
+  .about-title h1 { font-size: clamp(3.6rem, 17vw, 7rem); }
+  .strips { position: relative; inset: auto; height: 400px; margin: var(--space-4) 0 0; gap: 12px; padding-inline: 12px; overflow: hidden; transform: none; }
+  .strip-track { gap: 12px; padding-bottom: 12px; }
+  .about-story { padding-block: 230px; }
+  .float { width: 34vw; max-width: 170px; }
+  .float:nth-child(1) { top: 40px !important; }
+  .float:nth-child(3) { top: 60px !important; }
+  .float:nth-child(2), .float:nth-child(4) { bottom: 30px !important; }
+  .find { grid-template-columns: 1fr 96px; gap: 0 var(--space-3); padding-inline: 8px; }
+  .find b { font-size: clamp(2.1rem, 10.5vw, 4rem); }
+  .find span { grid-row: 2; }
+  .find i { grid-row: 1 / 3; grid-column: 2; }
+  .find img { height: 84px; }
+  .pillars { grid-template-columns: minmax(0, 1fr); }
+  .pillar-pic img { height: 240px; }
+}
+@media (max-width: 600px) { .about-duo { grid-template-columns: minmax(0, 1fr); } .about-duo li:nth-child(even) { translate: none; } }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Words of the title rise as the page opens */
+  .up > span { animation: word-up 1.1s var(--ease) 0.15s both; }
+  .up:nth-child(2) > span { animation-delay: 0.23s; }
+  .up:nth-child(3) > span { animation-delay: 0.31s; }
+  .about-title p { animation: rise-in 1s var(--ease) 0.55s both; }
+  @keyframes word-up { from { transform: translateY(115%); } }
+  .strip { animation: strip-land 1.4s var(--ease) 0s both; --from: 100%; }
+  .strip:nth-child(2) { --from: -100%; animation-delay: 0.1s; }
+  .strip:nth-child(3) { animation-delay: 0.2s; }
+  @keyframes strip-land { from { transform: translateY(var(--from)); } }
+  .strip-track.is-ready { animation: strip-up 46s linear infinite; }
+  .strip:nth-child(2) .strip-track { animation-direction: reverse; }
+
+  .find > * { transition: transform 1.2s var(--ease), opacity .6s ease; }
+  .find > :nth-child(2) { transition-delay: 80ms; }
+  .find > :nth-child(3) { transition-delay: 160ms; }
+  .find.is-waiting > * { opacity: 0; transform: translateX(-70vw); }
+  .find-right.is-waiting > * { transform: translateX(70vw); }
+
+  .pillar { transition: transform 1.2s var(--ease); }
+  .pillar:nth-child(2) { transition-delay: 100ms; }
+  .pillar:nth-child(3) { transition-delay: 200ms; }
+  .pillars.is-waiting .pillar { transform: translateY(-102%); }
+  .pillars.is-waiting .pillar:nth-child(2) { transform: translateY(102%); }
+}

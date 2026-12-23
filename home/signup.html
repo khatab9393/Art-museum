@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/signup.css">
 </head>
 <body>
   <!-- Skip link -->
@@ -35,7 +38,6 @@
   <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="All pages" hidden>
     <div class="wrap">
       <div class="site-menu-top">
-        <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
         <button class="menu-close" type="button">Close</button>
       </div>
       <div class="floor-plan">
@@ -73,7 +75,7 @@
     <!-- Welcome panel -->
     <section class="signup-welcome" aria-label="Welcome">
       <div class="signup-welcome-inner">
-        <p class="signup-big" aria-hidden="true"><svg class="signup-mark" viewBox="0 0 30 30"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Join Arté</span></p>
+        <p class="signup-big"><span class="up"><span>Join</span></span> <span class="up"><span>Arté</span></span></p>
         <p>Make a free account to book exhibition tickets and keep the works you love in one place.</p>
         <ul class="signup-perks">
           <li>Book and manage tickets</li>
@@ -83,7 +85,13 @@
       </div>
     </section>
 
-    <!-- Sign up form -->
+    <!-- Two strips of moving pictures (js/about.js) -->
+    <div class="strips signup-strips" aria-hidden="true">
+      <div class="strip"><div class="strip-track"><img class="frame-paintings" src="images/art/436947/small.webp" width="1280" height="964" alt=""><img class="frame-statues" src="images/art/322609/small.webp" width="756" height="1300" alt=""><img class="frame-art" src="images/art/36461/small.webp" width="909" height="1300" alt=""><img class="frame-paintings" src="images/art/436838/small.webp" width="1280" height="1058" alt=""></div></div>
+      <div class="strip"><div class="strip-track"><img class="frame-paintings" src="images/art/437879/small.webp" width="1161" height="1300" alt=""><img class="frame-art" src="images/art/449533/small.webp" width="1280" height="1033" alt=""><img class="frame-statues" src="images/art/11999/small.webp" width="1040" height="1300" alt=""><img class="frame-paintings" src="images/art/435877/small.webp" width="1280" height="1028" alt=""></div></div>
+    </div>
+
+    <!-- Sign up form, in a frame -->
     <section class="signup-panel">
       <div class="signup-card">
         <h1>Sign up</h1>
@@ -162,6 +170,12 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>
