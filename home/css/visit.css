@@ -37,3 +37,35 @@
   border-radius: 16px;
   background: var(--wall);
 }
+
+/* The Visit rows use the homepage's side entrances on their own content. */
+@media (prefers-reduced-motion: no-preference) {
+  .visit { overflow-x: clip; }
+  [data-visit-hero] { overflow: clip; }
+
+  .visit [data-visit-reveal] { --visit-direction: -1; }
+  .visit [data-visit-reveal="right"] { --visit-direction: 1; }
+  .reveal-on .visit [data-visit-reveal] > * {
+    transition: transform 1.3s var(--ease), opacity .6s ease;
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal-on .visit [data-visit-reveal]:not(.is-visible) > :not(:focus-within) {
+    transform: translateX(calc(var(--visit-direction) * 70vw)) rotate(calc(var(--visit-direction) * 5deg));
+  }
+  .reveal-on .visit [data-visit-reveal] > :focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Brief curtain between Visit pages, including when opened as local files. */
+.visit-transition {
+  position: fixed;
+  inset: -2px 0;
+  z-index: 85;
+  pointer-events: none;
+  border-block: 3px solid var(--caramel);
+  background: linear-gradient(150deg, var(--wall), var(--plaster) 76%);
+}
+.visit-transition[hidden] { display: none; }
