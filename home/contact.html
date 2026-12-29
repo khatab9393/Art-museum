@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Arté</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <meta name="description" content="Plan a school visit, ask about access or get help with a booking.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +48,7 @@
   </header>
 
   <!-- Full menu -->
-  <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="All pages" hidden>
+  <div class="site-menu" id="site-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="All pages" hidden>
     <div class="wrap">
       <div class="site-menu-top">
         <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true">
@@ -114,11 +115,13 @@
 
   <!-- Main cont-->
   <main id="main" class="visit">
-    <section class="about-head">
+    <section class="about-head" data-visit-hero>
       <div class="wrap">
         <p class="breadcrumb"><a href="index.html">Home</a> / Visit</p>
-        <h1>Contact</h1>
-        <p>Plan a school visit, ask about access or get help with a booking.</p>
+        <div data-visit-hero-text>
+          <h1>Contact</h1>
+          <p data-visit-hero-intro>Plan a school visit, ask about access or get help with a booking.</p>
+        </div>
       </div>
     </section>
     <div class="wrap">
@@ -138,7 +141,7 @@
         </div>
       </nav>
 
-      <div class="v-grid">
+      <div class="v-grid" data-visit-reveal data-reveal-stagger>
         <article>
           <h2>Visitor desk</h2>
           <p>Find us inside the main entrance, beside the gift shop. Our team is available during <a
@@ -246,7 +249,12 @@
   </footer>
 
 
+  <script src="js/visit-transition.js"></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
 </body>
 
