@@ -1,0 +1,47 @@
+/* Styles for the Artists & History room */
+.story-intro {
+  padding-block: clamp(3rem, 8vw, 7rem);
+  background: var(--wall);
+}
+.story-intro .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+  gap: var(--space-5);
+  align-items: end;
+}
+.story-intro h1 { max-width: 13ch; }
+.story-intro p { margin-bottom: 0; color: var(--ink-soft); font-size: var(--text-lg); }
+.story-intro .breadcrumb { grid-column: 1 / -1; margin-bottom: calc(var(--space-5) * -1); }
+.story-section { padding-block: clamp(3rem, 7vw, 6rem); }
+.story-section.band-wall { background: var(--wall); }
+.story-section-head { margin-bottom: var(--space-5); }
+.story-section-head p { color: var(--ink-soft); font-size: var(--text-lg); }
+.story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.story-card { overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-box); }
+.story-card img { width: 100%; height: 300px; object-fit: cover; background: var(--wall); }
+.story-card .card-copy { padding: var(--space-4); }
+.story-card h3 { margin-bottom: var(--space-2); }
+.story-card p { color: var(--ink-soft); }
+.story-card p:last-child { margin-bottom: 0; }
+.story-card .eyebrow { color: var(--accent); font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-2); }
+.story-card a { color: var(--ink); text-decoration: none; }
+.story-card a:hover { color: var(--accent); }
+.story-feature { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: var(--space-5); }
+.story-feature img { width: 100%; max-height: 520px; object-fit: cover; padding: clamp(8px, 2vw, 18px); background: #fff; border: 5px solid var(--frame-edge); box-shadow: 0 18px 40px -12px rgba(20, 20, 30, .22); }
+.story-feature p { color: var(--ink-soft); }
+.story-feature .eyebrow { color: var(--accent); font-size: var(--text-sm); font-weight: 600; }
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.timeline li { display: grid; grid-template-columns: minmax(110px, .35fr) minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); border-top: 1px solid var(--line); }
+.timeline time { color: var(--accent); font-weight: 700; }
+.timeline h3 { margin-bottom: var(--space-2); }
+.timeline p { color: var(--ink-soft); margin-bottom: 0; }
+.team-card { padding: var(--space-4); }
+.team-card .team-role { color: var(--accent); font-weight: 600; font-size: var(--text-sm); }
+.team-card .team-mark { width: 56px; height: 56px; display: grid; place-items: center; margin-bottom: var(--space-3); border-radius: 50%; background: var(--fresco); color: var(--ink); font-size: 1.25rem; font-weight: 700; }
+@media (max-width: 760px) {
+  .story-intro .wrap, .story-feature { grid-template-columns: minmax(0, 1fr); }
+  .story-intro .breadcrumb { margin-bottom: 0; }
+  .story-grid { grid-template-columns: minmax(0, 1fr); }
+  .story-card img { height: min(68vw, 360px); }
+}
+@media (max-width: 500px) { .timeline li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
