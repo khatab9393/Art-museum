@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botanical art &amp; herbarium | Special collection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <link href="css/special-collection.css?v=15" rel="stylesheet">
+</head>
+<body>
+<main id="sc" class="botanical-page">
+  <nav class="tabs" aria-label="Museum collections">
+    <a class="brand" href="special-collection.html" aria-label="Special collection home">Special collection</a>
+    <a href="cars.html">Cars</a>
+    <a href="castles.html">Castles</a>
+    <a class="on" href="botanical.html" aria-current="page">Botanical art</a>
+    <a href="rules.html">Museum rules</a>
+  </nav>
+  <section id="botanical" class="on">
+    <header class="botanical-cover">
+      <div class="botanical-cover-copy">
+        <p class="collection-eyebrow">Drawn and gathered</p>
+        <h1>Botanical art<br>&amp; herbarium</h1>
+        <p>Botanical art shows a plant through careful drawing and painting. A herbarium keeps real plants, pressed, dried and labelled.</p>
+      </div>
+      <figure class="botanical-cover-art">
+        <img src="images%20and%20media/A%20Columbine%20or%20Granny%27s%20Bonnet%20(Aquilegia)%2C%20with%20Additional%20Studies%20of%20Flowers.jpg" alt="Pieter Holsteyn II's botanical study of a pink columbine">
+        <figcaption>Credit: The Metropolitan Museum of Art</figcaption>
+      </figure>
+    </header>
+    <div class="botanical-intro pad">
+      <p class="collection-eyebrow">Two ways to keep a plant in view</p>
+      <p>Painted studies record colour, shape and the artist’s eye. Herbarium sheets preserve real plants for later identification and research.</p>
+    </div>
+    <!-- Artwork and preserved plant specimens -->
+    <div class="botanical-collection-switch pad" role="tablist" aria-label="Botanical collections">
+      <button id="artTab" type="button" role="tab" aria-selected="true" aria-controls="botanicalArtPanel">Botanical art</button>
+      <button id="herbariumTab" type="button" role="tab" aria-selected="false" aria-controls="herbariumPanel" tabindex="-1">Herbarium specimens</button>
+    </div>
+    <section id="botanicalArtPanel" class="botanical-panel pad" role="tabpanel" aria-labelledby="artTab">
+      <div class="collection-heading">
+        <h2>Plants on paper</h2>
+      </div>
+      <div class="botanical-gallery-grid">
+        <article class="botanical-artwork">
+          <button class="botanical-image-button" type="button" data-view-image data-viewer-caption="Nodding in pink — Pieter Holsteyn II, 17th century" aria-label="Open Nodding in pink artwork">
+            <img src="images%20and%20media/A%20Columbine%20or%20Granny%27s%20Bonnet%20(Aquilegia)%2C%20with%20Additional%20Studies%20of%20Flowers.jpg" alt="Pink columbine with smaller studies of flowers" loading="lazy">
+          </button>
+          <div class="botanical-artwork-copy">
+            <p class="collection-eyebrow">Pieter Holsteyn II · 17th century</p>
+            <h3>Nodding in pink</h3>
+            <p>A central pink columbine nods above small studies of blooms in other colours. Holsteyn’s careful brushwork belongs to a Dutch tradition of flower albums made for collectors and merchants.</p>
+            <p class="botanical-specification"><strong>Medium</strong> Brush and gray ink, watercolor and gouache on paper<br><strong>Sheet</strong> 32.4 × 21 cm</p>
+            <p class="botanical-credit">Credit: <a href="https://www.metmuseum.org/art/collection/search/641166" target="_blank" rel="noopener">The Metropolitan Museum of Art</a></p>
+          </div>
+        </article>
+        <article class="botanical-artwork">
+          <button class="botanical-image-button" type="button" data-view-image data-viewer-caption="A page from the garden — Jacques Le Moyne de Morgues, 16th century" aria-label="Open A page from the garden artwork">
+            <img src="images%20and%20media/A%20Sheet%20of%20Studies%20of%20Flowers.jpg" alt="Rose, heartsease, sweet pea, garden pea and orchid arranged on a sheet" loading="lazy">
+          </button>
+          <div class="botanical-artwork-copy">
+            <p class="collection-eyebrow">Jacques Le Moyne de Morgues · 16th century</p>
+            <h3>A page from the garden</h3>
+            <p>A rose shares the sheet with heartsease, sweet pea, garden pea and a lax-flowered orchid. Each plant is arranged as a distinct study, joining close observation with the period’s interest in cultivated varieties.</p>
+            <p class="botanical-specification"><strong>Medium</strong> Watercolor and gouache over black chalk<br><strong>Sheet</strong> 21.1 × 15 cm</p>
+            <p class="botanical-credit">Credit: <a href="https://www.metmuseum.org/art/collection/search/364533" target="_blank" rel="noopener">The Metropolitan Museum of Art</a></p>
+          </div>
+        </article>
+        <article class="botanical-artwork">
+          <button class="botanical-image-button" type="button" data-view-image data-viewer-caption="Velvet crown — Alida Withoos, late 17th century" aria-label="Open Velvet crown artwork">
+            <img src="images%20and%20media/Study%20of%20a%20Crested%20Cockscomb%20(Celosia%20argentea%20cristata).jpg" alt="Detailed study of a crested cockscomb flower" loading="lazy">
+          </button>
+          <div class="botanical-artwork-copy">
+            <p class="collection-eyebrow">Alida Withoos · late 17th century</p>
+            <h3>Velvet crown</h3>
+            <p>The folded head of a crested cockscomb (Celosia) gives the flower its soft, velvety appearance. Withoos follows the ridges and dense folds closely, turning texture into the subject of the study.</p>
+            <p class="botanical-specification"><strong>Medium</strong> Watercolor and gouache<br><strong>Sheet</strong> 36.9 × 24.1 cm</p>
+            <p class="botanical-credit">Credit: <a href="https://www.metmuseum.org/art/collection/search/370996" target="_blank" rel="noopener">The Metropolitan Museum of Art</a></p>
+          </div>
+        </article>
+        <article class="botanical-artwork">
+          <button class="botanical-image-button" type="button" data-view-image data-viewer-caption="Small stars, green leaves — Maria Moninckx, 1695" aria-label="Open Small stars, green leaves artwork">
+            <img src="images%20and%20media/Study%20of%20a%20Plant%20with%20Red-Purple%20Flowers%20(Sebastiana%20africana%20purpurea).jpg" alt="Maria Moninckx's plate of a plant with red-purple flowers and green leaves" loading="lazy">
+          </button>
+          <div class="botanical-artwork-copy">
+            <p class="collection-eyebrow">Maria Moninckx · 1695</p>
+            <h3>Small stars, green leaves</h3>
+            <p>This plate of <i>Sebastiana africana purpurea</i> belongs to the Moninckx Atlas, a visual record of plants grown at Amsterdam’s Hortus Medicus. Maria contributed around one hundred of the atlas’s botanical plates.</p>
+            <p class="botanical-specification"><strong>Medium</strong> Gouache on parchment<br><strong>Sheet</strong> 35.8 × 24.7 cm</p>
+            <p class="botanical-credit">Credit: <a href="https://www.metmuseum.org/art/collection/search/426478" target="_blank" rel="noopener">The Metropolitan Museum of Art</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="herbariumPanel" class="botanical-panel pad" role="tabpanel" aria-labelledby="herbariumTab" hidden>
+      <div class="collection-heading">
+        <h2>Pressed, dried, labelled</h2>
+        <p>Pressed plants keep their shape, labels and collection details for study.</p>
+      </div>
+      <div class="herbarium-gallery">
+        <article class="herbarium-work">
+          <button class="botanical-image-button herbarium-image-button" type="button" data-view-image data-viewer-caption="Elleanthus C. Presl — collected 1 April 1876" aria-label="Open Elleanthus C. Presl specimen">
+            <img src="images%20and%20media/Preserved%20specimen%20of%20Elleanthus%20C.Presl%20recorded%20on%201876-04-01.jpg" alt="Pressed Elleanthus C. Presl herbarium specimen" loading="lazy">
+          </button>
+          <div class="herbarium-work-copy">
+            <h3>Elleanthus C. Presl</h3>
+            <p>An orchid genus from tropical America. The mounted specimen preserves the plant’s form for identification and comparison.</p>
+            <p class="herbarium-record-date">Collected 1 April 1876</p>
+            <p class="herbarium-reference">Credit: <a href="https://apps.kew.org/herbcat/gotoHomePage.do" target="_blank" rel="noopener">Royal Botanic Gardens, Kew</a></p>
+          </div>
+        </article>
+        <article class="herbarium-work">
+          <button class="botanical-image-button herbarium-image-button" type="button" data-view-image data-viewer-caption="Hydrochorea corymbosa — collected 1 September 1852" aria-label="Open Hydrochorea corymbosa specimen">
+            <img src="images%20and%20media/Preserved%20specimen%20of%20Hydrochorea%20corymbosa%20(Rich.)%20Barneby%20%26%20J.W.Grimes%20recorded%20on%201852-09-01.jpg" alt="Pressed Hydrochorea corymbosa herbarium specimen" loading="lazy">
+          </button>
+          <div class="herbarium-work-copy">
+            <h3>Hydrochorea corymbosa</h3>
+            <p>A tropical American member of the legume family (Fabaceae), preserved as part of the historical record used in plant taxonomy and biogeography.</p>
+            <p class="herbarium-record-date">Collected 1 September 1852</p>
+            <p class="herbarium-reference">Credit: <a href="https://apps.kew.org/herbcat/gotoHomePage.do" target="_blank" rel="noopener">Royal Botanic Gardens, Kew</a></p>
+          </div>
+        </article>
+        <article class="herbarium-work">
+          <button class="botanical-image-button herbarium-image-button" type="button" data-view-image data-viewer-caption="Narcissus bulbocodium subsp. bulbocodium" aria-label="Open Narcissus bulbocodium specimen">
+            <img src="images%20and%20media/Preserved%20specimen%20of%20Narcissus%20bulbocodium%20subsp.%20bulbocodium.jpg" alt="Pressed Narcissus bulbocodium subsp. bulbocodium herbarium specimen" loading="lazy">
+          </button>
+          <div class="herbarium-work-copy">
+            <h3><i>Narcissus bulbocodium</i> subsp. <i>bulbocodium</i></h3>
+            <p>The hoop-petticoat daffodil is native to parts of the western Mediterranean and Iberian Peninsula. Its narrow leaves and distinctive flower are preserved for reference.</p>
+            <p class="herbarium-reference">Credit: <a href="https://apps.kew.org/herbcat/gotoHomePage.do" target="_blank" rel="noopener">Royal Botanic Gardens, Kew</a></p>
+          </div>
+        </article>
+        <article class="herbarium-work">
+          <button class="botanical-image-button herbarium-image-button" type="button" data-view-image data-viewer-caption="Palicourea thyrsiflora — collected 1 May 1906" aria-label="Open Palicourea thyrsiflora specimen">
+            <img src="images%20and%20media/Preserved%20specimen%20of%20Palicourea%20thyrsiflora%20(Ruiz%20%26%20Pav.)%20DC.%20recorded%20on%201906-05-01.jpg" alt="Pressed Palicourea thyrsiflora herbarium specimen" loading="lazy">
+          </button>
+          <div class="herbarium-work-copy">
+            <h3>Palicourea thyrsiflora</h3>
+            <p>A tropical South American shrub or small tree in the Rubiaceae, the coffee family. The sheet records its leaves and flowering structure.</p>
+            <p class="herbarium-record-date">Collected 1 May 1906</p>
+            <p class="herbarium-reference">Credit: <a href="https://apps.kew.org/herbcat/gotoHomePage.do" target="_blank" rel="noopener">Royal Botanic Gardens, Kew</a></p>
+          </div>
+        </article>
+        <article class="herbarium-work">
+          <button class="botanical-image-button herbarium-image-button" type="button" data-view-image data-viewer-caption="Stylosanthes viscosa" aria-label="Open Stylosanthes viscosa specimen">
+            <img src="images%20and%20media/Preserved%20specimen%20of%20Stylosanthes%20viscosa%20(L.)%20Sw..jpg" alt="Pressed Stylosanthes viscosa herbarium specimen" loading="lazy">
+          </button>
+          <div class="herbarium-work-copy">
+            <h3>Stylosanthes viscosa</h3>
+            <p>Known as sticky stylo, this tropical legume is used in pasture systems. Its preserved stems and leaves help with identification and comparison.</p>
+            <p class="herbarium-reference">Credit: <a href="https://apps.kew.org/herbcat/gotoHomePage.do" target="_blank" rel="noopener">Royal Botanic Gardens, Kew</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </section>
+  <!-- Full-size image viewer -->
+  <dialog id="botanicalImageViewer" class="botanical-image-viewer" aria-label="Artwork or specimen image">
+    <button class="exhibit-close" type="button" data-viewer-close aria-label="Close image viewer">×</button>
+    <figure><img data-viewer-image alt=""><figcaption data-viewer-caption></figcaption></figure>
+  </dialog>
+</main>
+<script src="js/botanical.js?v=8"></script>
+</body>
+</html>

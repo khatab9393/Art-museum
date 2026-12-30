@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cars | Special collection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <link href="css/special-collection.css?v=15" rel="stylesheet">
+</head>
+<body>
+<main id="sc" class="car-page">
+  <nav class="tabs" aria-label="Museum collections">
+    <a class="brand" href="special-collection.html" aria-label="Special collection home">Special collection</a>
+    <a class="on" href="cars.html" aria-current="page">Cars</a>
+    <a href="castles.html">Castles</a>
+    <a href="botanical.html">Botanical art</a>
+    <a href="rules.html">Museum rules</a>
+  </nav>
+  <section id="cars" class="on">
+    <header class="car-cover">
+      <div class="car-cover-copy">
+        <p class="collection-eyebrow">Near East Car Museum</p>
+        <h1>Refined engineering</h1>
+        <p>Distinctive machines, shaped by design and made to move.</p>
+      </div>
+      <figure class="car-cover-image">
+        <img src="images%20and%20media/2009_Lotus_Elise-S_1.jpg" alt="Orange-yellow Lotus Elise S on display">
+        <figcaption>Property of Near East Car Museum</figcaption>
+      </figure>
+    </header>
+    <section class="featured-vehicles pad" aria-labelledby="featuredTitle">
+      <p class="collection-eyebrow">A closer look</p>
+      <h2 id="featuredTitle">★ Featured vehicles</h2>
+      <div class="featured-grid" id="featuredVehicles">
+        <button class="featured-card" type="button" data-featured-vehicle="lotus-elise-s" aria-label="Open Lotus Elise S exhibit">
+          <span class="featured-card-image"><img src="images%20and%20media/2009_Lotus_Elise-S_1.jpg" alt="" loading="lazy"></span>
+          <span class="featured-card-copy"><strong>Lotus Elise S</strong></span>
+        </button>
+        <button class="featured-card" type="button" data-featured-vehicle="rolls-royce-silver-cloud-i" aria-label="Open Rolls-Royce Silver Cloud I exhibit">
+          <span class="featured-card-image"><img src="images%20and%20media/1955_Rolls-Royce_Silver-Cloud-I_CONFIRM-CAR_1.jpg" alt="" loading="lazy"></span>
+          <span class="featured-card-copy"><strong>Rolls-Royce Silver Cloud I</strong></span>
+        </button>
+        <button class="featured-card" type="button" data-featured-vehicle="subaru-impreza-wrx-sti" aria-label="Open Subaru Impreza WRX STI exhibit">
+          <span class="featured-card-image"><img src="images%20and%20media/2008_Subaru_Impreza_WRX-STi_CHECK-CAR_1.jpg" alt="" loading="lazy"></span>
+          <span class="featured-card-copy"><strong>Subaru Impreza WRX STI</strong></span>
+        </button>
+      </div>
+      <a class="collection-action featured-action" href="#carGallery">Explore car collection <span aria-hidden="true">↓</span></a>
+    </section>
+    <!-- Museum film carousel -->
+    <section class="car-film-section pad" aria-labelledby="carFilmHeading">
+      <div class="home-film-heading">
+        <p class="collection-eyebrow">Near East Car Museum</p>
+        <h2 id="carFilmHeading">Walk through the museum</h2>
+      </div>
+      <div class="film-carousel">
+        <div class="film-stage">
+          <video id="carMuseumFilm" class="is-portrait" controls playsinline preload="metadata" poster="images%20and%20media/museum-reel-vertical.jpg" aria-label="Near East Car Museum film">
+            <source id="carFilmSource" src="images%20and%20media/museum-reel-vertical.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+          <span class="museum-watermark">Property of Near East Car Museum</span>
+        </div>
+        <div class="film-caption">
+          <div><p class="film-count" id="carFilmCount">01 / 02</p><h3 id="carFilmTitle">A first look around</h3></div>
+          <div class="film-controls">
+            <button id="carFilmPrevious" type="button" aria-label="Previous museum film">←</button>
+            <button id="carFilmNext" type="button" aria-label="Next museum film">→</button>
+          </div>
+        </div>
+        <div class="film-dots" id="carFilmDots" role="group" aria-label="Choose a museum film">
+          <button type="button" data-film-index="0" data-film-title="A first look around" data-film-src="images%20and%20media/museum-reel-vertical.mp4" data-film-poster="images%20and%20media/museum-reel-vertical.jpg" data-film-orientation="portrait" aria-label="A first look around film" aria-pressed="true">01</button>
+          <button type="button" data-film-index="1" data-film-title="The collection in motion" data-film-src="images%20and%20media/museum-reel-wide.mp4" data-film-poster="images%20and%20media/museum-reel-wide.jpg" data-film-orientation="landscape" aria-label="The collection in motion film" aria-pressed="false">02</button>
+        </div>
+        <p class="film-status" id="carFilmStatus" aria-live="polite"></p>
+      </div>
+    </section>
+    <!-- Vehicle gallery -->
+    <section class="vehicle-gallery-section pad" id="carGallery">
+      <div class="collection-heading">
+        <p class="collection-eyebrow">Near East Car Museum</p>
+        <h2>Car collection</h2>
+      </div>
+      <div id="vehicleGallery" class="vehicle-gallery" aria-label="Vehicles in the collection">
+        <button class="vehicle-tile" type="button" data-vehicle="sunbeam-motorcycle" aria-label="View 1915 Sunbeam Motorcycle">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/1915_Sunbeam_Motorcycle_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>1915 · Motorcycle</span><strong>Sunbeam Motorcycle</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="rolls-royce-silver-cloud-i" aria-label="View 1955 Rolls-Royce Silver Cloud I">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/1955_Rolls-Royce_Silver-Cloud-I_CONFIRM-CAR_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>1955 · Luxury saloon</span><strong>Rolls-Royce Silver Cloud I</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="austin-princess" aria-label="View 1956 Austin Princess">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/1956_Austin_Princess_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>1956 · Luxury saloon</span><strong>Austin Princess</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="chevrolet-biscayne" aria-label="View 1958 Chevrolet Biscayne">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/1958_Chevrolet_Biscayne_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>1958 · Full-size saloon</span><strong>Chevrolet Biscayne</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="dodge-challenger-rt" aria-label="View 1970 Dodge Challenger R/T">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/1970_Dodge_Challenger_RT_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>1970 · American performance car</span><strong>Dodge Challenger R/T</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="amc-javelin-amx" aria-label="View 1971–1974 AMC Javelin AMX">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/1971_AMC_Javelin_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>1971–1974 · American performance car</span><strong>AMC Javelin AMX</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="chevrolet-corvette-c3" aria-label="View 1979 Chevrolet Corvette C3">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/1979_Chevrolet_Corvette_C3_CHECK-YEAR_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>1979 · American sports car</span><strong>Chevrolet Corvette C3</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="mitsubishi-lancer-evolution-vi" aria-label="View 2000 Mitsubishi Lancer Evolution VI Tommi Mäkinen Edition">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/2000_Mitsubishi_Lancer_Evo-VI_Tommi-Makinen_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>2000 · Rally-inspired performance car</span><strong>Mitsubishi Lancer Evolution VI Tommi Mäkinen Edition</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="subaru-impreza-wrx-sti" aria-label="View 2008 Subaru Impreza WRX STI">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/2008_Subaru_Impreza_WRX-STi_CHECK-CAR_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>2008 · Rally-inspired performance car</span><strong>Subaru Impreza WRX STI</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="lotus-elise-s" aria-label="View 2009 Lotus Elise S">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/2009_Lotus_Elise-S_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>2009 · Lightweight sports car</span><strong>Lotus Elise S</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="bugatti-type-35-replica" aria-label="View Bugatti Type 35 Replica">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/Bugatti-style_Blue_Racer_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>Replica Grand Prix racer</span><strong>Bugatti Type 35 Replica</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="mazda-rx-7-fd3s" aria-label="View Mazda RX-7 FD3S">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/Mazda_RX-7_Silver_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>1992–2002 · Rotary sports coupe</span><strong>Mazda RX-7 FD3S</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="mercedes-benz-sl-r230" aria-label="View Mercedes-Benz SL-Class R230">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/Mercedes-Benz_SL_Silver_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>2002–2011 · Grand touring coupe-roadster</span><strong>Mercedes-Benz SL-Class (R230)</strong></span>
+        </button>
+        <button class="vehicle-tile" type="button" data-vehicle="morgan-4-4-plus-4" aria-label="View Morgan 4/4 and Plus 4">
+          <span class="vehicle-tile-image"><img data-card-photo src="images%20and%20media/Red_Roadster_1.jpg" alt="" loading="lazy"><span class="vehicle-photo-count" hidden></span><span class="vehicle-watermark">Property of Near East Car Museum</span></span>
+          <span class="vehicle-tile-caption"><span>Hand-built British roadster</span><strong>Morgan 4/4 / Plus 4</strong></span>
+        </button>
+      </div>
+    </section>
+  </section>
+  <dialog id="carExhibit" class="exhibit-dialog" aria-labelledby="exhibitTitle">
+    <div id="carExhibitContent"></div>
+    <div class="exhibit-pagination">
+      <button type="button" data-exhibit-step="-1">Previous vehicle</button>
+      <span data-exhibit-position aria-live="polite"></span>
+      <button type="button" data-exhibit-step="1">Next vehicle</button>
+    </div>
+  </dialog>
+
+  <!-- Vehicle exhibit content -->
+  <div hidden>
+    <template id="vehicle-record-sunbeam-motorcycle">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 1915</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/1915_Sunbeam_Motorcycle_1.jpg" alt="1915 Sunbeam Motorcycle"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Sunbeam Motorcycle">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1915_Sunbeam_Motorcycle_1.jpg" data-alt="1915 Sunbeam Motorcycle, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/1915_Sunbeam_Motorcycle_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1915_Sunbeam_Motorcycle_2.jpg" data-alt="1915 Sunbeam Motorcycle, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/1915_Sunbeam_Motorcycle_2.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1915_Sunbeam_Motorcycle_3.jpg" data-alt="1915 Sunbeam Motorcycle, photograph 3" aria-label="Show photograph 3"><img src="images%20and%20media/1915_Sunbeam_Motorcycle_3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Motorcycle</p><h2 id="exhibitTitle">Sunbeam Motorcycle</h2>
+        <p>The 1915 3½ hp Sunbeam paired a 499 cc side-valve single with a three-speed hand-change gearbox. Its fully enclosed chaincase reflected the company’s bicycle-making roots, while General Service versions went to Allied forces during the First World War.</p>
+        <dl class="exhibit-facts"><div><dt>Manufacturer</dt><dd>John Marston Ltd.</dd></div><div><dt>Engine</dt><dd>499 cc side-valve single</dd></div><div><dt>Transmission</dt><dd>3-speed hand-change</dd></div><div><dt>Rated power</dt><dd>3.5 hp</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-rolls-royce-silver-cloud-i">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 1955</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/1955_Rolls-Royce_Silver-Cloud-I_CONFIRM-CAR_1.jpg" alt="1955 Rolls-Royce Silver Cloud I"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Rolls-Royce Silver Cloud I">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1955_Rolls-Royce_Silver-Cloud-I_CONFIRM-CAR_1.jpg" data-alt="1955 Rolls-Royce Silver Cloud I, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/1955_Rolls-Royce_Silver-Cloud-I_CONFIRM-CAR_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1955_Rolls-Royce_Silver-Cloud-I_CONFIRM-CAR_2.jpg" data-alt="1955 Rolls-Royce Silver Cloud I, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/1955_Rolls-Royce_Silver-Cloud-I_CONFIRM-CAR_2.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Luxury saloon</p><h2 id="exhibitTitle">Rolls-Royce Silver Cloud I</h2>
+        <p>Designed by John P. Blatchley, the Silver Cloud I made refinement its defining quality. Its 4.9-litre inline-six and Hydramatic automatic suited quiet, unhurried journeys more than outright speed.</p>
+        <dl class="exhibit-facts"><div><dt>Production</dt><dd>1955–1958</dd></div><div><dt>Engine</dt><dd>4,887 cc inline-six</dd></div><div><dt>Transmission</dt><dd>4-speed Hydramatic automatic</dd></div><div><dt>Top speed</dt><dd>About 100–106 mph</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-austin-princess">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 1956</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/1956_Austin_Princess_1.jpg" alt="1956 Austin Princess"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Austin Princess">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1956_Austin_Princess_1.jpg" data-alt="1956 Austin Princess, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/1956_Austin_Princess_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1956_Austin_Princess_2.jpg" data-alt="1956 Austin Princess, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/1956_Austin_Princess_2.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Luxury saloon</p><h2 id="exhibitTitle">Austin Princess</h2>
+        <p>Introduced in 1956, the Princess IV paired Austin’s A135 mechanicals with formal coachwork often supplied by Vanden Plas. Its spacious, carefully finished cabin offered an alternative to Britain’s costliest luxury saloons.</p>
+        <dl class="exhibit-facts"><div><dt>Production</dt><dd>1956–1959</dd></div><div><dt>Engine</dt><dd>3,991 cc inline-six</dd></div><div><dt>Power</dt><dd>About 150 bhp</dd></div><div><dt>Transmission</dt><dd>Hydramatic automatic</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-chevrolet-biscayne">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 1958</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/1958_Chevrolet_Biscayne_1.jpg" alt="1958 Chevrolet Biscayne"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Chevrolet Biscayne">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1958_Chevrolet_Biscayne_1.jpg" data-alt="1958 Chevrolet Biscayne, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/1958_Chevrolet_Biscayne_1.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Full-size saloon</p><h2 id="exhibitTitle">Chevrolet Biscayne</h2>
+        <p>The 1958 Biscayne sat below Chevrolet’s Bel Air and Impala as a practical, full-size model for families and fleets. A new X-frame chassis, coil springs and twin headlamps gave its value-focused brief unmistakable late-1950s style.</p>
+        <dl class="exhibit-facts"><div><dt>Model year</dt><dd>1958</dd></div><div><dt>Base engine</dt><dd>3.9-litre Blue Flame inline-six</dd></div><div><dt>Options</dt><dd>283 or 348 cu in V8s</dd></div><div><dt>Chassis</dt><dd>Cruciform X-frame</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-dodge-challenger-rt">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 1970</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/1970_Dodge_Challenger_RT_1.jpg" alt="1970 Dodge Challenger R/T"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Dodge Challenger R/T">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1970_Dodge_Challenger_RT_1.jpg" data-alt="1970 Dodge Challenger R/T, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/1970_Dodge_Challenger_RT_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1970_Dodge_Challenger_RT_2.jpg" data-alt="1970 Dodge Challenger R/T, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/1970_Dodge_Challenger_RT_2.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">American performance car</p><h2 id="exhibitTitle">Dodge Challenger R/T</h2>
+        <p>The 1970 R/T brought the Challenger’s E-body shape into the muscle-car field. Its standard 383 cu in Magnum V8 was joined by optional 440 engines and the range-topping 426 Hemi.</p>
+        <dl class="exhibit-facts"><div><dt>Standard engine</dt><dd>383 cu in (6.3 L) V8</dd></div><div><dt>Standard rating</dt><dd>335 gross hp</dd></div><div><dt>Options</dt><dd>440 Magnum, 440 Six-Pack or 426 Hemi</dd></div><div><dt>Drive</dt><dd>Rear-wheel drive</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-amc-javelin-amx">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 1971–1974</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/1971_AMC_Javelin_1.jpg" alt="Yellow AMC Javelin AMX"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of AMC Javelin AMX">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1971_AMC_Javelin_1.jpg" data-alt="Yellow AMC Javelin AMX, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/1971_AMC_Javelin_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1971_AMC_Javelin_2.jpg" data-alt="Yellow AMC Javelin AMX, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/1971_AMC_Javelin_2.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">American performance car</p><h2 id="exhibitTitle">AMC Javelin AMX</h2>
+        <p>The AMX was the performance version of AMC’s second-generation Javelin pony car. A 401 cu in V8 and the optional Go Package brought extra muscle and handling, while Javelin AMXs helped AMC win SCCA Trans-Am championships in 1971 and 1972.</p>
+        <dl class="exhibit-facts"><div><dt>Production</dt><dd>1971–1974</dd></div><div><dt>Top engine option</dt><dd>401 cu in (6.6 L) V8</dd></div><div><dt>Performance package</dt><dd>Go Package</dd></div><div><dt>Finish</dt><dd>Yellow</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-chevrolet-corvette-c3">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 1979</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/1979_Chevrolet_Corvette_C3_CHECK-YEAR_1.jpg" alt="1979 Chevrolet Corvette C3"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Chevrolet Corvette C3">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1979_Chevrolet_Corvette_C3_CHECK-YEAR_1.jpg" data-alt="1979 Chevrolet Corvette C3, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/1979_Chevrolet_Corvette_C3_CHECK-YEAR_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1979_Chevrolet_Corvette_C3_CHECK-YEAR_2.jpg" data-alt="1979 Chevrolet Corvette C3, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/1979_Chevrolet_Corvette_C3_CHECK-YEAR_2.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/1979_Chevrolet_Corvette_C3_CHECK-YEAR_3.jpg" data-alt="1979 Chevrolet Corvette C3, photograph 3" aria-label="Show photograph 3"><img src="images%20and%20media/1979_Chevrolet_Corvette_C3_CHECK-YEAR_3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">American sports car</p><h2 id="exhibitTitle">Chevrolet Corvette C3</h2>
+        <p>The C3’s sweeping fiberglass body gave the 1979 Corvette its long, low profile. That model year set a Corvette production record; buyers could choose the 350 cu in L48 V8 or the stronger L82.</p>
+        <dl class="exhibit-facts"><div><dt>Model year</dt><dd>1979</dd></div><div><dt>Engine</dt><dd>350 cu in (5.7 L) V8</dd></div><div><dt>Power</dt><dd>195 hp L48 · 225 hp L82</dd></div><div><dt>Production</dt><dd>53,807 Corvettes</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-mitsubishi-lancer-evolution-vi">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 2000</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/2000_Mitsubishi_Lancer_Evo-VI_Tommi-Makinen_1.jpg" alt="2000 Mitsubishi Lancer Evolution VI Tommi Mäkinen Edition"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Mitsubishi Lancer Evolution VI">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/2000_Mitsubishi_Lancer_Evo-VI_Tommi-Makinen_1.jpg" data-alt="Mitsubishi Lancer Evolution VI Tommi Mäkinen Edition, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/2000_Mitsubishi_Lancer_Evo-VI_Tommi-Makinen_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/2000_Mitsubishi_Lancer_Evo-VI_Tommi-Makinen_2.jpg" data-alt="Mitsubishi Lancer Evolution VI Tommi Mäkinen Edition, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/2000_Mitsubishi_Lancer_Evo-VI_Tommi-Makinen_2.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/2000_Mitsubishi_Lancer_Evo-VI_Tommi-Makinen_3.jpg" data-alt="Mitsubishi Lancer Evolution VI Tommi Mäkinen Edition, photograph 3" aria-label="Show photograph 3"><img src="images%20and%20media/2000_Mitsubishi_Lancer_Evo-VI_Tommi-Makinen_3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Rally-inspired performance car</p><h2 id="exhibitTitle">Mitsubishi Lancer Evolution VI Tommi Mäkinen Edition</h2>
+        <p>Named for the Finnish driver who won four consecutive World Rally Championship titles, this limited Evolution VI edition carried rally engineering onto the road. Its turbocharged 4G63 engine, all-wheel drive and revised suspension made it a standout of the “Evo 6.5” range.</p>
+        <dl class="exhibit-facts"><div><dt>Engine</dt><dd>2.0 L turbocharged 4G63</dd></div><div><dt>Output</dt><dd>280 PS (276 hp)</dd></div><div><dt>Drive</dt><dd>All-wheel drive</dd></div><div><dt>Transmission</dt><dd>5-speed manual</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-subaru-impreza-wrx-sti">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 2008</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/2008_Subaru_Impreza_WRX-STi_CHECK-CAR_1.jpg" alt="2008 Subaru Impreza WRX STI"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Subaru Impreza WRX STI">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/2008_Subaru_Impreza_WRX-STi_CHECK-CAR_1.jpg" data-alt="2008 Subaru Impreza WRX STI, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/2008_Subaru_Impreza_WRX-STi_CHECK-CAR_1.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Rally-inspired performance car</p><h2 id="exhibitTitle">Subaru Impreza WRX STI</h2>
+        <p>The 2008 WRX STI brought Subaru’s rally-derived formula to a road car: a turbocharged flat-four, symmetrical all-wheel drive and a close-ratio manual gearbox. Output varied by market, with the US version rated at 305 horsepower.</p>
+        <dl class="exhibit-facts"><div><dt>Engine</dt><dd>2.5 L turbocharged boxer-four</dd></div><div><dt>US output</dt><dd>305 hp</dd></div><div><dt>Drive</dt><dd>Symmetrical all-wheel drive</dd></div><div><dt>Transmission</dt><dd>6-speed manual</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-lotus-elise-s">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 2009</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/2009_Lotus_Elise-S_1.jpg" alt="2009 Lotus Elise S"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Lotus Elise S">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/2009_Lotus_Elise-S_1.jpg" data-alt="2009 Lotus Elise S, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/2009_Lotus_Elise-S_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/2009_Lotus_Elise-S_2.jpg" data-alt="2009 Lotus Elise S, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/2009_Lotus_Elise-S_2.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/2009_Lotus_Elise-S_3.jpg" data-alt="2009 Lotus Elise S, photograph 3" aria-label="Show photograph 3"><img src="images%20and%20media/2009_Lotus_Elise-S_3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Lightweight sports car</p><h2 id="exhibitTitle">Lotus Elise S</h2>
+        <p>The 2009 Elise S followed Colin Chapman’s “simplify, then add lightness” philosophy. A Toyota-sourced 1.8-litre engine, rear-wheel drive and a bonded aluminium chassis made low weight and precise handling central to the experience.</p>
+        <dl class="exhibit-facts"><div><dt>Engine</dt><dd>1.8 L Toyota inline-four</dd></div><div><dt>Output</dt><dd>About 134–136 hp</dd></div><div><dt>Drive</dt><dd>Rear-wheel drive</dd></div><div><dt>Chassis</dt><dd>Bonded aluminium</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-bugatti-type-35-replica">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · Grand Prix racer</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/Bugatti-style_Blue_Racer_1.jpg" alt="Blue Bugatti Type 35-inspired replica racer"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Bugatti Type 35 Replica">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Bugatti-style_Blue_Racer_1.jpg" data-alt="Blue Bugatti Type 35-inspired racer, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/Bugatti-style_Blue_Racer_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Bugatti-style_Blue_Racer_2.jpg" data-alt="Blue Bugatti Type 35-inspired racer, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/Bugatti-style_Blue_Racer_2.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Bugatti-style_Blue_Racer_3.jpg" data-alt="Blue Bugatti Type 35-inspired racer, photograph 3" aria-label="Show photograph 3"><img src="images%20and%20media/Bugatti-style_Blue_Racer_3.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Bugatti-style_Blue_Racer_4.jpg" data-alt="Blue Bugatti Type 35-inspired racer, photograph 4" aria-label="Show photograph 4"><img src="images%20and%20media/Bugatti-style_Blue_Racer_4.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Replica Grand Prix racer</p><h2 id="exhibitTitle">Bugatti Type 35 Replica</h2>
+        <p>The blue body, open wheels and horseshoe grille evoke Bugatti’s Type 35, introduced in 1924 and celebrated as one of its era’s most successful Grand Prix cars. Period Type 35s used straight-eight engines; modern replicas vary in their construction and performance.</p>
+        <dl class="exhibit-facts"><div><dt>Inspiration</dt><dd>Bugatti Type 35 (1924–1930)</dd></div><div><dt>Period engines</dt><dd>2.0 L or supercharged 2.3 L straight-eight</dd></div><div><dt>Body</dt><dd>Open-wheel Grand Prix style</dd></div><div><dt>Replica specification</dt><dd>Varies by builder</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-mazda-rx-7-fd3s">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 1992–2002</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/Mazda_RX-7_Silver_1.jpg" alt="Silver Mazda RX-7 FD3S with VeilSide body kit"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Mazda RX-7 FD3S">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Mazda_RX-7_Silver_1.jpg" data-alt="Silver Mazda RX-7 FD3S, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/Mazda_RX-7_Silver_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Mazda_RX-7_Silver_2.jpg" data-alt="Silver Mazda RX-7 FD3S, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/Mazda_RX-7_Silver_2.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Rotary sports coupe · VeilSide body kit</p><h2 id="exhibitTitle">Mazda RX-7 FD3S</h2>
+        <p>The FD was the final RX-7 generation, powered by Mazda’s compact 1.3-litre twin-rotor rotary with sequential twin turbos. This silver coupe’s VeilSide body kit broadens its profile; the styling package does not by itself indicate changes to engine power.</p>
+        <dl class="exhibit-facts"><div><dt>Engine</dt><dd>1.3 L twin-rotor 13B-REW</dd></div><div><dt>Induction</dt><dd>Sequential twin-turbo</dd></div><div><dt>Output</dt><dd>About 237–255 hp, market dependent</dd></div><div><dt>Body kit</dt><dd>VeilSide aftermarket package</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-mercedes-benz-sl-r230">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · 2002–2011</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/Mercedes-Benz_SL_Silver_1.jpg" alt="Silver Mercedes-Benz SL-Class R230"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Mercedes-Benz SL-Class">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Mercedes-Benz_SL_Silver_1.jpg" data-alt="Silver Mercedes-Benz SL-Class R230" aria-label="Show photograph 1"><img src="images%20and%20media/Mercedes-Benz_SL_Silver_1.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Grand touring coupe-roadster</p><h2 id="exhibitTitle">Mercedes-Benz SL-Class (R230)</h2>
+        <p>The R230 paired long-distance comfort with a Vario hardtop that retracts to turn the roadster into a coupe. The generation offered V6, V8 and V12 engines, including high-output AMG versions; the silver widebody appearance may include AMG or aftermarket styling.</p>
+        <dl class="exhibit-facts"><div><dt>Production</dt><dd>2001–2011</dd></div><div><dt>Roof</dt><dd>Retractable Vario hardtop</dd></div><div><dt>Engine range</dt><dd>V6, V8 and V12 options</dd></div><div><dt>Production total</dt><dd>About 169,000</dd></div></dl>
+      </div></div>
+    </template>
+    <template id="vehicle-record-morgan-4-4-plus-4">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Near East Car Museum · British roadster</p><button class="exhibit-close" type="button" aria-label="Close exhibit">×</button></div>
+      <div class="exhibit-layout"><div class="exhibit-visual">
+        <figure class="exhibit-image"><img src="images%20and%20media/Red_Roadster_1.jpg" alt="Red Morgan 4/4 or Plus 4 roadster"><figcaption class="vehicle-watermark">Property of Near East Car Museum</figcaption></figure>
+        <div class="exhibit-thumbnails" aria-label="More views of Morgan 4/4 and Plus 4">
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Red_Roadster_1.jpg" data-alt="Red Morgan roadster, photograph 1" aria-label="Show photograph 1"><img src="images%20and%20media/Red_Roadster_1.jpg" alt="" loading="lazy"></button>
+          <button class="exhibit-thumb" type="button" data-photo="images%20and%20media/Red_Roadster_2.jpg" data-alt="Red Morgan roadster, photograph 2" aria-label="Show photograph 2"><img src="images%20and%20media/Red_Roadster_2.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div><div class="exhibit-description"><p class="exhibit-kind">Hand-built British roadster</p><h2 id="exhibitTitle">Morgan 4/4 / Plus 4</h2>
+        <p>Founded by H.F.S. Morgan in Malvern in 1910, Morgan became known for hand-built, open two-seaters with traditional ash-framed construction. The 4/4 name refers to four wheels and four cylinders; Plus 4 models brought stronger engines across several production periods.</p>
+        <dl class="exhibit-facts"><div><dt>Manufacturer</dt><dd>Morgan Motor Company</dd></div><div><dt>4/4 production</dt><dd>1936–2018</dd></div><div><dt>Plus 4 production</dt><dd>1950–1969 · 1985–2000 · 2005–2020</dd></div><div><dt>Construction</dt><dd>Traditional ash-wood frame</dd></div></dl>
+      </div></div>
+    </template>
+  </div>
+</main>
+<script src="js/cars.js?v=11"></script>
+<script src="js/car-films.js?v=3"></script>
+</body>
+</html>
