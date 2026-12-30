@@ -1,0 +1,699 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#171b18}
+#sc{min-height:100vh;font-family:Poppins,sans-serif}
+#sc h1,#sc h2,#sc h3{font-family:Lora,serif}
+#sc img{display:block;max-width:100%;object-position:center}
+#sc .pad{padding-left:clamp(1.25rem,6vw,5.5rem);padding-right:clamp(1.25rem,6vw,5.5rem)}
+#sc>section{display:none}
+#sc>section.on{display:block;animation:collection-in .45s ease-out}
+@keyframes collection-in{from{opacity:0}}
+#sc .tabs{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(1rem,3vw,2.4rem);margin:0;padding:.85rem clamp(1.25rem,5vw,4.5rem);background:#202622}
+#sc .tabs a{padding:.35rem 0;border-bottom:2px solid transparent;color:#f5f0e5;text-decoration:none;font-size:.81rem}
+#sc .tabs a:hover,#sc .tabs a:focus-visible{color:#dfb06c}
+#sc .tabs a.on{border-color:#dfb06c;color:#dfb06c}
+#sc .tabs .brand{margin-right:auto;border:0;font:700 1.65rem/1 Lora,serif;letter-spacing:-.08em}
+#sc .collection-eyebrow{margin:0;color:#a45c39;font-size:.7rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+#sc .collection-heading{margin-bottom:1.6rem}
+#sc .collection-heading h2{margin:.45rem 0 0;font-size:clamp(1.8rem,3.2vw,2.7rem)}
+#sc :focus-visible{outline:3px solid #d59b63;outline-offset:3px}
+
+/* Home */
+#sc.home-page{background:#1b201d;color:#f4efe6}
+.home-hero{position:relative;overflow:hidden;padding:clamp(4rem,10vw,8rem) clamp(1.25rem,10vw,9rem) clamp(3.5rem,8vw,6rem);background:radial-gradient(ellipse at 82% 18%,#465047 0,#29342e 34%,#1b201d 76%)}
+.home-hero:after{position:absolute;right:10%;bottom:-4rem;width:16rem;height:16rem;border:1px solid #aeb9a126;border-radius:50%;content:"";box-shadow:0 0 0 3rem #aeb9a10c,0 0 0 6rem #aeb9a108}
+.home-kicker{margin:0;color:#dfb06c;font-size:.72rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+.home-hero h1{position:relative;z-index:1;margin:.9rem 0 1.1rem;font-size:clamp(3.2rem,8vw,7.3rem);line-height:.98}
+.home-hero>p:last-child{position:relative;z-index:1;max-width:40rem;margin:0;color:#d8d9d1;font-size:1rem;line-height:1.8}
+.home-film-section{padding-top:3rem;padding-bottom:3.5rem}
+.home-film-heading{margin-bottom:1.4rem}
+.home-film-heading h2,.home-collections-heading h2{margin:.45rem 0;font-size:clamp(1.8rem,3.2vw,2.8rem)}
+.home-film-heading>p:last-child{margin:0;color:#c5c9c1;font-size:.9rem}
+.film-carousel{max-width:78rem;margin:0 auto}
+.film-stage{position:relative;display:grid;min-height:clamp(22rem,53vw,43rem);place-items:center;overflow:hidden;background:#090c0a}
+.film-stage video{display:block;width:100%;height:min(72vh,43rem);object-fit:contain;background:#090c0a}
+.film-stage video.is-portrait{width:auto;max-width:100%;height:min(72vh,43rem);aspect-ratio:9/16}
+.film-stage video.is-landscape{width:100%;height:auto;max-height:72vh;aspect-ratio:16/9}
+.museum-watermark{position:absolute;right:.8rem;bottom:.8rem;max-width:calc(100% - 1.6rem);padding:.38rem .55rem;background:#111b;color:#fff;font-size:.68rem;letter-spacing:.03em}
+.film-caption{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0 .6rem;border-bottom:1px solid #515850}
+.film-count{margin:0;color:#dfb06c;font-size:.7rem;letter-spacing:.12em}
+.film-caption h3{margin:.3rem 0 0;font-size:1.25rem}
+.film-controls{display:flex;gap:.45rem}
+.film-controls button,.film-dots button{border:1px solid #747b71;background:transparent;color:#f4efe6;cursor:pointer}
+.film-controls button{width:2.6rem;height:2.6rem;font-size:1.15rem}
+.film-controls button:hover,.film-dots button:hover{border-color:#dfb06c;color:#dfb06c}
+.film-dots{display:flex;gap:.45rem;padding-top:.7rem}
+.film-dots button{min-width:2.2rem;padding:.3rem .5rem;font:500 .68rem Poppins,sans-serif}
+.film-dots button[aria-pressed=true]{border-color:#dfb06c;background:#dfb06c;color:#1b201d}
+.film-status{min-height:1.2rem;margin:.5rem 0 0;color:#e3c18f;font-size:.76rem}
+.home-collections{padding-top:2rem;padding-bottom:5rem;background:#e8e5df;color:#292d29}
+.home-collections-heading{margin-bottom:1.4rem}
+.home-collections .home-kicker{color:#8e5238}
+.home-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.collection-tile{position:relative;display:grid;grid-template-columns:3rem minmax(0,1fr) 2rem;align-items:center;gap:1rem;min-height:8rem;padding:1.15rem 1.3rem;overflow:hidden;background:#d7d6cf;color:#292d29;text-decoration:none;transition:transform .2s,background .2s}
+.collection-tile:hover{transform:translateY(-3px);background:#d0d0c7;color:#292d29}
+.tile-mark{display:grid;place-items:center;width:2.7rem;height:2.7rem;border:1px solid #7b8279;border-radius:50%;font:500 .7rem Poppins,sans-serif}
+.tile-copy{display:grid;gap:.35rem}
+.tile-copy strong{font:700 1.12rem Lora,serif}
+.tile-copy small{color:#5d645b;font-size:.75rem}
+.tile-arrow{justify-self:end;font-size:1.2rem}
+.tile-cars{background:#d8c6b5}.tile-castles{background:#c9d0c8}.tile-botanical{background:#d1d8c8}.tile-rules{background:#d8d2c8}
+
+/* Car collection */
+#sc.car-page{background:#e8e5df;color:#292d29}
+#sc.car-page .tabs{background:#252a28}
+#sc.car-page .tabs a.on{border-color:#d39a67;color:#d39a67}
+#sc.car-page .collection-eyebrow{color:#925b3e}
+.car-cover{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);min-height:31rem;background:#303733;color:#f4efe6}
+.car-cover-copy{align-self:center;padding:clamp(2rem,6vw,5.5rem)}
+.car-cover h1{max-width:10ch;margin:.8rem 0 1rem;font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.02}
+.car-cover-copy>p:not(.collection-eyebrow){max-width:29rem;margin:0;color:#d8d8d0;font-size:.95rem;line-height:1.8}
+.collection-action{display:inline-flex;gap:.8rem;align-items:center;margin-top:1.7rem;padding:.7rem 0;border-bottom:1px solid #d39a67;color:#f1d0a8;text-decoration:none;font-size:.8rem}
+.car-cover-image{position:relative;min-height:24rem;margin:0;background:#202522}
+.car-cover-image img{width:100%;height:100%;min-height:24rem;object-fit:cover}
+.car-cover-image figcaption{position:absolute;right:1rem;bottom:1rem;padding:.42rem .6rem;background:#101511c9;color:#fff;font-size:.68rem}
+.car-film-section{background:#232a26;color:#f4efe6}
+.car-film-section .collection-eyebrow{color:#dfb06c}
+.car-film-section .home-film-heading>p:last-child{color:#c5c9c1;font-size:.9rem;line-height:1.7}
+.vehicle-gallery-section{padding-top:3.5rem;padding-bottom:5rem}
+.vehicle-gallery-section .collection-heading>p:last-child{margin:.65rem 0 0;color:#62635e;font-size:.8rem}
+.vehicle-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.vehicle-tile{min-width:0;padding:0;overflow:hidden;border:0;background:#f6f3ed;color:#262b28;text-align:left;cursor:pointer;box-shadow:0 .4rem 1.2rem #30373312}
+.vehicle-tile-image{position:relative;display:block;overflow:hidden;background:#d0cec6}
+.vehicle-tile-image img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .35s}
+.vehicle-tile:hover .vehicle-tile-image img{transform:scale(1.035)}
+.vehicle-photo-count{position:absolute;top:.5rem;left:.5rem;padding:.3rem .45rem;background:#101511d9;color:#fff;font-size:.62rem;letter-spacing:.08em}
+.vehicle-watermark{position:absolute;right:.45rem;bottom:.45rem;padding:.3rem .42rem;background:#101511c7;color:#fff;font-size:.55rem;line-height:1.3}
+.vehicle-tile-caption{display:grid;gap:.25rem;padding:.85rem .9rem 1rem}
+.vehicle-tile-caption>span{color:#945d3d;font-size:.7rem}
+.vehicle-tile-caption strong{font:700 .95rem/1.35 Lora,serif}
+
+/* Exhibit dialogs */
+.exhibit-dialog{width:min(68rem,calc(100vw - 2rem));max-width:none;max-height:calc(100vh - 2rem);padding:0;overflow:auto;border:1px solid #d3cec2;background:#f6f3ed;color:#292d29;box-shadow:0 1rem 4rem #0005}
+.exhibit-dialog::backdrop{background:#111914c9;backdrop-filter:blur(3px)}
+.exhibit-topline{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.35rem;border-bottom:1px solid #ded9cf}
+.exhibit-topline .collection-eyebrow{color:#925b3e}
+.exhibit-close{flex:0 0 2.4rem;width:2.4rem;height:2.4rem;border:1px solid #a5a69c;background:transparent;color:#303530;font-size:1.5rem;line-height:1;cursor:pointer}
+.exhibit-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(16rem,.9fr);gap:clamp(1.2rem,3vw,2.4rem);padding:clamp(1.1rem,3vw,2rem)}
+.exhibit-visual{min-width:0}
+.exhibit-image{position:relative;margin:0;background:#d4d1c9}
+.exhibit-image img{width:100%;max-height:62vh;aspect-ratio:4/3;object-fit:contain}
+.exhibit-image .vehicle-watermark{font-size:.65rem}
+.exhibit-thumbnails{display:flex;gap:.5rem;overflow-x:auto;padding-top:.65rem}
+.exhibit-thumb{flex:0 0 5rem;padding:0;border:2px solid transparent;background:#d5d3cc;cursor:pointer}
+.exhibit-thumb:hover,.exhibit-thumb:focus-visible{border-color:#925b3e}
+.exhibit-thumb img{width:100%;height:3.3rem;object-fit:cover}
+.exhibit-description{align-self:center}
+.exhibit-kind{margin:0 0 .4rem;color:#945d3d;font-size:.75rem}
+.exhibit-description h2,.castle-exhibit-copy h2{margin:.3rem 0 .85rem;font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.15}
+.exhibit-description>p:not(.exhibit-kind){font-size:.9rem;line-height:1.8}
+.exhibit-facts{margin:1.2rem 0 0;border-top:1px solid #d7d2c8}
+.exhibit-facts>div{display:grid;grid-template-columns:minmax(7rem,.7fr) minmax(0,1.3fr);gap:.8rem;padding:.55rem 0;border-bottom:1px solid #d7d2c8}
+.exhibit-facts dt{color:#62635e;font-size:.75rem;font-weight:500}
+.exhibit-facts dd{margin:0;font-size:.8rem;line-height:1.5}
+.exhibit-pagination{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.9rem 1.35rem;border-top:1px solid #ded9cf}
+.exhibit-pagination button{padding:.45rem 0;border:0;background:transparent;color:#784a32;font:500 .76rem Poppins,sans-serif;cursor:pointer}
+.exhibit-pagination button:disabled{opacity:.42;cursor:not-allowed}
+.exhibit-pagination span{color:#65695f;font-size:.7rem;letter-spacing:.1em}
+
+/* Castle collection */
+#sc.castle-page{background:#e8e1d1;color:#2c3b39}
+#sc.castle-page .tabs{background:#273c3b}
+#sc.castle-page .tabs a.on{border-color:#d6b47a;color:#d6b47a}
+#sc.castle-page .collection-eyebrow{color:#986345}
+.castle-cover{padding:clamp(3.5rem,8vw,7rem) clamp(1.25rem,9vw,9rem);background:linear-gradient(120deg,#293f3c,#4b6258);color:#f4efe6}
+.castle-cover .collection-eyebrow{color:#e0c493}
+.castle-cover h1{margin:.75rem 0 .8rem;font-size:clamp(3rem,7vw,6rem);line-height:1}
+.castle-cover>p:last-child{max-width:38rem;margin:0;color:#e3e5dc;font-size:1rem;line-height:1.8}
+.castle-gallery-section{padding-top:3.5rem;padding-bottom:4rem}
+.castle-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.castle-tile{position:relative;min-width:0;padding:0;overflow:hidden;border:1px solid #d5ccba;background:#f3eee2;color:#293d39;text-align:left;cursor:pointer}
+.castle-tile-image{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(145deg,#b4b8a8,#d9d3c4)}
+.castle-tile-image img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .35s}
+.castle-tile:hover .castle-tile-image img{transform:scale(1.04)}
+.castle-tile-number{position:absolute;top:.7rem;left:.7rem;display:grid;place-items:center;width:2rem;height:2rem;border:1px solid #f4efe4;background:#273c3bdc;color:#f4efe6;font-size:.67rem}
+.castle-tile-caption{display:grid;gap:.3rem;padding:1rem}
+.castle-tile-caption small{color:#8c593d;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.castle-tile-caption strong{font:700 1.15rem Lora,serif}
+.castle-dialog{width:min(74rem,calc(100vw - 2rem))}
+.castle-exhibit-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(17rem,.95fr);gap:clamp(1.25rem,3vw,2.5rem);padding:clamp(1.1rem,3vw,2rem)}
+.castle-exhibit-gallery{min-width:0}
+.castle-exhibit-image{position:relative;margin:0;background:#d1c9b8}
+.castle-exhibit-image img{width:100%;max-height:60vh;aspect-ratio:4/3;object-fit:contain}
+.castle-exhibit-copy{align-self:center}
+.castle-exhibit-period{margin:0 0 1rem;color:#687168;font-size:.76rem;line-height:1.6}
+.castle-exhibit-caption{font-size:.87rem;line-height:1.8}
+.castle-exhibit-copy h3{margin:1.2rem 0 .6rem;font-size:1rem}
+.castle-exhibit-copy ul{display:grid;gap:.35rem;margin:0;padding-left:1.1rem}
+.castle-exhibit-copy li{font-size:.78rem;line-height:1.6}
+.castle-exhibit-location{margin:1.2rem 0 .6rem;color:#555f56;font-size:.76rem;line-height:1.6}
+.map-link{display:inline-flex;gap:.5rem;align-items:center;color:#784a32;font-size:.77rem}
+
+/* Visitor guide */
+#sc.rules-page{background:#e7e5dc;color:#283b3c}
+#sc.rules-page .tabs{background:#193b42}
+#sc.rules-page .tabs a.on{border-color:#e2b47a;color:#e2b47a}
+#sc.rules-page .collection-eyebrow{color:#e2b47a}
+.rules-cover{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end;padding:clamp(3.5rem,8vw,6.5rem) clamp(1.25rem,9vw,9rem);background:linear-gradient(125deg,#123b43,#24525a);color:#f5f0e5}
+.rules-cover h1{margin:.75rem 0 1rem;font-size:clamp(3rem,7vw,6rem);line-height:1}
+.rules-cover>div:first-child>p:last-child{max-width:42rem;margin:0;color:#e3e8e3;font-size:.95rem;line-height:1.8}
+.rules-cover-mark{display:grid;grid-template-columns:auto auto;gap:.8rem;align-items:center;padding:1rem 0 1rem 1.2rem;border-left:1px solid #9aada6}
+.rules-cover-mark span{font:700 4.5rem/.9 Lora,serif;color:#e2b47a}
+.rules-cover-mark small{color:#edf0e9;font-size:.72rem;line-height:1.6;letter-spacing:.08em;text-transform:uppercase}
+.rule-group-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding-top:3.5rem;padding-bottom:2rem}
+.rule-group{padding:1.2rem;background:#f3f1e9;border:1px solid #d1d1c6}
+.rule-group h2{min-height:2.5rem;margin:0 0 1rem;font-size:1.2rem}
+.rule-group ol{display:grid;gap:.55rem;margin:0;padding:0;list-style:none}
+.rule-group li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.7rem;align-items:center;min-height:4.2rem;padding:.65rem;background:#fbfaf5}
+.rule-number{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:#e7dfd1;color:#8f5034;font-size:.66rem}
+.rule-group li>span:last-child{font-size:.8rem;line-height:1.55}
+.rules-help{display:flex;gap:.75rem;align-items:center;padding-top:1rem;padding-bottom:3.5rem;color:#4f5c55;font-size:.82rem}
+.rules-help strong{color:#8f5034}
+
+/* Botanical art */
+#sc.botanical-page{background:#1f3a2a;color:#f1eee1}
+#sc.botanical-page .tabs{background:#172d22}
+#sc.botanical-page .tabs a.on{border-color:#d6b47a;color:#d6b47a}
+#sc.botanical-page .collection-eyebrow{color:#d2b778}
+.botanical-cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,.85fr);min-height:35rem;overflow:hidden;padding:clamp(3.5rem,8vw,7rem) clamp(1.25rem,9vw,9rem);background:linear-gradient(110deg,#1f3a2a 0 49%,#294b36 49%);isolation:isolate}
+.botanical-cover-copy{align-self:center;z-index:1}
+.botanical-cover h1{margin:.9rem 0 1.3rem;font-size:clamp(3.3rem,7vw,6.4rem);line-height:.98}
+.botanical-cover-copy>p:last-child{margin:0;color:#d0d4c7;font-size:.9rem;letter-spacing:.06em}
+
+@media(max-width:1000px){
+  .vehicle-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .castle-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rule-group-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .car-cover{grid-template-columns:minmax(0,1fr)}
+  .car-cover-copy{padding:3rem 1.5rem}
+  .car-cover-image,.car-cover-image img{min-height:18rem;max-height:26rem}
+  .vehicle-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exhibit-layout,.castle-exhibit-layout{grid-template-columns:minmax(0,1fr)}
+  .exhibit-description,.castle-exhibit-copy{align-self:auto}
+  .exhibit-image img,.castle-exhibit-image img{max-height:48vh}
+  .rules-cover{grid-template-columns:minmax(0,1fr);padding:3.5rem 1.5rem}
+  .rules-cover-mark{justify-self:start;margin-top:1rem}
+  .rule-group-board{grid-template-columns:minmax(0,1fr);padding-top:2rem}
+  .rule-group h2{min-height:0}
+  .botanical-cover{grid-template-columns:minmax(0,1fr);min-height:0;padding:3.5rem 1.5rem 1rem}
+  .botanical-cover h1{font-size:clamp(3rem,11vw,5rem)}
+}
+@media(max-width:540px){
+  #sc .tabs{gap:.65rem 1rem;padding:.8rem 1rem}
+  #sc .tabs a{font-size:.7rem}
+  #sc .tabs .brand{width:100%;margin-right:0;font-size:1.5rem}
+  .home-hero{padding-top:4rem;padding-bottom:3.5rem}
+  .home-hero h1{font-size:clamp(3rem,14vw,4.4rem)}
+  .home-film-section{padding-top:2.3rem;padding-bottom:2.5rem}
+  .film-stage{min-height:24rem}
+  .film-stage video,.film-stage video.is-portrait{height:min(68vh,38rem)}
+  .home-collection-grid{grid-template-columns:minmax(0,1fr)}
+  .collection-tile{min-height:6.5rem}
+  .vehicle-gallery{gap:.6rem}
+  .vehicle-tile-caption{padding:.7rem}
+  .vehicle-tile-caption strong{font-size:.84rem}
+  .vehicle-watermark{right:.25rem;bottom:.25rem;font-size:.48rem}
+  .exhibit-dialog{width:calc(100vw - 1rem);max-height:calc(100vh - 1rem)}
+  .exhibit-topline{padding:.75rem}
+  .exhibit-layout,.castle-exhibit-layout{padding:.8rem}
+  .exhibit-pagination{padding:.75rem}
+  .castle-cover{padding:3.5rem 1.5rem}
+  .castle-gallery-grid{grid-template-columns:minmax(0,1fr)}
+  .rules-help{align-items:flex-start;flex-direction:column;gap:.3rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #sc section.on{animation:none}
+  *,*:before,*:after{transition:none!important;animation:none!important}
+}
+
+/* Castle photographs */
+.castle-tile-image img{height:100%;aspect-ratio:4/3;object-fit:cover}
+.castle-exhibit-image{overflow:hidden}
+.castle-exhibit-image img{width:100%;max-height:60vh;aspect-ratio:4/3;object-fit:cover}
+
+/* General museum rules */
+.rule-group-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding-top:3rem;padding-bottom:2rem}
+.museum-rule-card{display:grid;grid-template-columns:minmax(8rem,.7fr) minmax(0,1.3fr);min-height:12.5rem;overflow:hidden;border:1px solid #d0d0c6;border-radius:1rem;background:#f4f1e8}
+.museum-rule-visual{position:relative;display:grid;place-items:center;min-height:12.5rem;overflow:hidden;background:#dce1d8;color:#304d4b}
+.museum-rule-card:nth-child(3n+2) .museum-rule-visual{background:#e7dccb;color:#79533d}
+.museum-rule-card:nth-child(3n) .museum-rule-visual{background:#d7e1e2;color:#335d64}
+.museum-rule-visual:before{position:absolute;inset:50% auto auto 50%;width:7.5rem;height:7.5rem;border:1px solid currentColor;border-radius:50%;content:"";opacity:.18;transform:translate(-50%,-50%)}
+.museum-rule-visual svg{position:relative;width:min(78%,7rem);height:auto;overflow:visible}
+.museum-rule-number{position:absolute;top:.7rem;left:.8rem;color:currentColor;font:500 .68rem Poppins,sans-serif;letter-spacing:.1em;opacity:.8}
+.museum-rule-copy{align-self:center;padding:1.35rem}
+.museum-rule-copy h2{margin:0 0 .55rem;font-size:clamp(1.05rem,1.8vw,1.35rem);line-height:1.25}
+.museum-rule-copy p{margin:0;color:#58635b;font-size:.81rem;line-height:1.75}
+
+/* Botanical art and herbarium collection */
+#sc.botanical-page{background:#e9e5d7;color:#293d31}
+#sc.botanical-page .tabs{background:#172d22}
+#sc.botanical-page .tabs a.on{border-color:#d6b47a;color:#d6b47a}
+#sc.botanical-page .collection-eyebrow{color:#795f3e}
+.botanical-cover{grid-template-columns:minmax(0,1fr) minmax(17rem,.75fr);min-height:34rem;padding-top:clamp(3.2rem,7vw,6rem);padding-bottom:clamp(3.2rem,7vw,6rem);background:linear-gradient(110deg,#1f3a2a 0 49%,#294b36 49%);color:#f1eee1}
+.botanical-cover .collection-eyebrow{color:#d2b778}
+.botanical-cover h1{font-size:clamp(3.4rem,7.2vw,6.6rem)}
+.botanical-cover-copy>p:last-child{max-width:31rem;color:#d0d4c7;font-size:.92rem;line-height:1.8;letter-spacing:0}
+.botanical-cover-art{position:relative;align-self:stretch;min-height:25rem;overflow:hidden;background:#d9d4c4}
+.botanical-cover-art img{width:100%;height:100%;min-height:25rem;object-fit:cover;object-position:center 25%}
+.botanical-cover-art span{position:absolute;right:.7rem;bottom:.7rem;padding:.38rem .55rem;background:#172d22d9;color:#fff;font-size:.62rem}
+.botanical-intro{display:grid;grid-template-columns:minmax(13rem,.75fr) minmax(0,1.25fr);gap:clamp(1.5rem,5vw,5rem);align-items:start;padding-top:3.5rem;padding-bottom:2.5rem}
+.botanical-intro h2{margin:.5rem 0 0;font-size:clamp(1.9rem,3.2vw,2.8rem)}
+.botanical-intro>p{max-width:52rem;margin:0;color:#4f5c50;font-size:.9rem;line-height:1.9}
+.botanical-gallery-section{padding-top:2rem;padding-bottom:4rem}
+.botanical-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.botanical-work{min-width:0;background:#f4f0e5;border:1px solid #d8d1c0}
+.botanical-work-image{position:relative;display:grid;height:clamp(17rem,31vw,27rem);place-items:center;overflow:hidden;background:#d8d3c3}
+.botanical-work-image img{width:100%;height:100%;object-fit:contain}
+.botanical-work-copy{padding:1.15rem 1.25rem 1.3rem}
+.botanical-work-copy .collection-eyebrow{font-size:.62rem}
+.botanical-work-copy h3,.herbarium-work-copy h3{margin:.45rem 0 .6rem;font:700 1.2rem/1.35 Lora,serif}
+.botanical-work-copy>p:not(.collection-eyebrow),.herbarium-work-copy>p:not(.collection-eyebrow){margin:0;color:#525d51;font-size:.79rem;line-height:1.75}
+.botanical-work-copy .botanical-attribution{margin-top:.8rem;color:#596052;font-size:.7rem;line-height:1.8}
+.botanical-attribution span{color:#355a43;font-weight:500}
+.met-record-link{display:inline-flex;gap:.45rem;align-items:center;margin-top:.85rem;color:#355a43;font-size:.72rem;font-weight:500}
+.herbarium-section{padding-top:3.5rem;padding-bottom:5rem;background:#e0ddcf}
+.herbarium-section .collection-heading>p:last-child{max-width:44rem;margin:.75rem 0 0;color:#586257;font-size:.83rem;line-height:1.7}
+.herbarium-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.herbarium-work{min-width:0;background:#f4f0e5;border:1px solid #d0cabb}
+.herbarium-image{display:grid;height:clamp(15rem,25vw,22rem);place-items:center;overflow:hidden;background:#d4d0c1}
+.herbarium-image img{width:100%;height:100%;object-fit:contain}
+.herbarium-work-copy{padding:1rem 1.1rem 1.2rem}
+.herbarium-work-copy .collection-eyebrow{font-size:.62rem}
+.herbarium-work-copy h3{font-size:1.02rem}
+.herbarium-work-copy>p:not(.collection-eyebrow){font-size:.75rem}
+
+/* Special collection redesign */
+#sc .tabs{background:#17211e}
+#sc .tabs .brand{font-size:1.2rem;letter-spacing:-.02em}
+#sc .tabs a.on{border-color:#d6ad70;color:#d6ad70}
+
+#sc.home-page{background:#f0ede5;color:#282b27}
+.home-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;min-height:clamp(34rem,58vw,47rem);padding:clamp(2rem,5vw,4.5rem) 0 clamp(2rem,5vw,4.5rem) clamp(1.25rem,8vw,7.5rem);background:#17211e}
+.home-hero-copy{position:relative;z-index:2;padding:1.5rem 1rem 1.5rem 0}
+.home-hero h1{margin:.8rem 0 1.4rem;font-size:clamp(3.7rem,8.5vw,7.8rem);letter-spacing:-.07em}
+.home-hero-copy>p:not(.home-kicker){max-width:34rem;margin:0;color:#e3e3db;font-size:clamp(.95rem,1.4vw,1.12rem);line-height:1.9}
+.home-action{display:inline-flex;gap:.8rem;align-items:center;margin-top:1.8rem;padding:.7rem 0;border-bottom:1px solid #d6ad70;color:#f2d4a7;text-decoration:none;font-size:.8rem}
+.home-hero-art{position:relative;align-self:stretch;min-height:25rem;margin:0;overflow:hidden}
+.home-hero-art:after{position:absolute;inset:0;background:linear-gradient(90deg,#17211e 0%,#17211e00 34%),linear-gradient(0deg,#17211e68,transparent 30%);content:""}
+.home-hero-art img{width:100%;height:100%;object-fit:cover;object-position:48% center}
+.home-hero-art figcaption{position:absolute;z-index:1;right:1rem;bottom:1rem;color:#fff;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.home-collections{padding-top:4rem;padding-bottom:5rem;background:#f0ede5}
+.home-collections-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.5rem}
+.home-collections-heading h2{margin:.5rem 0 0;font-size:clamp(2rem,4vw,3rem)}
+.home-collections .home-kicker{color:#8e5238}
+.home-collection-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.collection-tile{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0;overflow:hidden;border:1px solid #d5d0c4;background:#faf8f1;color:#282b27;transition:transform .25s,box-shadow .25s}
+.collection-tile:hover{transform:translateY(-5px);background:#faf8f1;color:#282b27;box-shadow:0 .8rem 1.6rem #17211e16}
+.tile-image{display:grid;width:100%;aspect-ratio:5/3;place-items:center;overflow:hidden;background:#d6d2c8}
+.tile-image img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.collection-tile:hover .tile-image img{transform:scale(1.04)}
+.tile-rules-art{background:radial-gradient(circle at 50% 45%,#f1cb85 0,#e7bd72 12%,#44564b 13%,#26372f 70%)}
+.tile-rules-art>span{display:grid;place-items:center;width:4rem;height:4rem;border:1px solid #fff9;border-radius:50%;color:#fff;font-size:2rem}
+.tile-copy{gap:.4rem;padding:1rem 1rem .7rem}
+.tile-copy strong{font:700 1.05rem/1.35 Lora,serif}
+.tile-copy small{color:#5d645b;font-size:.72rem;line-height:1.5}
+.tile-arrow{align-self:flex-end;margin:0 1rem .75rem;color:#865638}
+
+#sc.car-page{background:#f0ede5}
+.car-cover{position:relative;display:flex;align-items:flex-end;min-height:clamp(34rem,59vw,49rem);padding:clamp(2rem,7vw,6rem);overflow:hidden;background:#1a211e;isolation:isolate}
+.car-cover:after{position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#101511d9 0%,#10151170 44%,transparent 78%),linear-gradient(0deg,#1015116b,transparent 55%);content:""}
+.car-cover-copy{position:relative;z-index:2;align-self:end;padding:0;color:#fff}
+.car-cover-copy .collection-eyebrow{color:#e8c68d}
+.car-cover h1{max-width:12ch;margin:.8rem 0 0;color:#fff;font-size:clamp(3.5rem,8vw,7rem);line-height:.98;letter-spacing:-.05em}
+.car-cover-copy>p:not(.collection-eyebrow){max-width:31rem;margin-top:1rem;color:#f0eee7;font-size:1rem}
+.car-cover-image{position:absolute;z-index:0;inset:0;min-height:0;background:#1a211e}
+.car-cover-image img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 55%}
+.car-cover-image figcaption{z-index:2}
+.featured-vehicles{padding-top:3.5rem;padding-bottom:4rem;background:#eee9dd;text-align:center}
+.featured-vehicles>.collection-eyebrow{color:#86623f}
+.featured-vehicles>h2{margin:.45rem 0 1.8rem;font-size:clamp(2rem,4vw,3rem)}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;max-width:76rem;margin:0 auto}
+.featured-card{display:flex;min-width:0;flex-direction:column;padding:0;overflow:hidden;border:1px solid #d9d2c3;border-radius:1rem;background:#faf8f2;color:#282b27;text-align:left;cursor:pointer;box-shadow:0 .3rem .9rem #302a1b0c;transition:transform .24s ease,box-shadow .24s ease;animation:featured-rise .65s both}
+.featured-card:nth-child(2){animation-delay:.16s}
+.featured-card:nth-child(3){animation-delay:.32s}
+.featured-card:hover,.featured-card:focus-visible,.featured-card:active{transform:translateY(-7px);box-shadow:0 1rem 1.6rem #302a1b1c}
+.featured-card-image{display:block;aspect-ratio:4/3;overflow:hidden;background:#d5d2c9}
+.featured-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.featured-card:hover img,.featured-card:focus-visible img{transform:scale(1.035)}
+.featured-card-copy{display:grid;gap:.6rem;padding:1.1rem 1.15rem 1.3rem}
+.featured-card-copy strong{font:700 1.15rem/1.3 Lora,serif}
+.featured-card-copy>span{color:#565a54;font-size:.82rem;line-height:1.75}
+.featured-action{margin-top:1.8rem;border-color:#805638;color:#805638;font-weight:500}
+.vehicle-gallery-section{padding-top:3.5rem;padding-bottom:5rem;background:#f7f5ef}
+
+#sc.castle-page{background:#e8e4d8;color:#27342f}
+#sc.castle-page .tabs{background:#1d302d}
+/* Castle collection page */
+.castle-cover{padding:clamp(3.5rem,7vw,6.5rem) clamp(1.25rem,8vw,7.5rem);background:linear-gradient(115deg,#183b39,#365650 70%,#566b58);color:#fff}
+.castle-cover .collection-eyebrow{color:#e3c28a}
+.castle-cover h1{font-size:clamp(3rem,7vw,6rem);letter-spacing:-.04em}
+.castle-cover>p:last-child{max-width:43rem;color:#e5e8e0}
+.castle-explorer{padding-top:3rem;padding-bottom:4rem}
+.castle-explorer-heading{margin-bottom:1.35rem}
+.castle-explorer-heading h2{margin:.5rem 0;font-size:clamp(1.9rem,3.5vw,2.9rem)}
+.castle-explorer-heading>p:last-child{margin:0;color:#5a645b;font-size:.84rem;line-height:1.7}
+.castle-explorer-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(16rem,.75fr);gap:1rem;align-items:stretch}
+.castle-map{z-index:0;min-height:32rem;height:min(66vh,44rem);overflow:hidden;border:1px solid #c8c8bc;border-radius:1.25rem;background:#d5dfd5;box-shadow:0 .6rem 1.6rem #23342d14}
+.castle-marker{border:0;background:transparent}
+.castle-marker-core{position:relative;display:grid;place-items:center;width:2.55rem;height:2.55rem;border:2px solid #fff9;border-radius:50%;background:#a45c39;color:#fff;box-shadow:0 0 0 .28rem #a45c3938,0 .25rem .8rem #1c271f7a}
+.castle-marker-core:before{position:absolute;inset:-.55rem;border:1px solid #d6ad70;border-radius:50%;content:"";animation:marker-glow 2.2s ease-out infinite}
+.castle-marker-core span{font:500 .68rem Poppins,sans-serif}
+.castle-stops{display:grid;grid-auto-rows:1fr;gap:.65rem}
+.castle-stop{display:grid;grid-template-columns:2.6rem minmax(0,1fr) 1rem;gap:.8rem;align-items:center;min-height:5rem;padding:.7rem .8rem;border:1px solid #d3cbbb;border-radius:.9rem;background:#f7f4ec;color:#293d39;text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.castle-stop:hover{transform:translateX(4px);box-shadow:0 .45rem 1rem #25382d12}
+.castle-stop-number{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:#e7dec9;color:#895b3e;font-size:.68rem}
+.castle-stop>span:nth-child(2){display:grid;gap:.25rem}
+.castle-stop strong{font:700 .88rem/1.35 Lora,serif}
+.castle-stop small{color:#65695f;font-size:.67rem}
+.castle-stop-arrow{color:#895b3e}
+.castle-dialog{width:min(72rem,calc(100vw - 2rem))}
+.castle-story-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(16rem,.85fr);gap:clamp(1.2rem,3vw,2.4rem);padding:clamp(1rem,3vw,2rem)}
+.castle-story-image{align-self:center;min-width:0;margin:0;background:#d5d0c4}
+.castle-story-image img{width:100%;max-height:62vh;aspect-ratio:4/3;object-fit:cover}
+.castle-story-image figcaption{padding:.75rem .85rem;color:#4f554e;font-size:.68rem;line-height:1.6}
+.castle-story-image figcaption a{color:#704b32}
+.castle-story-copy{align-self:center}
+.castle-story-copy h2{margin:.45rem 0;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.12}
+.castle-story-copy>p{color:#4f554e;font-size:.82rem;line-height:1.65}
+.castle-story-location{margin:.2rem 0 1rem;color:#8b5a3d!important;font-size:.76rem!important;font-weight:500}
+.castle-map-link{display:inline-block;margin:0 0 1rem;color:#36583f;font-size:.74rem;font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.castle-map-link:hover,.castle-map-link:focus-visible{color:#895b3e}
+.castle-history,.castle-highlights{margin-top:.8rem}
+.castle-story-copy h3{margin:0 0 .35rem;font:700 .88rem Lora,serif}
+.castle-history p{margin:0;color:#4f554e;font-size:.76rem;line-height:1.65}
+.castle-highlights ul{display:grid;gap:.22rem;margin:0;padding-left:1rem;color:#4f554e;font-size:.73rem;line-height:1.5}
+
+#sc.rules-page{background:#f3ecdc;color:#2c302a}
+#sc.rules-page .tabs{background:#302b24}
+#sc.rules-page .tabs a.on{border-color:#d89a57;color:#e6b778}
+#sc.rules-page .collection-eyebrow{color:#8f5b38}
+.rules-cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,.5fr);align-items:center;min-height:23rem;overflow:hidden;padding:clamp(3rem,7vw,5.5rem) clamp(1.25rem,8vw,7.5rem);background:radial-gradient(ellipse at 82% 55%,#f6d79d 0,#ead7b4 27%,#f3ecdc 65%);color:#2c302a}
+.rules-cover h1{margin:.8rem 0 1rem;font-size:clamp(3.2rem,7vw,6rem);line-height:.98;letter-spacing:-.045em}
+.rules-cover>div:first-child>p:last-child{max-width:35rem;margin:0;color:#57584f;font-size:.95rem;line-height:1.8}
+.rules-lamp{position:relative;justify-self:center;width:12rem;height:16rem;transform-origin:50% 0;animation:lamp-sway 5.5s ease-in-out infinite}
+.lamp-cord{position:absolute;top:-5rem;left:calc(50% - 1px);width:2px;height:7.8rem;background:#5b4a36}
+.lamp-shade{position:absolute;top:2.2rem;left:50%;width:7.5rem;height:4.7rem;border-radius:55% 55% 1rem 1rem;background:linear-gradient(145deg,#d68c49,#a9542e);box-shadow:inset 0 .5rem 1rem #f8d08b82,0 .6rem 1rem #54351b25;transform:translateX(-50%);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.lamp-shade:after{position:absolute;right:0;bottom:-.05rem;left:0;height:.35rem;background:#f3bc75;content:""}
+.lamp-glow{position:absolute;top:6.7rem;left:50%;width:15rem;height:10rem;border-radius:50%;background:radial-gradient(ellipse,#f2c97940,#f2c97900 70%);transform:translateX(-50%);pointer-events:none}
+.rule-group-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding-top:2.5rem;padding-bottom:3rem}
+.museum-rule-card{display:flex;align-items:center;gap:1rem;min-height:11rem;padding:1.15rem;overflow:hidden;border:1px solid #dfd4bf;border-radius:1.2rem;background:#fbf8ef;box-shadow:0 .45rem 1.1rem #4839230a}
+.museum-rule-visual{position:relative;display:grid;flex:0 0 5rem;place-items:center;width:5rem;height:5rem;min-height:0;border-radius:50%;background:#f0dfbf;color:#8a5838}
+.museum-rule-card:nth-child(3n+2) .museum-rule-visual{background:#e4e6d9;color:#4a6654}
+.museum-rule-card:nth-child(3n) .museum-rule-visual{background:#ead9cf;color:#8d5342}
+.museum-rule-visual:before{inset:50% auto auto 50%;width:4.1rem;height:4.1rem}
+.museum-rule-number{top:.42rem;left:.55rem;font-size:.55rem}
+.museum-rule-visual svg{width:3.1rem;animation:rule-drift 4.2s ease-in-out infinite}
+.museum-rule-card:nth-child(2n) .rule-icon{animation-delay:-1.6s}
+.museum-rule-card:nth-child(3n) .rule-icon{animation-delay:-2.7s}
+.museum-rule-copy{padding:.2rem}
+.museum-rule-copy h2{margin:0 0 .45rem;font-size:1.12rem}
+.museum-rule-copy p{color:#55574f;font-size:.77rem;line-height:1.7}
+.museum-film-section{padding-top:1rem;padding-bottom:4rem;background:#e8ddc8}
+.museum-film-section .collection-heading{max-width:60rem;margin:0 auto 1.2rem;text-align:center}
+.museum-film-section .collection-heading h2{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.museum-film-work{max-width:960px;margin:0 auto}
+.museum-film-frame{overflow:hidden;border:1px solid #c9bda7;border-radius:1rem;background:#171b18;box-shadow:0 1rem 2rem #33291c1c;aspect-ratio:16/9}
+.museum-film-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#171b18}
+.museum-film-work figcaption{padding:.8rem .2rem;color:#5f5548;font-size:.74rem;letter-spacing:.035em}
+
+#sc.botanical-page{background:#eeeadd;color:#27382c}
+#sc.botanical-page .tabs{background:#1c3025}
+#sc.botanical-page .tabs a.on{border-color:#d6b47a;color:#d6b47a}
+#sc.botanical-page .collection-eyebrow{color:#78603e}
+.botanical-cover{grid-template-columns:minmax(0,1fr) minmax(16rem,.8fr);min-height:31rem;padding:clamp(3rem,7vw,5.5rem) clamp(1.25rem,8vw,7.5rem);background:linear-gradient(115deg,#20392a,#34543b 60%,#476246);color:#f4f0e5}
+.botanical-cover .collection-eyebrow{color:#d9bd82}
+.botanical-cover h1{font-size:clamp(2.9rem,6.5vw,5.6rem);line-height:1.02;letter-spacing:-.04em}
+.botanical-cover-copy>p:last-child{max-width:36rem;color:#e2e4d8;font-size:.98rem;line-height:1.8}
+.botanical-cover-art{min-height:22rem;background:#d8d1c0}
+.botanical-cover-art img{min-height:22rem;object-fit:contain;object-position:center}
+.botanical-cover-art span{background:#20392adb;font-size:.66rem}
+.botanical-intro{display:flex;justify-content:space-between;gap:2rem;align-items:flex-start;padding-top:2rem;padding-bottom:2.5rem}
+.botanical-intro .collection-eyebrow{max-width:12rem;line-height:1.7}
+.botanical-intro>p{max-width:48rem;color:#4f5c50;font-size:.92rem;line-height:1.85}
+.botanical-gallery-section{padding-top:0;padding-bottom:0}
+.botanical-story-list{display:grid}
+.botanical-story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(16rem,.85fr);gap:clamp(1.3rem,5vw,5rem);align-items:center;min-height:78vh;padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid #d4d0c1}
+.botanical-story:nth-child(even) .botanical-story-image{order:2}
+.botanical-story-image{display:grid;min-width:0;height:clamp(25rem,48vw,43rem);place-items:center;overflow:hidden;background:#e0d9c8}
+.botanical-story-image img{width:100%;height:100%;padding:clamp(.6rem,2vw,1.5rem);object-fit:contain}
+.botanical-story-copy{max-width:31rem;padding:1rem 0}
+.botanical-story-copy .collection-eyebrow{font-size:.66rem;letter-spacing:.1em}
+.botanical-story-copy h3{margin:.75rem 0 1rem;font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.08}
+.botanical-story-copy>p:not(.collection-eyebrow){color:#505c50;font-size:.95rem;line-height:1.85}
+.botanical-story-copy .botanical-dimensions{margin-top:1.5rem;color:#77634a;font-size:.76rem}
+.botanical-story-copy .botanical-medium{margin-top:.45rem;color:#77634a;font-size:.72rem;line-height:1.6}
+.botanical-story-copy .botanical-credit{margin-top:1.25rem;padding-top:.85rem;border-top:1px solid #d2ccbb;color:#565b50;font-size:.72rem}
+.botanical-credit a{color:#36583f;font-weight:500}
+.herbarium-section{padding-top:3.5rem;padding-bottom:5rem;background:#e2dece}
+.herbarium-section .collection-eyebrow{color:#78603e}
+.herbarium-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+.herbarium-work{border-radius:.7rem;overflow:hidden}
+.herbarium-work-copy .met-record-link{margin-top:.8rem}
+
+@keyframes featured-rise{from{opacity:0;translate:0 1.5rem}to{opacity:1;translate:0 0}}
+@keyframes marker-glow{0%{opacity:.9;transform:scale(.75)}100%{opacity:0;transform:scale(1.45)}}
+@keyframes lamp-sway{0%,100%{transform:scale(var(--lamp-scale,1)) rotate(-2.2deg)}50%{transform:scale(var(--lamp-scale,1)) rotate(2.2deg)}}
+@keyframes rule-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-.25rem)}}
+
+@media(max-width:1100px){
+  .home-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .featured-grid{gap:.8rem}
+  .rule-group-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .home-hero{grid-template-columns:minmax(0,1fr);padding:3rem 0 0}
+  .home-hero-copy{padding:1rem 1.5rem 2rem}
+  .home-hero h1{font-size:clamp(3.5rem,14vw,6rem)}
+  .home-hero-art{width:100%;min-height:22rem;height:58vw;max-height:30rem}
+  .home-hero-art:after{background:linear-gradient(0deg,#17211e5c,transparent 35%)}
+  .home-collections{padding-top:2.8rem;padding-bottom:3rem}
+  .home-collections-heading{display:block}
+  .home-collection-grid{gap:.7rem}
+  .car-cover{min-height:34rem;padding:2rem 1.5rem 3rem}
+  .car-cover-image img{object-position:54% center}
+  .featured-vehicles{padding-top:2.8rem;padding-bottom:3rem}
+  .featured-grid{grid-template-columns:minmax(0,1fr);max-width:32rem}
+  .featured-card{display:grid;grid-template-columns:minmax(8rem,.85fr) minmax(0,1.15fr);align-items:center}
+  .featured-card-image{height:100%;min-height:9rem;aspect-ratio:auto}
+  .featured-card-copy{padding:.85rem}
+  .castle-explorer-layout{grid-template-columns:minmax(0,1fr)}
+  .castle-map{height:55vh;min-height:22rem}
+  .castle-stops{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .castle-stop{min-height:4.5rem}
+  .castle-story-layout{grid-template-columns:minmax(0,1fr)}
+  .castle-story-image img{max-height:48vh}
+  .rules-cover{grid-template-columns:minmax(0,1fr) 9rem;gap:.5rem;min-height:20rem;padding:3rem 1.5rem}
+  .rules-lamp{--lamp-scale:.8;transform-origin:top center}
+  .rule-group-board{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:1.8rem}
+  .museum-rule-card{align-items:flex-start;flex-direction:column;gap:.7rem;min-height:0;padding:1rem}
+  .museum-rule-visual{flex-basis:4rem;width:4rem;height:4rem}
+  .museum-rule-visual svg{width:2.6rem}
+  .museum-rule-copy{padding:0}
+  .museum-film-frame{border-radius:.7rem}
+  .botanical-cover{grid-template-columns:minmax(0,1fr) minmax(12rem,.65fr);padding:3rem 1.5rem}
+  .botanical-cover-art{min-height:18rem}
+  .botanical-cover-art img{min-height:18rem}
+  .botanical-story{grid-template-columns:minmax(0,1fr);gap:1.2rem;min-height:0;padding:2rem 0}
+  .botanical-story:nth-child(even) .botanical-story-image{order:0}
+  .botanical-story-image{height:clamp(20rem,66vw,32rem)}
+  .herbarium-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  #sc .tabs .brand{font-size:1.2rem}
+  .home-hero{padding-top:2.4rem}
+  .home-hero h1{font-size:clamp(3.4rem,16vw,5rem)}
+  .home-hero-art{height:68vw;min-height:15rem}
+  .home-collection-grid{grid-template-columns:minmax(0,1fr)}
+  .collection-tile{min-height:0}
+  .tile-image{aspect-ratio:16/9}
+  .car-cover{min-height:32rem;padding:1.5rem 1.25rem 2.5rem}
+  .car-cover h1{font-size:clamp(3.1rem,14vw,4.4rem)}
+  .featured-card{grid-template-columns:7.2rem minmax(0,1fr)}
+  .featured-card-image{min-height:8.5rem}
+  .featured-card-copy strong{font-size:1rem}
+  .featured-card-copy>span{font-size:.74rem}
+  .castle-cover{padding:3rem 1.25rem}
+  .castle-explorer{padding-top:2.2rem;padding-bottom:2.5rem}
+  .castle-map{height:48vh;min-height:19rem}
+  .castle-stops{grid-template-columns:minmax(0,1fr)}
+  .castle-stop{min-height:4.2rem}
+  .castle-dialog{width:calc(100vw - 1rem);max-height:calc(100vh - 1rem)}
+  .castle-story-layout{padding:.8rem}
+  .rules-cover{grid-template-columns:minmax(0,1fr) 5rem;min-height:18rem;padding:2.5rem 1.1rem}
+  .rules-cover h1{font-size:clamp(2.8rem,12vw,4rem)}
+  .rules-lamp{--lamp-scale:.52;transform-origin:top right}
+  .rule-group-board{grid-template-columns:minmax(0,1fr);padding:1.5rem 1rem 2rem}
+  .museum-rule-card{display:grid;grid-template-columns:3.8rem minmax(0,1fr);align-items:center;flex-direction:row;gap:.75rem}
+  .museum-rule-visual{width:3.8rem;height:3.8rem}
+  .museum-rule-copy h2{font-size:1rem}
+  .museum-rule-copy p{font-size:.75rem}
+  .museum-film-section{padding-top:.5rem;padding-bottom:2.5rem}
+  .museum-film-work{width:100%}
+  .museum-film-frame{border-radius:.5rem}
+  .botanical-cover{grid-template-columns:minmax(0,1fr);gap:1rem;padding:2.7rem 1.2rem 1.2rem}
+  .botanical-cover h1{font-size:clamp(2.7rem,12vw,4.2rem)}
+  .botanical-cover-art{min-height:19rem}
+  .botanical-cover-art img{min-height:19rem;max-height:24rem}
+  .botanical-intro{display:block;padding:1.5rem 1.2rem}
+  .botanical-intro>p{margin-top:.6rem;font-size:.84rem}
+  .botanical-story-image{height:22rem}
+  .botanical-story-copy{padding:.3rem .2rem}
+  .botanical-story-copy h3{font-size:2.3rem}
+  .herbarium-section{padding-top:2.5rem;padding-bottom:3rem}
+  .herbarium-gallery{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1000px){
+  .herbarium-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .botanical-cover{grid-template-columns:minmax(0,1fr);min-height:0;padding:3.5rem 1.5rem 1.5rem}
+  .botanical-cover h1{font-size:clamp(3.2rem,11vw,5.4rem)}
+  .botanical-cover-art{min-height:22rem;margin-top:1.5rem}
+  .botanical-cover-art img{min-height:22rem;max-height:32rem}
+  .botanical-intro{grid-template-columns:minmax(0,1fr);gap:1rem;padding-top:2.5rem;padding-bottom:1.5rem}
+  .rule-group-board{grid-template-columns:minmax(0,1fr);padding-top:2rem}
+  .museum-rule-card{grid-template-columns:minmax(7rem,.65fr) minmax(0,1.35fr)}
+}
+@media(max-width:540px){
+  .botanical-gallery,.herbarium-gallery{grid-template-columns:minmax(0,1fr)}
+  .botanical-work-image{height:24rem}
+  .herbarium-image{height:25rem}
+  .museum-rule-card{grid-template-columns:minmax(0,1fr)}
+  .museum-rule-visual{min-height:9rem}
+  .museum-rule-visual svg{width:5.7rem}
+  .museum-rule-copy{padding:1rem 1.1rem 1.2rem}
+}
+
+@media(max-width:760px){
+  .rules-cover{grid-template-columns:minmax(0,1fr) 8rem}
+  .museum-rule-card{display:flex;align-items:flex-start;flex-direction:column;gap:.7rem;min-height:0;padding:1rem}
+  .museum-rule-visual{min-height:0}
+  .museum-rule-copy{padding:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .featured-card:hover,.featured-card:focus-visible,.featured-card:active,
+  .collection-tile:hover,.castle-stop:hover{transform:none}
+}
+@media(max-width:540px){
+  .rules-cover{grid-template-columns:minmax(0,1fr) 5rem}
+  .museum-rule-card{display:grid;grid-template-columns:3.8rem minmax(0,1fr);align-items:center;gap:.75rem}
+  .museum-rule-visual{width:3.8rem;height:3.8rem;min-height:0}
+  .museum-rule-copy{padding:0}
+}
+
+/* Castle map, marker positions, and photo galleries */
+.castle-explorer-layout{grid-template-columns:minmax(0,1.65fr) minmax(16rem,.75fr)}
+.castle-map{position:relative;isolation:isolate;min-height:32rem;background:#cddbd1}
+.castle-map-scene{position:absolute;inset:0;transform:translate(var(--map-translate-x,0px),var(--map-translate-y,0px)) scale(var(--map-scale,1));transform-origin:top left;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.castle-map-art{position:absolute;inset:0;width:100%;height:100%}
+.castle-map-marker{position:absolute;z-index:1;top:var(--map-y);left:var(--map-x);padding:0;border:0;background:transparent;cursor:pointer;transform:translate(-50%,-50%)}
+.castle-map-marker[data-castle-target="kyrenia"]{--map-x:42%;--map-y:43%}
+.castle-map-marker[data-castle-target="st-hilarion"]{--map-x:36%;--map-y:56%}
+.castle-map-marker[data-castle-target="buffavento"]{--map-x:58%;--map-y:45%}
+.castle-map-marker[data-castle-target="kantara"]{--map-x:81%;--map-y:38%}
+.castle-map-marker[data-castle-target="othello"]{--map-x:76%;--map-y:57%}
+.castle-map-marker .castle-marker-core{width:2.65rem;height:2.65rem}
+.castle-map-marker[aria-pressed=true] .castle-marker-core{background:#324e42;box-shadow:0 0 0 .45rem #a45c3955,0 .3rem .9rem #1c271f8a}
+.castle-map-reset{position:absolute;z-index:2;right:.8rem;bottom:.8rem;padding:.55rem .75rem;border:1px solid #fff;background:#f8f4e9e8;color:#35463b;font:500 .7rem Poppins,sans-serif;cursor:pointer;box-shadow:0 .25rem .7rem #1c271f22}
+.castle-stop[aria-pressed=true]{border-color:#9b6b48;background:#ede4d2}
+.castle-exhibit-gallery{min-width:0}
+.castle-story-image{overflow:hidden}
+.castle-story-image img{object-fit:cover}
+.castle-photo-thumbnails{display:flex;gap:.45rem;overflow-x:auto;padding:.65rem .1rem}
+.castle-photo-thumb{flex:0 0 5.2rem;height:3.7rem;padding:0;overflow:hidden;border:2px solid transparent;background:#d4d0c4;cursor:pointer}
+.castle-photo-thumb img{width:100%;height:100%;object-fit:cover}
+.castle-photo-thumb:hover,.castle-photo-thumb:focus-visible,.castle-photo-thumb[aria-pressed=true]{border-color:#895b3e}
+.castle-story-image figcaption{min-height:2.7rem}
+.castle-story-image figcaption a{margin-left:.3rem}
+.castle-hours{margin-top:1.2rem;padding:1rem;border:1px solid #d5cbb8;border-radius:.7rem;background:#f7f2e7}
+.castle-hours h3{margin:0 0 .6rem;font:700 1rem Lora,serif}
+.castle-hours dl{margin:0}
+.castle-hours dl>div{display:grid;grid-template-columns:minmax(7rem,.72fr) minmax(0,1.28fr);gap:.6rem;padding:.5rem 0;border-top:1px solid #ded5c5}
+.castle-hours dt{color:#805638;font-size:.7rem;font-weight:500}
+.castle-hours dd{margin:0;color:#465148;font-size:.72rem;line-height:1.55}
+
+/* Botanical art, herbarium cards, collection tabs, and image viewer */
+.botanical-collection-switch{display:flex;gap:.55rem;padding-top:1rem;padding-bottom:1rem;background:#e2dece}
+.botanical-collection-switch button{padding:.68rem 1rem;border:1px solid #aeb19e;border-radius:999px;background:transparent;color:#344738;font:500 .78rem Poppins,sans-serif;cursor:pointer}
+.botanical-collection-switch button[aria-selected=true]{border-color:#294b36;background:#294b36;color:#f5f0e5}
+.botanical-panel{padding-top:2rem;padding-bottom:3.5rem;background:#eeeadd;color:#27382c}
+.botanical-panel[hidden]{display:none}
+.botanical-panel .collection-heading>p:last-child{max-width:42rem;color:#596356;font-size:.82rem;line-height:1.7}
+.botanical-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.botanical-artwork{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-width:0;overflow:hidden;border:1px solid #d8d1c1;border-radius:.8rem;background:#f8f5eb}
+.botanical-artwork .botanical-image-button{min-height:19rem}
+.botanical-artwork .botanical-image-button img{height:100%;object-fit:contain}
+.botanical-artwork-copy{align-self:center;padding:1.15rem}
+.botanical-artwork-copy .collection-eyebrow{font-size:.62rem;line-height:1.6;letter-spacing:.1em}
+.botanical-artwork-copy h3{margin:.55rem 0;font:700 1.35rem/1.2 Lora,serif}
+.botanical-artwork-copy>p:not(.collection-eyebrow){margin:.55rem 0;color:#515b50;font-size:.72rem;line-height:1.65}
+.botanical-artwork-copy .botanical-specification{padding-top:.4rem;border-top:1px solid #d8d1c1;color:#6b604c}
+.botanical-specification strong{font-weight:500}
+.botanical-artwork-copy .botanical-credit{padding-top:.4rem;border-top:1px solid #d8d1c1;font-size:.67rem}
+.botanical-credit a,.herbarium-reference a{color:#36583f;font-weight:500}
+.botanical-image-button{position:relative;display:grid;width:100%;padding:0;overflow:hidden;border:0;background:#e0d9c8;cursor:zoom-in;text-align:left}
+.botanical-image-button img{display:block;width:100%;height:100%;min-height:12rem;object-fit:contain}
+.herbarium-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.herbarium-work{display:grid;grid-template-rows:14rem 1fr;min-width:0;overflow:hidden;border:1px solid #d5cfbf;border-radius:.8rem;background:#f7f4e9}
+.herbarium-image-button{min-height:14rem}
+.herbarium-image-button img{min-height:14rem;padding:.5rem;object-fit:contain}
+.herbarium-work-copy{align-self:start;padding:1rem}
+.herbarium-work-copy h3{margin:0 0 .5rem;font:700 1.05rem/1.35 Lora,serif}
+.herbarium-work-copy>p:not(.herbarium-reference){margin:.45rem 0;color:#586256;font-size:.72rem;line-height:1.65}
+.herbarium-work-copy .herbarium-record-date{color:#77634a;font-size:.68rem}
+.herbarium-reference{margin:.7rem 0 0;padding-top:.6rem;border-top:1px solid #ddd6c5;color:#6d6657;font-size:.67rem;line-height:1.5}
+.botanical-image-viewer{position:relative;width:min(70rem,calc(100vw - 2rem));max-width:none;max-height:calc(100vh - 2rem);padding:2.7rem 1rem 1rem;overflow:auto;border:1px solid #c9c2b1;border-radius:.8rem;background:#f2eee3;color:#28392e}
+.botanical-image-viewer::backdrop{background:#111914d9;backdrop-filter:blur(3px)}
+.botanical-image-viewer .exhibit-close{position:absolute;top:.55rem;right:.55rem;z-index:1}
+.botanical-image-viewer figure{display:grid;justify-items:center;gap:.75rem;margin:0}
+.botanical-image-viewer img{display:block;width:auto;max-width:100%;max-height:78vh;object-fit:contain}
+.botanical-image-viewer figcaption{color:#525b50;font-size:.75rem;text-align:center}
+
+/* Keep the museum film at its encoded aspect ratio and size it to the available width. */
+.museum-film-frame{display:grid;place-items:center;max-width:960px;margin:0 auto;aspect-ratio:auto}
+.museum-film-frame video{width:100%;height:auto;max-height:76vh;object-fit:contain}
+
+@media(max-width:1100px){
+  .botanical-gallery-grid{grid-template-columns:minmax(0,1fr)}
+  .herbarium-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .castle-explorer-layout{grid-template-columns:minmax(0,1fr)}
+  .castle-map{height:55vh;min-height:22rem}
+  .castle-stops{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .castle-story-layout{grid-template-columns:minmax(0,1fr)}
+  .castle-hours dl>div{grid-template-columns:minmax(7rem,.65fr) minmax(0,1.35fr)}
+  .botanical-artwork{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .botanical-artwork .botanical-image-button{min-height:17rem}
+  .herbarium-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .castle-explorer-layout{gap:.7rem}
+  .castle-map{height:48vh;min-height:19rem}
+  .castle-stops{grid-template-columns:minmax(0,1fr)}
+  .castle-hours{padding:.8rem}
+  .castle-hours dl>div{grid-template-columns:minmax(0,1fr);gap:.15rem}
+  .botanical-collection-switch{gap:.35rem}
+  .botanical-collection-switch button{flex:1;padding:.62rem .4rem;font-size:.68rem}
+  .botanical-panel{padding-top:1.5rem;padding-bottom:2.5rem}
+  .botanical-artwork{grid-template-columns:minmax(0,1fr)}
+  .botanical-artwork .botanical-image-button{min-height:16rem}
+  .botanical-artwork-copy{padding:1rem}
+  .herbarium-gallery{grid-template-columns:minmax(0,1fr)}
+  .herbarium-work{grid-template-rows:17rem 1fr}
+  .herbarium-image-button,.herbarium-image-button img{min-height:17rem}
+  .museum-film-frame video{max-height:68vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .castle-map-scene{transition:none}
+  .castle-map-marker .castle-marker-core:before{animation:none}
+}
+@media(max-width:760px){
+  .home-hero h1{font-size:clamp(3rem,11vw,5rem);overflow-wrap:anywhere}
+}
+@media(max-width:540px){
+  .home-hero h1{font-size:clamp(2.7rem,12vw,4rem)}
+}

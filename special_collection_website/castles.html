@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Castles of Cyprus | Special collection</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <link href="css/special-collection.css?v=15" rel="stylesheet">
+</head>
+<body>
+<main id="sc" class="castle-page">
+  <nav class="tabs" aria-label="Museum collections">
+    <a class="brand" href="special-collection.html" aria-label="Special collection home">Special collection</a>
+    <a href="cars.html">Cars</a>
+    <a class="on" href="castles.html" aria-current="page">Castles</a>
+    <a href="botanical.html">Botanical art</a>
+    <a href="rules.html">Museum rules</a>
+  </nav>
+  <section id="castles" class="on">
+    <header class="castle-cover">
+      <p class="collection-eyebrow">Five places · One island</p>
+      <h1>Castles of Cyprus</h1>
+      <p>From the harbour’s edge to the highest mountain ridges, follow the fortresses that shaped Cyprus.</p>
+    </header>
+    <section class="castle-explorer pad" aria-labelledby="castleExplorerTitle">
+      <div class="castle-explorer-heading">
+        <p class="collection-eyebrow">Northern Cyprus</p>
+        <h2 id="castleExplorerTitle">Castle locations</h2>
+      </div>
+      <div class="castle-explorer-layout">
+        <div id="castleMap" class="castle-map" role="region" aria-label="Illustrated interactive map of northern Cyprus">
+          <div id="castleMapScene" class="castle-map-scene">
+            <!-- Map illustration and castle markers -->
+            <svg class="castle-map-art" viewBox="0 0 700 420" preserveAspectRatio="none" role="img" aria-labelledby="islandMapTitle islandMapDescription">
+              <title id="islandMapTitle">Northern Cyprus castle locations</title>
+              <desc id="islandMapDescription">An illustrated island outline showing the Kyrenia mountain range, Famagusta, and five castle locations.</desc>
+              <defs>
+                <linearGradient id="mapSea" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#b9d1c9"/>
+                  <stop offset="1" stop-color="#dce4d9"/>
+                </linearGradient>
+                <pattern id="mapGrain" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <circle cx="4" cy="8" r="1" fill="#6d8274" opacity=".14"/>
+                  <circle cx="24" cy="25" r="1" fill="#6d8274" opacity=".12"/>
+                </pattern>
+              </defs>
+              <rect width="700" height="420" fill="url(#mapSea)"/>
+              <rect width="700" height="420" fill="url(#mapGrain)"/>
+              <path d="M75 242 C111 229 144 202 184 201 C217 200 245 217 274 210 C309 202 332 184 367 181 C404 178 429 163 462 151 C489 141 514 145 539 139 L589 118 L626 125 L616 143 L588 151 L562 171 C539 188 516 194 488 203 C456 214 431 226 397 237 C363 249 336 261 303 274 C274 286 239 297 205 292 C160 287 119 269 94 253 Z" fill="#d6d5bd" stroke="#667668" stroke-width="3"/>
+              <path d="M184 201 C217 200 245 217 274 210 C309 202 332 184 367 181 C404 178 429 163 462 151 C489 141 514 145 539 139 L562 171 C539 188 516 194 488 203 C456 214 431 226 397 237 C363 249 336 261 303 274 C274 286 239 297 205 292 C221 267 223 239 184 201 Z" fill="#9cae91" opacity=".58"/>
+              <path d="M145 232 C202 214 242 228 284 219 C329 209 363 194 402 190 C441 186 469 168 516 157" fill="none" stroke="#526f61" stroke-width="7" stroke-linecap="round" opacity=".56"/>
+              <path d="M167 253 C230 249 267 263 314 249 C367 233 400 225 452 216 C490 209 526 193 558 179" fill="none" stroke="#f1ead6" stroke-width="3" stroke-dasharray="7 9" opacity=".9"/>
+              <path d="M190 258 C237 241 264 235 299 228 M362 211 C401 203 441 189 478 177 M490 216 C512 207 536 194 554 184" fill="none" stroke="#fff9e9" stroke-width="2" opacity=".75"/>
+              <text x="332" y="320" fill="#53645a" font-family="Poppins, sans-serif" font-size="16" letter-spacing="5">CYPRUS</text>
+              <text x="263" y="177" fill="#506253" font-family="Poppins, sans-serif" font-size="11" letter-spacing="2">KYRENIA RANGE</text>
+              <text x="528" y="272" fill="#647266" font-family="Poppins, sans-serif" font-size="10" letter-spacing="1.5">FAMAGUSTA</text>
+              <text x="355" y="48" fill="#527168" font-family="Poppins, sans-serif" font-size="10" letter-spacing="3">MEDITERRANEAN</text>
+              <text x="30" y="390" fill="#657269" font-family="Poppins, sans-serif" font-size="9" letter-spacing="1.3">ILLUSTRATED ISLAND MAP</text>
+            </svg>
+            <button class="castle-map-marker" type="button" data-castle-target="kyrenia" data-map-x="42" data-map-y="43" aria-label="Kyrenia Castle">
+              <span class="castle-marker-core"><span>01</span></span>
+            </button>
+            <button class="castle-map-marker" type="button" data-castle-target="st-hilarion" data-map-x="36" data-map-y="56" aria-label="St Hilarion Castle">
+              <span class="castle-marker-core"><span>02</span></span>
+            </button>
+            <button class="castle-map-marker" type="button" data-castle-target="buffavento" data-map-x="58" data-map-y="45" aria-label="Buffavento Castle">
+              <span class="castle-marker-core"><span>03</span></span>
+            </button>
+            <button class="castle-map-marker" type="button" data-castle-target="kantara" data-map-x="81" data-map-y="38" aria-label="Kantara Castle">
+              <span class="castle-marker-core"><span>04</span></span>
+            </button>
+            <button class="castle-map-marker" type="button" data-castle-target="othello" data-map-x="76" data-map-y="57" aria-label="Othello Castle">
+              <span class="castle-marker-core"><span>05</span></span>
+            </button>
+          </div>
+          <button class="castle-map-reset" type="button" data-map-reset>Reset map</button>
+        </div>
+        <div class="castle-stops" aria-label="Castle locations">
+          <button class="castle-stop" type="button" data-castle-target="kyrenia"><span class="castle-stop-number">01</span><span><strong>Kyrenia Castle</strong><small>Kyrenia harbour</small></span><span class="castle-stop-arrow" aria-hidden="true">↗</span></button>
+          <button class="castle-stop" type="button" data-castle-target="st-hilarion"><span class="castle-stop-number">02</span><span><strong>St Hilarion Castle</strong><small>Kyrenia Mountains</small></span><span class="castle-stop-arrow" aria-hidden="true">↗</span></button>
+          <button class="castle-stop" type="button" data-castle-target="buffavento"><span class="castle-stop-number">03</span><span><strong>Buffavento Castle</strong><small>Kyrenia Mountains</small></span><span class="castle-stop-arrow" aria-hidden="true">↗</span></button>
+          <button class="castle-stop" type="button" data-castle-target="kantara"><span class="castle-stop-number">04</span><span><strong>Kantara Castle</strong><small>Eastern Kyrenia range</small></span><span class="castle-stop-arrow" aria-hidden="true">↗</span></button>
+          <button class="castle-stop" type="button" data-castle-target="othello"><span class="castle-stop-number">05</span><span><strong>Othello Castle</strong><small>Famagusta harbour</small></span><span class="castle-stop-arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+  </section>
+  <dialog id="castleExhibit" class="exhibit-dialog castle-dialog" aria-labelledby="castleExhibitTitle">
+    <div id="castleExhibitContent"></div>
+    <div class="exhibit-pagination">
+      <button type="button" data-exhibit-step="-1">Previous castle</button>
+      <span data-exhibit-position aria-live="polite"></span>
+      <button type="button" data-exhibit-step="1">Next castle</button>
+    </div>
+  </dialog>
+
+  <!-- Castle histories, visiting hours, and image credits -->
+  <div hidden>
+    <template id="castle-record-kyrenia">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Castles of Cyprus · Kyrenia harbour</p><button class="exhibit-close" type="button" aria-label="Close castle story">×</button></div>
+      <div class="castle-story-layout">
+        <div class="castle-exhibit-gallery">
+          <figure class="castle-story-image">
+            <img data-castle-main src="images%20and%20media/Kyrenia_Castle_exterior_from_sea_1.jpg" alt="Kyrenia Castle overlooking the harbour">
+            <figcaption>Photo: <span data-photo-credit>Local collection photograph.</span> <a data-photo-source hidden target="_blank" rel="noopener">View image source</a></figcaption>
+          </figure>
+          <div class="castle-photo-thumbnails" aria-label="Kyrenia Castle photographs">
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kyrenia_Castle_exterior_from_sea_1.jpg" data-alt="Kyrenia Castle exterior seen from the sea" data-credit="Local collection photograph."><img src="images%20and%20media/Kyrenia_Castle_exterior_from_sea_1.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kyrenia_Castle_exterior_bastion_2.jpg" data-alt="Kyrenia Castle bastion and outer walls" data-credit="Local collection photograph."><img src="images%20and%20media/Kyrenia_Castle_exterior_bastion_2.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kyrenia_Castle_courtyard_chapel_4.jpg" data-alt="Kyrenia Castle courtyard chapel" data-credit="Local collection photograph."><img src="images%20and%20media/Kyrenia_Castle_courtyard_chapel_4.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kyrenia_Castle_Byzantine_chapel_5.jpg" data-alt="Byzantine chapel within Kyrenia Castle" data-credit="Local collection photograph."><img src="images%20and%20media/Kyrenia_Castle_Byzantine_chapel_5.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kyrenia_Castle_ramparts_flags_6.jpg" data-alt="Kyrenia Castle ramparts and flags" data-credit="Local collection photograph."><img src="images%20and%20media/Kyrenia_Castle_ramparts_flags_6.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kyrenia_01-2017_img09_Castle_exterior.jpg/1920px-Kyrenia_01-2017_img09_Castle_exterior.jpg?utm_source=commons.wikimedia.org%26utm_campaign=index" data-alt="Kyrenia Castle exterior, Wikimedia Commons" data-credit="A.Savin, Wikimedia Commons, FAL" data-source="https://commons.wikimedia.org/wiki/File:Kyrenia_01-2017_img09_Castle_exterior.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kyrenia_01-2017_img09_Castle_exterior.jpg/500px-Kyrenia_01-2017_img09_Castle_exterior.jpg?utm_source=commons.wikimedia.org%26utm_campaign=index" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="castle-story-copy">
+          <h2 id="castleExhibitTitle">Kyrenia Castle</h2>
+          <p class="castle-story-location">Kyrenia harbour</p>
+          <a class="castle-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kyrenia+Castle%2C+Girne%2C+Cyprus" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a>
+          <section class="castle-history">
+            <h3>History</h3>
+            <p>Built to guard the harbour, the castle was expanded under Byzantine, Lusignan, and Venetian rule. Its shipwreck museum preserves the remains of an ancient Greek merchant ship recovered from the sea.</p>
+          </section>
+          <section class="castle-highlights">
+            <h3>Look for</h3>
+            <ul>
+              <li>The ancient shipwreck and its cargo</li>
+              <li>The Byzantine chapel and inner courtyard</li>
+              <li>Harbour views from the ramparts</li>
+            </ul>
+          </section>
+          <section class="castle-hours" aria-labelledby="kyreniaHoursTitle">
+            <h3 id="kyreniaHoursTitle">Visiting hours</h3>
+            <dl>
+              <div><dt>Summer</dt><dd>Opening hours vary; closes around 19:00.</dd></div>
+              <div><dt>Winter</dt><dd>08:00–17:00</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </template>
+    <template id="castle-record-st-hilarion">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Castles of Cyprus · Kyrenia Mountains</p><button class="exhibit-close" type="button" aria-label="Close castle story">×</button></div>
+      <div class="castle-story-layout">
+        <div class="castle-exhibit-gallery">
+          <figure class="castle-story-image">
+            <img data-castle-main src="images%20and%20media/St_Hilarion_Castle_mountain_view_1.jpg" alt="St Hilarion Castle on the Kyrenia mountain ridge">
+            <figcaption>Photo: <span data-photo-credit>Local collection photograph.</span> <a data-photo-source hidden target="_blank" rel="noopener">View image source</a></figcaption>
+          </figure>
+          <div class="castle-photo-thumbnails" aria-label="St Hilarion Castle photographs">
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/St_Hilarion_Castle_mountain_view_1.jpg" data-alt="St Hilarion Castle on the mountain ridge" data-credit="Local collection photograph."><img src="images%20and%20media/St_Hilarion_Castle_mountain_view_1.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/St_Hilarion_Castle_upper_ruins_2.jpg" data-alt="Upper ruins of St Hilarion Castle" data-credit="Local collection photograph."><img src="images%20and%20media/St_Hilarion_Castle_upper_ruins_2.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/St_Hilarion_Castle_history_board_reference.jpg" data-alt="Historical information board at St Hilarion Castle" data-credit="Local collection reference photograph."><img src="images%20and%20media/St_Hilarion_Castle_history_board_reference.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/St_Hilarion_Castle_visitor_sign_reference.jpg" data-alt="On-site St Hilarion Castle sign showing seasonal visiting hours" data-credit="Local collection reference photograph; photographed site-hours sign."><img src="images%20and%20media/St_Hilarion_Castle_visitor_sign_reference.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kyrenia_-_Girne_Burg_St._Hilarion_1.jpg/1920px-Kyrenia_-_Girne_Burg_St._Hilarion_1.jpg?utm_source=commons.wikimedia.org%26utm_campaign=index" data-alt="St Hilarion Castle, Wikimedia Commons" data-credit="Zairon, Wikimedia Commons, CC BY-SA 4.0" data-source="https://commons.wikimedia.org/wiki/File:Kyrenia_-_Girne_Burg_St._Hilarion_1.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kyrenia_-_Girne_Burg_St._Hilarion_1.jpg/500px-Kyrenia_-_Girne_Burg_St._Hilarion_1.jpg?utm_source=commons.wikimedia.org%26utm_campaign=index" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="castle-story-copy">
+          <h2 id="castleExhibitTitle">St Hilarion Castle</h2>
+          <p class="castle-story-location">Kyrenia Mountains</p>
+          <a class="castle-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=St+Hilarion+Castle%2C+Kyrenia%2C+Cyprus" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a>
+          <section class="castle-history">
+            <h3>History</h3>
+            <p>The Byzantine hilltop fortress grew around an earlier monastery and later became a royal residence under the Lusignans. Its tiers of walls once guarded the mountain route above the coast.</p>
+          </section>
+          <section class="castle-highlights">
+            <h3>Look for</h3>
+            <ul>
+              <li>The royal apartments and Queen’s Window</li>
+              <li>The upper ward and mountain-top towers</li>
+              <li>Views across the Kyrenia coast</li>
+            </ul>
+          </section>
+          <section class="castle-hours" aria-labelledby="hilarionHoursTitle">
+            <h3 id="hilarionHoursTitle">Visiting hours</h3>
+            <dl>
+              <div><dt>Summer · April–October</dt><dd>09:00–17:00</dd></div>
+              <div><dt>Winter</dt><dd>09:00–14:00; Thursday 09:00–15:30</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </template>
+    <template id="castle-record-buffavento">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Castles of Cyprus · Kyrenia Mountains</p><button class="exhibit-close" type="button" aria-label="Close castle story">×</button></div>
+      <div class="castle-story-layout">
+        <div class="castle-exhibit-gallery">
+          <figure class="castle-story-image">
+            <img data-castle-main src="images%20and%20media/Buffavento_Castle_entrance_path_1.jpg" alt="Path leading to Buffavento Castle">
+            <figcaption>Photo: <span data-photo-credit>Local collection photograph.</span> <a data-photo-source hidden target="_blank" rel="noopener">View image source</a></figcaption>
+          </figure>
+          <div class="castle-photo-thumbnails" aria-label="Buffavento Castle photographs">
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Buffavento_Castle_entrance_path_1.jpg" data-alt="Path leading to Buffavento Castle" data-credit="Local collection photograph."><img src="images%20and%20media/Buffavento_Castle_entrance_path_1.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Buffavento_Castle_gateway_passage_2.jpg" data-alt="Gateway passage at Buffavento Castle" data-credit="Local collection photograph."><img src="images%20and%20media/Buffavento_Castle_gateway_passage_2.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Buffavento_Castle_lower_ward_walls_4.jpg" data-alt="Lower ward walls at Buffavento Castle" data-credit="Local collection photograph."><img src="images%20and%20media/Buffavento_Castle_lower_ward_walls_4.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Buffavento_Castle%2C_Cyprus.jpg/1920px-Buffavento_Castle%2C_Cyprus.jpg?utm_source=commons.wikimedia.org%26utm_campaign=index" data-alt="Buffavento Castle, Wikimedia Commons" data-credit="Alehladutska, Wikimedia Commons, CC0" data-source="https://commons.wikimedia.org/wiki/File:Buffavento_Castle,_Cyprus.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Buffavento_Castle%2C_Cyprus.jpg/500px-Buffavento_Castle%2C_Cyprus.jpg?utm_source=commons.wikimedia.org%26utm_campaign=index" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="castle-story-copy">
+          <h2 id="castleExhibitTitle">Buffavento Castle</h2>
+          <p class="castle-story-location">Kyrenia Mountains</p>
+          <a class="castle-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Buffavento+Castle%2C+Kyrenia%2C+Cyprus" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a>
+          <section class="castle-history">
+            <h3>History</h3>
+            <p>Set high above the Kyrenia range, Buffavento served as a mountain stronghold and lookout. Its remote position made the fortress difficult to approach and gave it a commanding view of the island.</p>
+          </section>
+          <section class="castle-highlights">
+            <h3>Look for</h3>
+            <ul>
+              <li>The steep approach and surviving gateways</li>
+              <li>Walls and remains across the upper and lower wards</li>
+              <li>Views from the ridge at about 950 metres</li>
+            </ul>
+          </section>
+          <section class="castle-hours" aria-labelledby="buffaventoHoursTitle">
+            <h3 id="buffaventoHoursTitle">Visiting hours</h3>
+            <dl>
+              <div><dt>Summer</dt><dd>Not Available</dd></div>
+              <div><dt>Winter</dt><dd>Not Available</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </template>
+    <template id="castle-record-kantara">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Castles of Cyprus · Eastern Kyrenia range</p><button class="exhibit-close" type="button" aria-label="Close castle story">×</button></div>
+      <div class="castle-story-layout">
+        <div class="castle-exhibit-gallery">
+          <figure class="castle-story-image">
+            <img data-castle-main src="images%20and%20media/Kantara_Castle_full_view_2.jpg" alt="Kantara Castle on its rocky ridge">
+            <figcaption>Photo: <span data-photo-credit>Local collection photograph.</span> <a data-photo-source hidden target="_blank" rel="noopener">View image source</a></figcaption>
+          </figure>
+          <div class="castle-photo-thumbnails" aria-label="Kantara Castle photographs">
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kantara_Castle_full_view_2.jpg" data-alt="Full view of Kantara Castle" data-credit="Local collection photograph."><img src="images%20and%20media/Kantara_Castle_full_view_2.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kantara_Castle_towers_from_below_1.jpg" data-alt="Kantara Castle towers seen from below" data-credit="Local collection photograph."><img src="images%20and%20media/Kantara_Castle_towers_from_below_1.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kantara_Castle_view_over_coast_4.jpg" data-alt="View over the coast from Kantara Castle" data-credit="Local collection photograph."><img src="images%20and%20media/Kantara_Castle_view_over_coast_4.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Kantara_Castle_walls_on_rock_3.jpg" data-alt="Kantara Castle walls rising from rock" data-credit="Local collection photograph."><img src="images%20and%20media/Kantara_Castle_walls_on_rock_3.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Kantara_castle_8.JPG/1920px-Kantara_castle_8.JPG?utm_source=commons.wikimedia.org%26utm_campaign=index" data-alt="Kantara Castle, Wikimedia Commons" data-credit="Dickelbers, Wikimedia Commons, CC BY-SA 3.0" data-source="https://commons.wikimedia.org/wiki/File:Kantara_castle_8.JPG"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Kantara_castle_8.JPG/500px-Kantara_castle_8.JPG?utm_source=commons.wikimedia.org%26utm_campaign=index" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="castle-story-copy">
+          <h2 id="castleExhibitTitle">Kantara Castle</h2>
+          <p class="castle-story-location">Eastern Kyrenia range</p>
+          <a class="castle-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kantara+Castle%2C+Cyprus" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a>
+          <section class="castle-history">
+            <h3>History</h3>
+            <p>Kantara began as a Byzantine mountain fortress and was strengthened under Lusignan rule. Its position on the eastern ridge guarded routes across the island.</p>
+          </section>
+          <section class="castle-highlights">
+            <h3>Look for</h3>
+            <ul>
+              <li>Stone chambers and towers built into the ridge</li>
+              <li>Remains of the fortified upper enclosure</li>
+              <li>Views towards both coasts</li>
+            </ul>
+          </section>
+          <section class="castle-hours" aria-labelledby="kantaraHoursTitle">
+            <h3 id="kantaraHoursTitle">Visiting hours</h3>
+            <dl>
+              <div><dt>Summer</dt><dd>Weekdays 10:00–15:30</dd></div>
+              <div><dt>Winter</dt><dd>Weekdays 10:00–15:30</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </template>
+    <template id="castle-record-othello">
+      <div class="exhibit-topline"><p class="collection-eyebrow">Castles of Cyprus · Famagusta harbour</p><button class="exhibit-close" type="button" aria-label="Close castle story">×</button></div>
+      <div class="castle-story-layout">
+        <div class="castle-exhibit-gallery">
+          <figure class="castle-story-image">
+            <img data-castle-main src="images%20and%20media/Othello_Castle_walls_and_tower_1.jpg" alt="Walls and tower of Othello Castle">
+            <figcaption>Photo: <span data-photo-credit>Local collection photograph.</span> <a data-photo-source hidden target="_blank" rel="noopener">View image source</a></figcaption>
+          </figure>
+          <div class="castle-photo-thumbnails" aria-label="Othello Castle photographs">
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Othello_Castle_walls_and_tower_1.jpg" data-alt="Othello Castle walls and tower" data-credit="Local collection photograph."><img src="images%20and%20media/Othello_Castle_walls_and_tower_1.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Othello_Castle_entrance_and_tower_2.jpg" data-alt="Entrance and tower at Othello Castle" data-credit="Local collection photograph."><img src="images%20and%20media/Othello_Castle_entrance_and_tower_2.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Othello_Castle_lion_gateway_3.jpg" data-alt="Lion gateway at Othello Castle" data-credit="Local collection photograph."><img src="images%20and%20media/Othello_Castle_lion_gateway_3.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="images%20and%20media/Othello_Castle_Famagusta_Shakespeare_bust_4.jpg" data-alt="Shakespeare bust at Othello Castle in Famagusta" data-credit="Local collection photograph."><img src="images%20and%20media/Othello_Castle_Famagusta_Shakespeare_bust_4.jpg" alt="" loading="lazy"></button>
+            <button type="button" class="castle-photo-thumb" data-photo="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Othello_Castle_2024.jpg/1280px-Othello_Castle_2024.jpg?utm_source=commons.wikimedia.org%26utm_campaign=index" data-alt="Othello Castle, Wikimedia Commons" data-credit="Gökhan Can, Wikimedia Commons, CC BY 4.0" data-source="https://commons.wikimedia.org/wiki/File:Othello_Castle_2024.jpg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Othello_Castle_2024.jpg/500px-Othello_Castle_2024.jpg?utm_source=commons.wikimedia.org%26utm_campaign=index" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="castle-story-copy">
+          <h2 id="castleExhibitTitle">Othello Castle</h2>
+          <p class="castle-story-location">Famagusta harbour</p>
+          <a class="castle-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Othello+Castle%2C+Famagusta%2C+Cyprus" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a>
+          <section class="castle-history">
+            <h3>History</h3>
+            <p>Built by the Lusignans and strengthened by the Venetians, the harbour fortress guarded Famagusta’s port. The lion of St Mark above its entrance recalls the Venetian period; its link to Shakespeare’s Othello is a later tradition.</p>
+          </section>
+          <section class="castle-highlights">
+            <h3>Look for</h3>
+            <ul>
+              <li>The Gothic great hall and vaulted rooms</li>
+              <li>The lion gateway and thick bastion walls</li>
+              <li>Views across Famagusta harbour</li>
+            </ul>
+          </section>
+          <section class="castle-hours" aria-labelledby="othelloHoursTitle">
+            <h3 id="othelloHoursTitle">Visiting hours</h3>
+            <dl>
+              <div><dt>Summer</dt><dd>09:00–18:00</dd></div>
+              <div><dt>Winter</dt><dd>10:00–15:00</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </template>
+  </div>
+</main>
+<script src="js/castles.js?v=8"></script>
+</body>
+</html>
