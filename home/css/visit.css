@@ -50,13 +50,6 @@
   background: var(--wall);
 }
 
-.visit-listings { margin-block: 3rem 1rem; }
-.visit-listings h2 { margin-bottom: 1.25rem; }
-.visit-listings dl { display: block; }
-.visit-listings dt { border: 0; padding-bottom: .15rem; }
-.visit-listings dd { text-align: left; font-weight: normal; color: var(--ink-soft); padding-top: 0; }
-.visit-listings a { text-decoration: underline; text-underline-offset: .2em; }
-
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .visit .v-grid > article { transition: border-color .25s, box-shadow .25s; }
   .visit .v-grid > article:hover { border-color: var(--accent); box-shadow: 0 12px 30px #170f0929; }

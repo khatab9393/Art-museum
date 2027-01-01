@@ -24,7 +24,7 @@
     .forEach((element, index) => reveal(element, 34, index * 95, -14))
 
   const targets = visit.querySelectorAll(
-    '.v-grid > article, .exhibition-map, .visit-listings, .shop-intro > *, ' +
+    '.v-grid > article, .exhibition-map, .shop-intro > *, ' +
     '.shop-category > h3, .shop-list .photo, #reservation > h2'
   )
   const observer = new IntersectionObserver(entries => {
