@@ -27,7 +27,12 @@
 .visit :is(select,input,textarea) { width:100%; min-width:0; font:inherit; border:1px solid var(--accent); border-radius:6px; background:var(--plaster); color:var(--ink); padding:.75rem }
 .visit .btn { background:var(--chocolate); color:var(--cream); padding:.85rem 1.25rem; border-radius:30px; cursor:pointer; justify-self:start; white-space:normal }
 .visit .btn:hover { background:#78401d }
-@media(max-width:760px){ .visit .v-grid {grid-template-columns:1fr} }
+@media(max-width:760px) {
+  .visit .v-grid:not(.visit-hours-grid) { grid-template-columns: 1fr; }
+  .visit-hours-grid { gap: .75rem; }
+  .visit-hours-grid > article { padding: clamp(.625rem, 3vw, 1rem); }
+  .visit-hours-grid dl { column-gap: .35rem; }
+}
 
 /* Keep Bootstrap navigation in the museum palette. */
 .site-header .navbar-nav .nav-link, .visit .navbar .nav-link { color:var(--ink) }
