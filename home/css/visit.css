@@ -1,4 +1,16 @@
 .visit { padding-bottom: 5rem }
+.visit .about-head {
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+  background: linear-gradient(135deg, var(--wall), var(--plaster));
+  overflow: clip;
+}
+.visit .about-head h1 {
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -.05em;
+  margin-bottom: 1rem;
+}
+.visit .about-head h1 + p { max-width: 48ch; color: var(--ink-soft); }
 .visit nav { display:flex; flex-wrap:wrap; gap:1rem 2rem; padding:1.5rem 0; border-bottom:1px solid var(--line) }
 .visit nav a { font-weight:600 }
 .visit nav [aria-current], .visit article p a { color:var(--accent); text-decoration:underline; text-underline-offset:5px }
@@ -36,4 +48,16 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--wall);
+}
+
+.visit-listings { margin-block: 3rem 1rem; }
+.visit-listings h2 { margin-bottom: 1.25rem; }
+.visit-listings dl { display: block; }
+.visit-listings dt { border: 0; padding-bottom: .15rem; }
+.visit-listings dd { text-align: left; font-weight: normal; color: var(--ink-soft); padding-top: 0; }
+.visit-listings a { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .visit .v-grid > article { transition: border-color .25s, box-shadow .25s; }
+  .visit .v-grid > article:hover { border-color: var(--accent); box-shadow: 0 12px 30px #170f0929; }
 }
