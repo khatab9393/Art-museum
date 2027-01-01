@@ -1,6 +1,6 @@
 # Arté
 
-Arté is a website for a made-up art museum. We are building it as a group project for our frontend course at Near East University, using plain HTML, CSS and JavaScript. There is no framework and nothing to install.
+Arté is a website for a made-up art museum. We are building it as a group project for our frontend course at Near East University, using HTML, CSS, JavaScript and [Bootstrap 5.0.2](https://getbootstrap.com/docs/5.0/). Bootstrap is already in the repo, so there is nothing to install.
 
 You can look through 104 real artworks, read the story behind each one and plan a visit. All the artworks are in the public domain.
 
@@ -10,17 +10,17 @@ Download the repo and open `home/index.html` in a browser. Stay online, because 
 
 ## Pages
 
-The site has 20 pages in five "rooms" of four. Eight are done. The other links are already in the menu, but they won't open until someone adds the page.
+The site has 20 pages in five "rooms" of four. Twelve are done. The other links are already in the menu, but they won't open until someone adds the page.
 
 | Room | Done | Still to do |
 | --- | --- | --- |
 | Start here | Home, Sign up, About us, FAQ | |
-| Visit | | Contact, Exhibitions, Gift shop, Opening hours & prices |
+| Visit | Contact, Exhibitions, Gift shop, Opening hours & prices | |
 | Artists & history | | Artists, Portraits & biographies, History, Meet our team |
 | Collection | Art, Paintings, Statues, Gallery | |
 | Special collections | | Botanical art, Cars, Castles & museums, Museum rules |
 
-There is also `artwork.html`, which shows one artwork at a time. It isn't in the menu. You get there by clicking a picture.
+There is also `artwork.html`, which shows one artwork at a time, and `shopping-bag.html` for the gift shop. You get to an artwork by clicking its picture.
 
 ## The Collection (Batuhan's part)
 
@@ -50,6 +50,19 @@ On FAQ, a row of portraits passes under the search, and each topic slides in wit
 
 On Sign up, the form hangs in a gold frame beside moving pictures. There is no server, so an account is only saved in the visitor's own browser. The password is checked but never saved.
 
+## Bootstrap
+
+Bootstrap does the layout and the working parts. Our own CSS is loaded after it and gives everything the museum look, and our JavaScript adds the motion. A comment in the page names each Bootstrap part and links to its docs.
+
+| Page | Bootstrap parts |
+| --- | --- |
+| Home | Navbar, Grid, Cards |
+| About us | Navbar, Grid |
+| FAQ | Navbar, Input group, Pills, Badges, Grid, Accordion, Alert |
+| Sign up | Navbar, Floating labels, Validation, Progress, Checks, Alert, Toast |
+
+These four pages use `vendor/bootstrap/bootstrap-arte.min.css`, which is Bootstrap 5.0.2 with the museum colours from `scss/arte.scss`. The Visit pages use the normal version.
+
 ## The menu
 
 The menu is the same on every page. Each room is a tall column with artworks moving through it, and the columns slide in from the top and bottom when it opens. On a phone they become rows. Press Escape or Close to leave.
@@ -63,10 +76,15 @@ Everything is in the `home` folder.
 | `css/style.css` | Colours, fonts, header, menu, footer and buttons for every page |
 | `css/home.css` | Home. The frames and squares are used on About us, FAQ and Sign up too |
 | `css/about.css` | About us. The rising titles and moving strips are used on FAQ and Sign up too |
-| `css/faq.css` | FAQ only |
-| `css/signup.css` | Sign up only |
+| `css/faq.css` | FAQ only, with the look of the accordion |
+| `css/signup.css` | Sign up only, with the look of the form |
+| `css/visit.css`, `css/shop.css` | The Visit pages |
 | `css/gallery.css` | The four walls and the artwork page |
-| `js/main.js` | The menu on every page, plus the FAQ search and the sign up form |
+| `js/main.js` | The menu and the visitor's account, on every page |
+| `js/faq.js` | The FAQ search and topics |
+| `js/signup.js` | Checks the sign up form and saves the account |
+| `vendor/bootstrap` | Bootstrap's CSS and JavaScript |
+| `scss/arte.scss` | The museum colours for Bootstrap |
 | `js/motion.js` | Smooth scrolling and the headline animation on Home |
 | `js/home.js` | Circling pictures, sliding rows and squares, for Home, About us and FAQ |
 | `js/about.js` | The moving strips on About us, FAQ and Sign up, and the drifting pictures on About us |
@@ -86,14 +104,14 @@ Some things you may want to change:
 1. Make a new branch from `main`.
 2. Copy `home/about.html` and give it the file name the menu already uses, for example `contact.html` or `cars.html`.
 3. Change the title and everything inside `<main>`. Leave the header, menu and footer alone, except for `aria-current="page"`, which belongs on the link to your own page.
-4. If you need extra styles, put them in your own file, such as `css/cars.css`. Two people editing `style.css` at once causes conflicts.
+4. For parts such as buttons, cards and forms, copy the code from the [Bootstrap docs](https://getbootstrap.com/docs/5.0/components/accordion/) first. If you need extra styles, put them in your own file, such as `css/cars.css`. Two people editing `style.css` at once causes conflicts.
 5. Only use pictures that are free to use, and put them in `home/images`.
 6. Push your branch and open a pull request.
 
 ## Credits
 
-Khatab made Home, Sign up, About us, FAQ and the menu. Batuhan made the original gallery, chose its 100 works and wrote their stories.
+Khatab made Home, Sign up, About us, FAQ and the menu. İrem made the Visit pages. Batuhan made the original gallery, chose its 100 works and wrote their stories.
 
-The artwork pictures and details come from [The Met's open access collection](https://www.metmuseum.org/hubs/open-access) and are CC0. The design of the draggable wall was inspired by [197 Historias Ilustradas](https://www.197historiasilustradas.com/). Smooth scrolling and some of the animation use [GSAP](https://gsap.com/) and [Lenis](https://lenis.darkroom.engineering/).
+The artwork pictures and details come from [The Met's open access collection](https://www.metmuseum.org/hubs/open-access) and are CC0. The design of the draggable wall was inspired by [197 Historias Ilustradas](https://www.197historiasilustradas.com/). [Bootstrap](https://getbootstrap.com/) is free to use under the MIT licence. Smooth scrolling and some of the animation use [GSAP](https://gsap.com/) and [Lenis](https://lenis.darkroom.engineering/).
 
 Arté is not a real museum and has no link to The Metropolitan Museum of Art.

@@ -43,23 +43,19 @@
     if (!on) document.body.style.paddingRight = "";
   }
 
-  var closing = 0, covering = 0;
+  var closing = 0;
   function openMenu() {
     clearTimeout(closing);
     menu.classList.remove("is-closing");
     addPictures();
     if (!document.body.classList.contains("menu-open")) holdPage(true);
     menu.hidden = false;
-    /* Once the menu covers everything, the page behind it is not drawn at all */
-    covering = setTimeout(function () { document.body.classList.add("menu-covers"); }, 1300);
     toggle.setAttribute("aria-expanded", "true");
     closeBtn.focus();
   }
   function closeMenu() {
     /* Let the rooms slide out first, then hide the menu */
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    clearTimeout(covering);
-    document.body.classList.remove("menu-covers");
     menu.classList.add("is-closing");
     closing = setTimeout(function () {
       menu.hidden = true;
@@ -104,9 +100,11 @@
   var velocity = -autoSpeed;
   var dragging = false, lastX = 0, moved = 0;
 
-  function loopWidth() { return track.scrollWidth / 2; }
+  /* Measured once and again when the size changes. Measuring on every frame is slow. */
+  var loopWidth = 0;
+  new ResizeObserver(function () { loopWidth = track.scrollWidth / 2; }).observe(track);
   function wrap() {
-    var w = loopWidth();
+    var w = loopWidth;
     if (w === 0) return;
     if (x <= -w) x += w;
     if (x > 0) x -= w;

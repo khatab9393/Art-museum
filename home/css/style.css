@@ -125,6 +125,8 @@ img { display: block; max-width: 100%; height: auto; }
   border-bottom: 1px solid transparent;
   transition: transform .5s var(--ease), border-color .3s ease;
 }
+/* The blur is slow to draw, so it is off while the menu is open */
+.menu-open .site-header { background: var(--plaster); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 .site-header.header-hidden { transform: translateY(-100%); }
 .header-inner {
@@ -359,30 +361,29 @@ img { display: block; max-width: 100%; height: auto; }
   .btn:hover { border-color: var(--gold); color: #FFF9F1; }
 
   /* Menu: rooms close like curtains, one from the top, the next from the bottom */
-  .site-menu .room { --from: -105%; animation: room-in .95s cubic-bezier(.3, .9, .3, 1) var(--wait, 0ms) both; will-change: transform; }
+  .site-menu .room { --from: -105%; animation: room-in .75s cubic-bezier(.22, 1, .36, 1) var(--wait, 0ms) both; will-change: transform; }
   .site-menu .room:nth-child(even) { --from: 105%; }
-  .room:nth-child(2) { --wait: 70ms; }
-  .room:nth-child(3) { --wait: 140ms; }
-  .room:nth-child(4) { --wait: 210ms; }
-  .room:nth-child(5) { --wait: 280ms; }
+  .room:nth-child(2) { --wait: 45ms; }
+  .room:nth-child(3) { --wait: 90ms; }
+  .room:nth-child(4) { --wait: 135ms; }
+  .room:nth-child(5) { --wait: 180ms; }
   .site-menu .floor-plan { background: transparent; overflow-x: hidden; }
   .site-menu::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--chocolate); animation: menu-in .28s ease both; }
-  .site-menu-top { animation: menu-in .4s ease .7s both; }
-  .site-menu .room h2, .site-menu .room li { animation: line-in .7s var(--ease) both; animation-delay: calc(var(--wait, 0ms) + .4s); }
-  .site-menu .room li:nth-child(2) { animation-delay: calc(var(--wait, 0ms) + .46s); }
-  .site-menu .room li:nth-child(3) { animation-delay: calc(var(--wait, 0ms) + .52s); }
-  .site-menu .room li:nth-child(4) { animation-delay: calc(var(--wait, 0ms) + .58s); }
+  .site-menu-top { animation: menu-in .3s ease .5s both; }
+  /* The links of a room move as one block. Moving each link by itself made the menu slow. */
+  .site-menu .room h2, .site-menu .room ul { animation: line-in .6s var(--ease) calc(var(--wait, 0ms) + .25s) both; }
+  .site-menu .room ul { animation-delay: calc(var(--wait, 0ms) + .32s); }
   @keyframes room-in { from { transform: translateY(var(--from)); } }
   @keyframes line-in { from { opacity: 0; transform: translateY(28px); } }
   @keyframes menu-in { from { opacity: 0; } }
   /* The pictures start moving after the rooms have landed */
-  .room-track { animation: strip-up 40s linear 1.3s infinite both; }
+  .room-track { animation: strip-up 40s linear 1s infinite both; }
   .room:nth-child(even) .room-track { animation-direction: reverse; }
   /* Pictures fade in once the rooms are nearly in place */
-  .site-menu .room-strip { animation: menu-in .7s ease calc(var(--wait, 0ms) + .45s) both; }
-  /* Everything behind the menu rests while it is open */
-  .menu-open main, .menu-open main * { animation-play-state: paused; }
-  .menu-covers > main, .menu-covers > .site-header, .menu-covers > .site-footer { visibility: hidden; }
+  .site-menu .room-strip { animation: menu-in .5s ease calc(var(--wait, 0ms) + .3s) both; }
+  /* The moving pictures behind the menu rest while it is open. Name them one by one:
+     a rule for every element on the page made the menu freeze for a moment. */
+  .menu-open .strip-track, .menu-open .row-track { animation-play-state: paused; }
   @keyframes strip-up { to { transform: translateY(-50%); } }
 
   /* Closing: the rooms slide back out */

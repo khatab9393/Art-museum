@@ -141,20 +141,48 @@
         <article class="checkout-payment">
           <div id="checkout-form">
             <h2>Payment</h2>
-            <p>Collect your order at the museum souvenir shop.</p>
+            <p>Choose where to receive your order and how to pay.</p>
             <form id="payment">
+              <fieldset id="delivery-details" class="delivery-details">
+                <legend>Delivery details</legend>
+                <div class="delivery-name-grid">
+                  <label for="delivery-first-name">First name
+                    <input id="delivery-first-name" name="firstName" type="text"
+                      autocomplete="given-name" maxlength="80" pattern=".*\S.*" required>
+                  </label>
+                  <label for="delivery-last-name">Last name
+                    <input id="delivery-last-name" name="lastName" type="text"
+                      autocomplete="family-name" maxlength="80" pattern=".*\S.*" required>
+                  </label>
+                </div>
+                <label for="delivery-location">Delivery location
+                  <select id="delivery-location" name="deliveryLocation" required>
+                    <option value="" selected disabled>Choose a delivery location</option>
+                    <option value="home">Home</option>
+                    <option value="work">Workplace</option>
+                    <option value="pickup">Museum pickup</option>
+                  </select>
+                </label>
+                <div>
+                  <label for="delivery-address">Delivery address
+                    <textarea id="delivery-address" name="address" autocomplete="street-address"
+                      rows="3" maxlength="500" aria-describedby="delivery-address-hint" required></textarea>
+                  </label>
+                  <small id="delivery-address-hint">Include the street, building number, city and postal code.</small>
+                </div>
+              </fieldset>
               <fieldset id="payment-methods" class="payment-methods" disabled>
                 <legend>Payment method</legend>
                 <label class="payment-option">
-                  <input type="radio" name="method" value="pickup" checked>
-                  <span><strong>Pay at pickup</strong><small>Pay when you collect your order.</small></span>
+                  <input type="radio" name="method" value="pickup">
+                  <span><strong>Pay at pickup</strong><small>Collect and pay at the museum souvenir shop.</small></span>
                 </label>
                 <label class="payment-option">
-                  <input type="radio" name="method" value="card">
+                  <input type="radio" name="method" value="card" checked>
                   <span><strong>Credit or debit card</strong><small>Enter sample card details to complete a demo payment.</small></span>
                 </label>
               </fieldset>
-              <button type="submit" class="btn" disabled>Place demo pickup order</button>
+              <button type="submit" class="btn" disabled>Place demo order</button>
             </form>
           </div>
           <dialog id="card-review" aria-labelledby="card-review-heading" aria-describedby="card-review-note">
@@ -194,6 +222,7 @@
           <section id="confirmation" aria-labelledby="confirmation-heading" hidden>
             <h2 id="confirmation-heading" tabindex="-1">Order confirmed</h2>
             <p>Order reference <strong id="order-reference"></strong></p>
+            <p id="confirmation-delivery"></p>
             <p id="confirmation-payment"></p>
             <a class="btn" href="gift-shop.html#souvenirs">Continue browsing</a>
           </section>

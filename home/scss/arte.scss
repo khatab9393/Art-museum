@@ -1,0 +1,63 @@
+// Arté colours for Bootstrap 5.0.2
+// This only fills in Bootstrap's own settings. Guide: https://getbootstrap.com/docs/5.0/customize/sass/
+// The result is vendor/bootstrap/bootstrap-arte.min.css, so you only need this file to change a colour.
+//
+// To rebuild, run these two commands in the "home" folder:
+//   npm install --no-save sass@1.32 bootstrap@5.0.2
+//   npx sass --load-path=node_modules --style=compressed --no-source-map scss/arte.scss vendor/bootstrap/bootstrap-arte.min.css
+
+// Colours
+$primary:    #9A5A12;
+$secondary:  #6E5240;
+$dark:       #3A2417;
+$light:      #F4E2C8;
+$danger:     #B3261E;
+$success:    #4B6B2F;
+$body-bg:    #FBF1E3;
+$body-color: $dark;
+$text-muted: $secondary;
+$border-color: #E8D4B8;
+
+// Font and shapes
+$font-family-sans-serif: "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
+$headings-font-weight: 700;
+$btn-border-radius:    50rem;
+$btn-border-radius-lg: 50rem;
+$btn-border-radius-sm: 50rem;
+$nav-pills-border-radius: 50rem;
+$lead-font-weight:     400;
+$enable-smooth-scroll: true;
+
+// Lighter paper colour for the boxes
+$paper: #FFF9F1;
+$card-bg:             $paper;
+$card-border-color:   $border-color;
+$input-bg:            $paper;
+$accordion-bg:        $paper;
+$accordion-button-active-bg:    $light;
+$accordion-button-active-color: $dark;
+$input-group-addon-bg: $light;
+$progress-bg:          $light;
+$list-group-bg:       $paper;
+$list-group-border-color: $border-color;
+$offcanvas-bg-color:  $body-bg;
+$thumbnail-bg:        #fff;
+$thumbnail-padding:   .5rem;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// object-fit classes, added with Bootstrap's utility API: https://getbootstrap.com/docs/5.0/utilities/api/
+// Bootstrap 5.3 has the same classes built in.
+$utilities: map-merge($utilities, (
+  "object-fit": (
+    property: object-fit,
+    class: object-fit,
+    values: (cover: cover, contain: contain)
+  )
+));
+
+// Everything else is Bootstrap as it comes
+@import "bootstrap/scss/bootstrap";

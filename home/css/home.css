@@ -1,6 +1,10 @@
 /* Home page. About us, FAQ and Sign up use the frames and squares too.
    Colours come from style.css */
 
+/* ---------- Bootstrap's navbar in the shape of our header ---------- */
+.site-header .navbar { padding: 0; }
+.main-nav .navbar-nav .nav-link { padding: var(--space-2) var(--space-3); color: var(--ink); }
+
 /* ---------- Museum name, shown each time Home opens ---------- */
 .opening { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--wall); color: var(--ink); pointer-events: none; animation: opening-away .6s ease 1.5s forwards; }
 .opening span { font-size: clamp(7rem, 32vw, 32rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; animation: name-show 1.8s ease both; }
@@ -45,9 +49,10 @@
 .lane-work:hover img, .lane-work:focus-visible img { translate: 0 -6px; }
 .lane-work span { display: block; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ---------- Plan your visit: four squares ---------- */
+/* ---------- Plan your visit: four squares ----------
+   Bootstrap's row makes the columns. The two gutter lines set the space between them. */
 .visit-section { background: var(--wall); }
-.visit-squares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(var(--space-3), 2.6vw, var(--space-5)); padding-bottom: 44px; }
+.visit-squares { --bs-gutter-x: clamp(var(--space-3), 2.6vw, var(--space-5)); --bs-gutter-y: 0; margin-bottom: 0; padding-bottom: 44px; }
 .visit-squares li:nth-child(even) { translate: 0 44px; }
 .visit-squares a { display: block; color: var(--ink); text-decoration: none; }
 .square { position: relative; display: block; aspect-ratio: 1; padding: 11px; background: #fff; border: 6px solid var(--gold); box-shadow: 0 0 0 1px var(--chocolate), 0 24px 44px -18px rgba(58, 36, 23, .6); transition: transform .6s var(--ease); }
@@ -61,7 +66,7 @@
 .visit-squares small { display: block; margin-top: 4px; font-size: 1rem; line-height: 1.45; color: var(--ink-soft); }
 .visit-squares a:hover .square-name, .visit-squares a:focus-visible .square-name { opacity: 1; }
 
-@media (max-width: 1000px) { .visit-squares { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); } }
+@media (max-width: 991.98px) { .visit-squares { --bs-gutter-y: var(--space-5); } }
 @media (max-width: 860px) {
   .lane, .lane-right { flex-flow: row wrap; }
   .lane-name { flex-basis: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
@@ -70,7 +75,7 @@
   .hero-text { max-width: 560px; }
 }
 @media (max-width: 480px) {
-  .visit-squares { gap: var(--space-4) var(--space-3); padding-bottom: 28px; }
+  .visit-squares { --bs-gutter-x: var(--space-3); --bs-gutter-y: var(--space-4); padding-bottom: 28px; }
   .visit-squares li:nth-child(even) { translate: 0 28px; }
   .square { padding: 6px; border-width: 4px; }
   .visit-squares strong { font-size: 1.1rem; }

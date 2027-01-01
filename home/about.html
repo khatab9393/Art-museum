@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Bootstrap 5.0.2 first, then our own styles on top of it -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap-arte.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/about.css">
@@ -16,12 +18,18 @@
 <body>
   <!-- Skip link -->
   <a class="skip-link" href="#main">Skip to content</a>
-  <!-- Header -->
+  <!-- Header. Bootstrap: Navbar (https://getbootstrap.com/docs/5.0/components/navbar/#nav) -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
-      <nav class="main-nav" aria-label="Main">
-        <ul><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="art.html">Collection</a></li><li><a href="hours-prices.html">Visit</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <nav class="main-nav navbar navbar-expand" aria-label="Main">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="exhibitions.html">Exhibitions</a></li>
+          <li class="nav-item"><a class="nav-link" href="art.html">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="hours-prices.html">Visit</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        </ul>
       </nav>
       <div class="header-actions">
         <a class="btn btn-quiet btn-login" href="signup.html">Sign up</a>
@@ -48,7 +56,7 @@
         <section class="room">
           <p class="room-number">Room 2</p>
           <h2>Visit</h2>
-          <ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="shopping-bag.html">Shopping bag</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul>
         </section>
         <section class="room">
           <p class="room-number">Room 3</p>
@@ -117,25 +125,25 @@
       </div>
     </section>
 
-    <!-- How we work: three tall columns, like the menu -->
+    <!-- How we work: three tall columns, like the menu. Bootstrap: Grid row columns (https://getbootstrap.com/docs/5.0/layout/grid/#row-columns) -->
     <section class="about-work">
       <div class="wrap section-head"><h2>How we work</h2></div>
-      <div class="pillars">
-        <div class="pillar"><h3>Care for every piece</h3><p>Light, temperature and handling are kept steady so the works last for the next visitors too.</p><div class="pillar-pic"><img src="images/art/437881/1.webp" width="1157" height="1300" alt="" loading="lazy"></div></div>
-        <div class="pillar"><h3>Open to everyone</h3><p>Clear labels, step-free routes and quiet hours help every visitor feel at home in the galleries.</p><div class="pillar-pic"><img src="images/art/438817/1.webp" width="1199" height="1300" alt="" loading="lazy"></div></div>
-        <div class="pillar"><h3>Learning by looking</h3><p>Talks, school visits and short guides help people notice more in what they see.</p><div class="pillar-pic"><img src="images/art/437658/1.webp" width="1280" height="870" alt="" loading="lazy"></div></div>
+      <div class="pillars row row-cols-1 row-cols-md-3 g-0">
+        <div class="col pillar"><h3>Care for every piece</h3><p>Light, temperature and handling are kept steady so the works last for the next visitors too.</p><div class="pillar-pic"><img src="images/art/437881/1.webp" width="1157" height="1300" alt="" loading="lazy"></div></div>
+        <div class="col pillar"><h3>Open to everyone</h3><p>Clear labels, step-free routes and quiet hours help every visitor feel at home in the galleries.</p><div class="pillar-pic"><img src="images/art/438817/1.webp" width="1199" height="1300" alt="" loading="lazy"></div></div>
+        <div class="col pillar"><h3>Learning by looking</h3><p>Talks, school visits and short guides help people notice more in what they see.</p><div class="pillar-pic"><img src="images/art/437658/1.webp" width="1280" height="870" alt="" loading="lazy"></div></div>
       </div>
     </section>
 
-    <!-- Team and visit: the names play when you reach them -->
+    <!-- Team and visit: the names play when you reach them. Bootstrap: Grid row columns (https://getbootstrap.com/docs/5.0/layout/grid/#row-columns) -->
     <section class="section visit-section">
       <div class="wrap">
-        <ul class="visit-squares about-duo">
-          <li style="--d:0ms"><a href="team.html">
+        <ul class="visit-squares about-duo list-unstyled row row-cols-1 row-cols-sm-2">
+          <li class="col" style="--d:0ms"><a href="team.html">
             <span class="square"><span class="square-inside"><img src="images/art/435868/1.webp" alt="" loading="lazy" style="--focus:50% 40%"><span class="square-name" aria-hidden="true"><b style="--chars:9">Team</b></span></span></span>
             <strong>The people behind this site</strong><small>Meet the five of us who designed and built these pages.</small>
           </a></li>
-          <li style="--d:160ms"><a href="hours-prices.html">
+          <li class="col" style="--d:160ms"><a href="hours-prices.html">
             <span class="square"><span class="square-inside"><img src="images/art/437310/1.webp" alt="" loading="lazy" style="--focus:50% 50%"><span class="square-name" aria-hidden="true"><b style="--chars:9">Visit</b></span></span></span>
             <strong>Come and see it in person</strong><small>Check opening hours and ticket prices before you set off.</small>
           </a></li>
@@ -152,7 +160,7 @@
           <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
         </div>
         <div><h2>Start here</h2><ul><li><a href="index.html">Home</a></li><li><a href="signup.html">Sign up</a></li><li><a href="about.html">About us</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-        <div><h2>Visit</h2><ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul></div>
+        <div><h2>Visit</h2><ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="shopping-bag.html">Shopping bag</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul></div>
         <div><h2>Artists &amp; history</h2><ul><li><a href="artists.html">Artists</a></li><li><a href="biography.html">Portraits &amp; biographies</a></li><li><a href="history.html">History</a></li><li><a href="team.html">Meet our team</a></li></ul></div>
         <div><h2>Collection</h2><ul><li><a href="art.html">Art</a></li><li><a href="paintings.html">Paintings</a></li><li><a href="statues.html">Statues</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
         <div><h2>Special collections</h2><ul><li><a href="herbarium.html">Botanical art</a></li><li><a href="cars.html">Cars</a></li><li><a href="castles.html">Castles &amp; museums</a></li><li><a href="rules.html">Museum rules</a></li></ul></div>
@@ -165,6 +173,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/motion.js" defer></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/home.js"></script>
   <script src="js/about.js"></script>

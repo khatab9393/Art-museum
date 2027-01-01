@@ -37,10 +37,11 @@
 
 /* ---------- How we work ---------- */
 .about-work { overflow: clip; padding-top: clamp(var(--space-5), 8vw, var(--space-7)); background: var(--chocolate); color: var(--cream); }
-.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; overflow: hidden; }
+.pillars { overflow: hidden; }
 .pillar { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 48px) clamp(18px, 3vw, 48px) 0; background: #F7E1BE; color: var(--chocolate); }
 .pillar:nth-child(2) { background: #F2D1A4; }
 .pillar:nth-child(3) { background: #EDBF83; }
+.pillar + .pillar { border: solid var(--chocolate); border-width: 0 0 0 3px; }
 .pillar h3 { font-size: clamp(1.9rem, 3.5vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
 .pillar p { flex: 1; margin-bottom: var(--space-5); color: #5A3A26; }
 .pillar-pic { overflow: hidden; padding: 12px 12px 0; background: #fff; border: 6px solid var(--gold); border-bottom: 0; }
@@ -48,7 +49,6 @@
 .pillar:hover .pillar-pic img { transform: scale(1.06); }
 
 /* ---------- Team and visit ---------- */
-.about-duo { grid-template-columns: 1fr 1fr; }
 .about-duo .square { aspect-ratio: 16 / 10; }
 .about-duo .square-name b { font-size: calc(100cqi / var(--chars) * 2); }
 .about-duo strong { font-size: var(--h2); letter-spacing: -.03em; }
@@ -70,10 +70,10 @@
   .find span { grid-row: 2; }
   .find i { grid-row: 1 / 3; grid-column: 2; }
   .find img { height: 84px; }
-  .pillars { grid-template-columns: minmax(0, 1fr); }
   .pillar-pic img { height: 240px; }
 }
-@media (max-width: 600px) { .about-duo { grid-template-columns: minmax(0, 1fr); } .about-duo li:nth-child(even) { translate: none; } }
+@media (max-width: 767.98px) { .pillar + .pillar { border-width: 3px 0 0; } }
+@media (max-width: 575.98px) { .about-duo li:nth-child(even) { translate: none; } }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {

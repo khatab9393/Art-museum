@@ -48,7 +48,8 @@
   </header>
 
   <!-- Full menu -->
-  <div class="site-menu" id="site-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="All pages" hidden>
+  <div class="site-menu" id="site-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="All pages"
+    hidden>
     <div class="wrap">
       <div class="site-menu-top">
         <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true">
@@ -119,7 +120,7 @@
         <p class="breadcrumb"><a href="index.html">Home</a> / Visit</p>
         <div data-visit-hero-text>
           <h1>Contact</h1>
-          <p data-visit-hero-intro>Plan a school visit, ask about access or get help with a booking.</p>
+          <p data-visit-hero-intro>Plan a visit, ask about access or get help with a booking.</p>
         </div>
       </div>
     </section>
@@ -153,14 +154,17 @@
             <label class="form-label mb-0">Full name
               <input class="form-control" name="sender" autocomplete="name" maxlength="100" required pattern=".*\S.*">
             </label>
-            <label class="form-label mb-0">Message<textarea class="form-control" name="message" rows="5" required maxlength="800"></textarea></label>
+            <label class="form-label mb-0">Message<textarea class="form-control" name="message" rows="5" required
+                maxlength="800"></textarea></label>
             <div class="row g-2">
               <div class="col-12 col-sm-6">
                 <div class="d-flex flex-column gap-2 h-100 p-3 rounded-3" style="background:var(--wall)">
                   <button type="button" class="btn w-100" id="save-contact">Save draft</button>
                   <small>Keep a copy in this browser to finish later.</small>
                   <small id="draft-status" role="status"></small>
-                  <button type="button" id="forget-contact" class="bg-transparent border-0 text-reset text-decoration-underline" hidden>Delete saved copy</button>
+                  <button type="button" id="forget-contact"
+                    class="bg-transparent border-0 text-reset text-decoration-underline" hidden>Delete saved
+                    copy</button>
                 </div>
               </div>
               <div class="col-12 col-sm-6">
@@ -173,8 +177,8 @@
             </div>
             <div id="contact-preview-controls" hidden>
               <label class="d-inline-flex align-items-center gap-2">
-                <input id="contact-preview-toggle" class="form-check-input m-0 p-0" style="width:1em"
-                  type="checkbox" aria-controls="contact-preview">
+                <input id="contact-preview-toggle" class="form-check-input m-0 p-0" style="width:1em" type="checkbox"
+                  aria-controls="contact-preview">
                 Show message preview
               </label>
             </div>

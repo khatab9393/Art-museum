@@ -21,49 +21,37 @@
 .signup-card h1 { margin-bottom: var(--space-1); font-size: clamp(2.6rem, 4vw, 3.8rem); font-weight: 800; letter-spacing: -.05em; }
 .signup-sub { color: var(--ink-soft); margin: 0 0 var(--space-4); }
 
-.float-field { position: relative; margin-bottom: var(--space-3); }
-.float-field .input { min-height: 60px; padding: 24px 16px 8px; border-radius: 4px; background: var(--plaster); }
-.float-field .input:focus-visible { background: var(--paper); }
-.float-field label {
-  position: absolute; left: 17px; top: 19px;
-  color: var(--ink-soft); font-weight: 500; pointer-events: none;
-  transform-origin: left top;
-  transition: transform .35s var(--ease), color .3s ease;
-}
-.float-field .input:focus + label,
-.float-field .input:not(:placeholder-shown) + label { transform: translateY(-11px) scale(.76); color: var(--accent); }
-.float-field .field-hint, .float-field .field-error { margin-top: 6px; padding-left: 4px; }
+/* Bootstrap's floating labels, in our colours. A field with a mistake gets Bootstrap's red line and icon. */
+.signup-form > * { margin-bottom: var(--space-3); }
+.form-control { background-color: var(--plaster); color: var(--ink); border-color: var(--line); border-radius: 4px; }
+.form-control:hover { border-color: var(--ink-soft); }
+.form-control:focus { background-color: var(--paper); color: var(--ink); border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.form-floating > label { color: var(--ink-soft); font-weight: 500; }
+.form-floating > .form-control:focus ~ label, .form-floating > .form-control:not(:placeholder-shown) ~ label { color: var(--accent); opacity: 1; }
+.invalid-feedback, .was-validated .form-check-input:invalid ~ .form-check-label { color: var(--error); }
+.invalid-feedback { font-size: var(--text-sm); font-weight: 600; }
+.form-text { color: var(--ink-soft); font-size: var(--text-sm); }
 
-.password-row { display: flex; gap: var(--space-2); }
-.password-box { position: relative; flex: 1; }
 .show-password {
-  min-width: 76px; min-height: 60px; padding: 0 var(--space-3);
+  align-self: flex-start; min-width: 76px; height: calc(3.5rem + 2px); padding: 0 var(--space-3);
   background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 4px;
   font: 600 var(--text-sm) var(--font-body); cursor: pointer; transition: background-color .3s ease;
 }
 .show-password:hover { background: var(--wall); }
 
-.strength { height: 4px; margin: 8px 4px 0; background: var(--line); border-radius: 4px; overflow: hidden; }
-.strength-bar { display: block; height: 100%; width: 0; background: var(--error); border-radius: inherit; transition: width .4s var(--ease), background-color .3s ease; }
-.strength[data-level="2"] .strength-bar { width: 66%; background: var(--caramel); }
-.strength[data-level="1"] .strength-bar { width: 33%; }
-.strength[data-level="3"] .strength-bar { width: 100%; background: #3E8E4E; }
+.progress { height: 4px; margin: 8px 4px 0; background: var(--line); }
 
-.check-field { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 4px var(--space-2); margin: var(--space-3) 0 0; font-size: var(--text-sm); }
-.check-field + .check-field { margin-top: var(--space-2); }
-.check-terms { margin-bottom: var(--space-2); }
-.check-field input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); cursor: pointer; }
-.check-field input[aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
-.check-field label { cursor: pointer; }
-.check-field .field-error { grid-column: 1 / -1; }
+.signup-form .form-check { margin-bottom: var(--space-2); font-size: var(--text-sm); }
+.form-check-input { width: 20px; height: 20px; margin-top: 1px; background-color: var(--paper); border-color: var(--ink-soft); }
+.form-check .form-check-input { margin-left: -1.75rem; }
+.signup-form .form-check { padding-left: 1.75rem; }
+/* Only mistakes are coloured, so a correct form keeps the museum colours */
+.was-validated .form-check-input:valid { border-color: var(--ink-soft); }
+.was-validated .form-check-input:valid:checked { border-color: var(--gold); background-color: var(--gold); }
+.was-validated .form-check-input:valid ~ .form-check-label { color: inherit; }
 
 .signup-submit { width: 100%; min-height: 56px; margin-top: var(--space-2); transition: background-color .3s ease, border-color .3s ease; }
 .signup-submit.is-done { background: var(--gold); border-color: var(--gold); color: #FFF9F1; }
-.form-status {
-  margin: var(--space-3) 0 0; padding: var(--space-3);
-  background: var(--fresco); border-radius: 4px; color: var(--ink);
-}
-.form-status:empty { display: none; }
 
 .or-divider { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-4) 0; color: var(--ink-soft); font-size: var(--text-sm); }
 .or-divider::before, .or-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -71,7 +59,9 @@
 .guest-btn:hover { background: var(--wall); }
 .guest-note { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--ink-soft); text-align: center; }
 
-.signed-in { border-radius: 4px; }
+.signed-in { border: 0; border-radius: 4px; color: var(--ink); }
+.toast { background: var(--paper); color: var(--ink); border: 3px solid var(--gold); border-radius: 4px; }
+.toast-header { background: var(--fresco); color: var(--ink); }
 
 /* ---------- Phones and tablets ---------- */
 @media (max-width: 1080px) {
@@ -96,6 +86,7 @@
   @keyframes perk-in { from { opacity: 0; transform: translateX(-60px); } }
   .signup-card { animation: card-in 1.3s var(--ease) 0.1s both; }
   @keyframes card-in { from { opacity: 0; transform: translateX(30vw) rotate(4deg); } }
+  .form-control.shake, .form-check-input.shake { animation: shake .45s ease; }
   .signup-form > * { animation: rise-in .9s var(--ease) both; animation-delay: calc(0.45s + var(--i, 0) * .06s); }
   .signup-form > :nth-child(2) { --i: 1; }
   .signup-form > :nth-child(3) { --i: 2; }

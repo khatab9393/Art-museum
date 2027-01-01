@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Bootstrap 5.0.2 first, then our own styles on top of it -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap-arte.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
 </head>
@@ -18,12 +20,18 @@
 
   <!-- Skip link -->
   <a class="skip-link" href="#main">Skip to content</a>
-  <!-- Header -->
+  <!-- Header. Bootstrap: Navbar (https://getbootstrap.com/docs/5.0/components/navbar/#nav) -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
-      <nav class="main-nav" aria-label="Main">
-        <ul><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="art.html">Collection</a></li><li><a href="hours-prices.html">Visit</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <nav class="main-nav navbar navbar-expand" aria-label="Main">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="exhibitions.html">Exhibitions</a></li>
+          <li class="nav-item"><a class="nav-link" href="art.html">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="hours-prices.html">Visit</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        </ul>
       </nav>
       <div class="header-actions">
         <a class="btn btn-quiet btn-login" href="signup.html">Sign up</a>
@@ -50,7 +58,7 @@
         <section class="room">
           <p class="room-number">Room 2</p>
           <h2>Visit</h2>
-          <ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="shopping-bag.html">Shopping bag</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul>
         </section>
         <section class="room">
           <p class="room-number">Room 3</p>
@@ -126,24 +134,25 @@
       </div>
     </section>
 
-    <!-- Plan your visit: the name in each square plays when you reach it (js/home.js) -->
+    <!-- Plan your visit: the name in each square plays when you reach it (js/home.js).
+         Bootstrap: Grid row columns (https://getbootstrap.com/docs/5.0/layout/grid/#row-columns) -->
     <section class="section visit-section">
       <div class="wrap">
         <div class="section-head"><h2>Plan your visit</h2></div>
-        <ul class="visit-squares">
-          <li style="--d:0ms"><a href="hours-prices.html">
+        <ul class="visit-squares list-unstyled row row-cols-2 row-cols-lg-4">
+          <li class="col" style="--d:0ms"><a href="hours-prices.html">
             <span class="square"><span class="square-inside"><img src="images/art/437881/1.webp" alt="" loading="lazy" style="--focus:50% 30%"><span class="square-name" aria-hidden="true"><b style="--chars:6">Hours</b></span></span></span>
             <strong>Opening hours &amp; prices</strong><small>When we're open and what a ticket costs.</small>
           </a></li>
-          <li style="--d:160ms"><a href="exhibitions.html">
+          <li class="col" style="--d:160ms"><a href="exhibitions.html">
             <span class="square"><span class="square-inside"><img src="images/art/437654/1.webp" alt="" loading="lazy" style="--focus:50% 50%"><span class="square-name" aria-hidden="true"><b style="--chars:11">Exhibitions</b></span></span></span>
             <strong>Exhibitions</strong><small>What's on now, with online booking.</small>
           </a></li>
-          <li style="--d:320ms"><a href="rules.html">
+          <li class="col" style="--d:320ms"><a href="rules.html">
             <span class="square"><span class="square-inside"><img src="images/art/438817/1.webp" alt="" loading="lazy" style="--focus:50% 60%"><span class="square-name" aria-hidden="true"><b style="--chars:6">Rules</b></span></span></span>
             <strong>Museum rules</strong><small>What to know before you walk in.</small>
           </a></li>
-          <li style="--d:480ms"><a href="contact.html">
+          <li class="col" style="--d:480ms"><a href="contact.html">
             <span class="square"><span class="square-inside"><img src="images/art/436322/1.webp" alt="" loading="lazy" style="--focus:50% 35%"><span class="square-name" aria-hidden="true"><b style="--chars:7">Contact</b></span></span></span>
             <strong>Contact</strong><small>Questions, school groups and directions.</small>
           </a></li>
@@ -167,7 +176,7 @@
           <section class="plan-room plan-room-2" style="--chars:5" aria-labelledby="room-2-title">
             <p class="plan-number">Room 2</p>
             <h3 class="plan-word" id="room-2-title"><span class="visually-hidden">Room 2: Visit. </span>Visit</h3>
-            <ul class="plan-links"><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul>
+            <ul class="plan-links"><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="shopping-bag.html">Shopping bag</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul>
           </section>
           <section class="plan-room plan-room-3" style="--chars:7" aria-labelledby="room-3-title">
             <p class="plan-number">Room 3</p>
@@ -188,18 +197,20 @@
       </div>
     </section>
 
-    <!-- About and FAQ teasers -->
+    <!-- About and FAQ teasers. Bootstrap: Grid and Cards (https://getbootstrap.com/docs/5.0/components/card/) -->
     <section class="section" style="padding-top:0">
-      <div class="wrap teaser-grid" data-reveal-stagger>
-        <div class="teaser">
+      <div class="wrap">
+        <div class="row row-cols-1 row-cols-md-2 g-4" data-reveal-stagger>
+        <div class="col"><div class="card teaser h-100">
           <h2>About the museum</h2>
           <p>Who we are, what we collect and how we look after it.</p>
-          <a class="btn btn-quiet" href="about.html">Read about us</a>
-        </div>
-        <div class="teaser tinted">
+          <a class="btn btn-quiet align-self-start" href="about.html">Read about us</a>
+        </div></div>
+        <div class="col"><div class="card teaser tinted h-100">
           <h2>First time here?</h2>
           <p>Tickets, photos, bags, accessibility: the quick answers are in one place.</p>
-          <a class="btn btn-quiet" href="faq.html">Read the FAQ</a>
+          <a class="btn btn-quiet align-self-start" href="faq.html">Read the FAQ</a>
+        </div></div>
         </div>
       </div>
     </section>
@@ -213,7 +224,7 @@
           <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
         </div>
         <div><h2>Start here</h2><ul><li><a href="index.html">Home</a></li><li><a href="signup.html">Sign up</a></li><li><a href="about.html">About us</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-        <div><h2>Visit</h2><ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul></div>
+        <div><h2>Visit</h2><ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="shopping-bag.html">Shopping bag</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul></div>
         <div><h2>Artists &amp; history</h2><ul><li><a href="artists.html">Artists</a></li><li><a href="biography.html">Portraits &amp; biographies</a></li><li><a href="history.html">History</a></li><li><a href="team.html">Meet our team</a></li></ul></div>
         <div><h2>Collection</h2><ul><li><a href="art.html">Art</a></li><li><a href="paintings.html">Paintings</a></li><li><a href="statues.html">Statues</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
         <div><h2>Special collections</h2><ul><li><a href="herbarium.html">Botanical art</a></li><li><a href="cars.html">Cars</a></li><li><a href="castles.html">Castles &amp; museums</a></li><li><a href="rules.html">Museum rules</a></li></ul></div>
@@ -226,6 +237,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/motion.js" defer></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/gallery-data.js"></script>
   <script src="js/home.js"></script>

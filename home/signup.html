@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&amp;display=swap">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Bootstrap 5.0.2 first, then our own styles on top of it -->
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap-arte.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/about.css">
@@ -17,12 +19,18 @@
 <body>
   <!-- Skip link -->
   <a class="skip-link" href="#main">Skip to content</a>
-  <!-- Header -->
+  <!-- Header. Bootstrap: Navbar (https://getbootstrap.com/docs/5.0/components/navbar/#nav) -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
-      <nav class="main-nav" aria-label="Main">
-        <ul><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="art.html">Collection</a></li><li><a href="hours-prices.html">Visit</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li></ul>
+      <nav class="main-nav navbar navbar-expand" aria-label="Main">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="exhibitions.html">Exhibitions</a></li>
+          <li class="nav-item"><a class="nav-link" href="art.html">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="hours-prices.html">Visit</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        </ul>
       </nav>
       <div class="header-actions">
         <a class="btn btn-quiet btn-login" href="signup.html" aria-current="page">Sign up</a>
@@ -49,7 +57,7 @@
         <section class="room">
           <p class="room-number">Room 2</p>
           <h2>Visit</h2>
-          <ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul>
+          <ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="shopping-bag.html">Shopping bag</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul>
         </section>
         <section class="room">
           <p class="room-number">Room 3</p>
@@ -97,7 +105,8 @@
         <h1>Sign up</h1>
         <p class="signup-sub">It's free and takes under a minute.</p>
 
-        <div class="signed-in" id="signed-in" hidden>
+        <!-- Bootstrap: Alerts (https://getbootstrap.com/docs/5.0/components/alerts/) -->
+        <div class="alert signed-in" id="signed-in" role="status" hidden>
           <p id="signed-in-text"></p>
           <div class="btn-row">
             <a class="btn" href="index.html">Go to the museum</a>
@@ -105,53 +114,71 @@
           </div>
         </div>
 
-        <form class="signup-form" id="signup-form" novalidate>
-          <div class="float-field">
-            <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder=" " aria-describedby="name-error">
+        <!-- Bootstrap: Floating labels (https://getbootstrap.com/docs/5.0/forms/floating-labels/)
+             and Validation, "Custom styles" (https://getbootstrap.com/docs/5.0/forms/validation/#custom-styles) -->
+        <form class="signup-form needs-validation" id="join-form" novalidate>
+          <div class="form-floating">
+            <input type="text" class="form-control" id="name" name="name" placeholder="Full name" autocomplete="name" minlength="2" pattern=".*[^ ].*[^ ].*" required>
             <label for="name">Full name</label>
-            <p class="field-error" id="name-error" aria-live="polite"></p>
+            <div class="invalid-feedback">Enter your name, at least 2 letters.</div>
           </div>
-          <div class="float-field">
-            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="email-error">
+          <div class="form-floating">
+            <input type="email" class="form-control" id="email" name="email" placeholder="Email" autocomplete="email" pattern="[^@ ]+@[^@ ]+[.][^@ ]+" required>
             <label for="email">Email</label>
-            <p class="field-error" id="email-error" aria-live="polite"></p>
+            <div class="invalid-feedback">Enter an email like name@example.com.</div>
           </div>
-          <div class="float-field">
-            <div class="password-row">
-              <div class="password-box">
-                <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder=" " aria-describedby="password-hint password-error">
+          <div>
+            <div class="d-flex gap-2">
+              <div class="form-floating flex-grow-1">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Password" autocomplete="new-password" minlength="8" pattern=".*[^A-Za-z].*" aria-describedby="password-help" required>
                 <label for="password">Password</label>
+                <div class="invalid-feedback">Use at least 8 characters, with a number or symbol.</div>
               </div>
-              <button class="show-password" type="button" aria-pressed="false" aria-controls="password confirm">Show</button>
+              <button class="show-password" type="button" id="show-password" aria-pressed="false" aria-controls="password confirm">Show</button>
             </div>
-            <div class="strength" aria-hidden="true"><span class="strength-bar"></span></div>
-            <p class="field-hint" id="password-hint">At least 8 characters, with a number or symbol.</p>
-            <p class="field-error" id="password-error" aria-live="polite"></p>
+            <!-- Bootstrap: Progress (https://getbootstrap.com/docs/5.0/components/progress/) -->
+            <div class="progress">
+              <div class="progress-bar" id="strength" role="progressbar" aria-label="Password strength" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <div class="form-text" id="password-help">At least 8 characters, with a number or symbol.</div>
           </div>
-          <div class="float-field">
-            <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder=" " aria-describedby="confirm-error">
+          <div class="form-floating">
+            <input type="password" class="form-control" id="confirm" name="confirm" placeholder="Repeat password" autocomplete="new-password" required>
             <label for="confirm">Repeat password</label>
-            <p class="field-error" id="confirm-error" aria-live="polite"></p>
+            <div class="invalid-feedback">The passwords don't match.</div>
           </div>
-          <div class="check-field">
-            <input id="news" name="news" type="checkbox">
-            <label for="news">Send me news about exhibitions and events. You can stop any time.</label>
+          <!-- Bootstrap: Checks (https://getbootstrap.com/docs/5.0/forms/checks-radios/) -->
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="news" name="news">
+            <label class="form-check-label" for="news">Send me news about exhibitions and events. You can stop any time.</label>
           </div>
-          <div class="check-field check-terms">
-            <input id="terms" name="terms" type="checkbox" aria-describedby="terms-error">
-            <label for="terms">I agree to the <a href="rules.html">museum rules</a>.</label>
-            <p class="field-error" id="terms-error" aria-live="polite"></p>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+            <label class="form-check-label" for="terms">I agree to the <a href="rules.html">museum rules</a>.</label>
+            <div class="invalid-feedback">Please agree to the museum rules.</div>
           </div>
-          <button class="btn signup-submit" type="submit"><span class="signup-submit-text">Create account</span></button>
-          <p class="form-status" id="signup-status" role="status"></p>
+          <button class="btn signup-submit" type="submit">Create account</button>
         </form>
 
+        <div class="guest-part" id="guest-part">
         <div class="or-divider" aria-hidden="true"><span>or</span></div>
-        <button class="btn btn-quiet guest-btn" type="button" id="guest-btn">Continue as guest</button>
+        <button class="btn btn-quiet guest-btn" type="button" id="guest">Continue as guest</button>
         <p class="guest-note">Guests can look around the whole museum. You only need an account to book tickets.</p>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- Welcome message. Bootstrap: Toasts, "Live" (https://getbootstrap.com/docs/5.0/components/toasts/#live) -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 70">
+    <div id="welcome" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Arté</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="welcome-text"></div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="site-footer">
@@ -161,7 +188,7 @@
           <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" fill="none" stroke="#C9A85C" stroke-width="3"/><rect x="8" y="8" width="14" height="14" fill="#7A1F2E"/></svg><span>Arté</span></a>
         </div>
         <div><h2>Start here</h2><ul><li><a href="index.html">Home</a></li><li><a href="signup.html">Sign up</a></li><li><a href="about.html">About us</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
-        <div><h2>Visit</h2><ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul></div>
+        <div><h2>Visit</h2><ul><li><a href="contact.html">Contact</a></li><li><a href="exhibitions.html">Exhibitions</a></li><li><a href="gift-shop.html">Gift shop</a></li><li><a href="shopping-bag.html">Shopping bag</a></li><li><a href="hours-prices.html">Opening hours &amp; prices</a></li></ul></div>
         <div><h2>Artists &amp; history</h2><ul><li><a href="artists.html">Artists</a></li><li><a href="biography.html">Portraits &amp; biographies</a></li><li><a href="history.html">History</a></li><li><a href="team.html">Meet our team</a></li></ul></div>
         <div><h2>Collection</h2><ul><li><a href="art.html">Art</a></li><li><a href="paintings.html">Paintings</a></li><li><a href="statues.html">Statues</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
         <div><h2>Special collections</h2><ul><li><a href="herbarium.html">Botanical art</a></li><li><a href="cars.html">Cars</a></li><li><a href="castles.html">Castles &amp; museums</a></li><li><a href="rules.html">Museum rules</a></li></ul></div>
@@ -174,8 +201,10 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/motion.js" defer></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/home.js"></script>
   <script src="js/about.js"></script>
+  <script src="js/signup.js"></script>
 </body>
 </html>
