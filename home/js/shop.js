@@ -6,7 +6,6 @@ const search = shop.querySelector('#gift-search')
 const category = shop.querySelector('#gift-category')
 const views = shop.querySelectorAll('[data-shop-view]')
 const favoritesButton = shop.querySelector('[data-shop-view="favorites"]')
-const bagLink = shop.querySelector('#bag-link')
 const favoritesHeading = shop.querySelector('#favorites-heading')
 const results = shop.querySelector('#gift-results')
 const categories = Array.from(shop.querySelectorAll('.shop-category'), section => ({
@@ -105,16 +104,3 @@ cards.forEach(card => {
 
 controls.hidden = results.hidden = false
 filterGifts()
-
-function updateBagLink() {
-  try {
-    let count = 0
-    for (const quantity of shoppingBag.read().bag.values()) count += quantity
-    bagLink.textContent = 'Shopping bag (' + count + ')'
-  } catch {
-    bagLink.textContent = 'Shopping bag'
-  }
-}
-window.addEventListener('shopping-bag-change', updateBagLink)
-window.addEventListener('pageshow', updateBagLink)
-updateBagLink()
