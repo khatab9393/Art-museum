@@ -6,14 +6,17 @@
 #souvenirs h2 { font-size:clamp(1.8rem,3.3vw,3rem) }
 #souvenirs p { margin:1rem 0; line-height:1.6 }
 #souvenirs button { color:var(--ink); background:transparent; border:0; cursor:pointer }
-.item-info { display:flex; gap:.6rem; align-items:center; justify-content:space-between }
+.filters,.shop-tools,.item-info { display:flex; gap:.6rem; align-items:center; justify-content:space-between }
+.filters { flex-wrap:wrap; justify-content:flex-start }
+#souvenirs .filters button { border:1px solid var(--line); padding:.48rem 1rem; border-radius:2rem }
+#souvenirs .filters button:is(:hover,[aria-pressed=true]) { background:var(--ink); color:var(--paper) }
+.shop-tools { margin:1.5rem 0; flex-wrap:wrap }
+#souvenirs input { width:min(100%,20rem); padding:.55rem .9rem }
 .shop-list { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2rem 1.3rem }
 .shop-list .photo { width:100%; padding:0; overflow:hidden; border-radius:12px; cursor:zoom-in }
 .photo img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform .3s }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .photo:hover img { transform:scale(1.04) }
-}
-.item-info h4 { font-size:1.12rem; margin:0 }
+.photo:hover img { transform:scale(1.04) }
+.item-info h3 { font-size:1.12rem; margin:0 }
 .save-item { font-size:1.6rem; min-width:40px; min-height:44px }
 #souvenirs .save-item[aria-pressed=true], .shop-list small { color:var(--accent) }
 #souvenirs dialog { position:fixed; inset:0; margin:auto; width:min(90vw,540px); background:var(--paper); color:var(--ink); border:none; border-radius:15px; padding:1rem }
@@ -27,17 +30,10 @@
   .shop-intro img { height:195px }
   .shop-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4rem .8rem }
   .item-info { align-items:start;gap:0 }
-  .item-info h4 { font-size:1rem; padding-top:.6rem }
+  .item-info h3 { font-size:1rem; padding-top:.6rem }
   .shop-list small { font-size:.8rem }
 }
 .shop-list li:not([hidden]) { display:flex; flex-direction:column }
-.shop-controls:not([hidden]) { display:flex; flex-wrap:wrap; align-items:end; gap:1rem; margin-bottom:1.5rem }
-.shop-controls label { flex:1 1 11rem }
-.shop-views { display:flex; flex-wrap:wrap; gap:.5rem }
-#souvenirs .shop-views .btn { border:1px solid var(--accent) }
-#souvenirs .shop-views .btn[aria-pressed=true] { background:var(--ink); color:var(--paper) }
-.shop-category { margin:2rem 0 3rem }
-.shop-category > h3 { border-bottom:1px solid var(--line); padding-bottom:.65rem; margin-bottom:1rem }
 .shop-list small { margin-bottom:.65rem }
 .gift-price { display:block; margin-top:auto; font-weight:700; color:var(--ink) }
 #souvenirs .add-to-bag { margin-top:.6rem; width:100%; background:var(--ink); color:var(--paper); white-space:normal }
@@ -54,8 +50,12 @@
 #souvenirs #orders button.btn { color:var(--ink); border:1px solid var(--accent); margin:.35rem 0 }
 .checkout-grid { align-items:start; }
 .checkout-demo { color:var(--ink-soft); }
-.payment-methods { display:grid; gap:.65rem; }
-.payment-methods legend { font-size:1rem; font-weight:700; margin-bottom:.55rem; }
+.delivery-details, .payment-methods { display:grid; gap:.65rem; }
+.delivery-details legend, .payment-methods legend { font-size:1rem; font-weight:700; margin-bottom:.55rem; }
+.delivery-name-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.75rem; }
+.delivery-details textarea { resize:vertical; }
+.delivery-details small { display:block; margin-top:.4rem; color:var(--ink-soft); }
+#confirmation-delivery { white-space:pre-line; }
 .checkout-payment .payment-option { display:flex; align-items:center; gap:.7rem; border:1px solid var(--line); border-radius:12px; padding:.85rem; cursor:pointer; }
 .payment-option:has(input:checked) { border-color:var(--accent); background:var(--plaster); }
 .checkout-payment .payment-option input { width:1.15rem; height:1.15rem; flex:none; margin:0; accent-color:var(--accent); }
@@ -76,7 +76,7 @@
 .card-details-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.75rem; }
 #card-details small { color:var(--ink-soft); }
 #card-review .btn-row { margin-top:.4rem; }
-@media (max-width:380px) { .card-details-grid { grid-template-columns:1fr; } }
+@media (max-width:380px) { .card-details-grid, .delivery-name-grid { grid-template-columns:1fr; } }
 .checkout-payment #feedback:empty { display:none; }
 .checkout-payment #feedback[data-state=error] { color:var(--error); }
 .checkout-payment .btn:disabled { cursor:default; opacity:.6; }

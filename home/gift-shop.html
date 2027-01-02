@@ -7,7 +7,7 @@
   <title>Gift shop | Arté</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <meta name="description"
-    content="Small gifts to remember your visit to Cyprus, inspired by nature and by art from around the world.">
+    content="Browse the collection online and discover your favorites in our museum souvenir shop.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/shop.css">
 </head>
 
-<body id="top">
+<body>
   <!-- Skip link -->
   <a class="skip-link" href="#main">Skip to content</a>
   <!-- Header -->
@@ -50,7 +50,8 @@
   </header>
 
   <!-- Full menu with all pages -->
-  <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="All pages" hidden>
+  <div class="site-menu" id="site-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="All pages"
+    hidden>
     <div class="wrap">
       <div class="site-menu-top">
         <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true">
@@ -117,11 +118,13 @@
 
   <!-- Main content -->
   <main id="main" class="visit">
-    <section class="about-head">
+    <section class="about-head" data-visit-hero>
       <div class="wrap">
         <p class="breadcrumb"><a href="index.html">Home</a> / Visit</p>
-        <h1>Gift shop</h1>
-        <p>Small gifts to remember your visit to Cyprus, inspired by nature and by art from around the world.</p>
+        <div data-visit-hero-text>
+          <h1>Gift shop</h1>
+          <p data-visit-hero-intro>Browse the collection online and discover your favorites in our museum gift shop.</p>
+        </div>
       </div>
     </section>
     <div class="wrap">
@@ -135,14 +138,13 @@
             <a class="nav-link" href="hours-prices.html">Opening hours &amp; prices</a>
             <a class="nav-link" href="exhibitions.html">Exhibitions</a>
             <a class="nav-link" href="gift-shop.html" aria-current="page">Gift shop</a>
-            <a class="nav-link" href="shopping-bag.html">Shopping bag</a>
             <a class="nav-link" href="contact.html">Contact</a>
           </div>
         </div>
       </nav>
 
       <section id="souvenirs" aria-labelledby="collection-title">
-        <div class="shop-intro">
+        <div class="shop-intro" data-visit-reveal data-reveal-stagger>
           <div>
             <h2 id="collection-title">Take a little Art home</h2>
             <p>Find a bookmark for your next chapter, a sculpture for your shelf or a cup for your morning tea.</p>
@@ -151,310 +153,282 @@
           <img src="images/shop/autumn-miniatures.jpg" alt="Two tiny landscapes in ornate gold frames">
         </div>
         <p>Sample prices in euros and Turkish lira (TL) · Available at the museum shop</p>
-        <span id="bag-status" class="visually-hidden" role="status"></span>
-        <div class="shop-controls" id="shop-controls" hidden>
-          <div class="shop-views" role="group" aria-label="Gift shop view">
-            <button type="button" class="btn" aria-pressed="true" data-shop-view="all">All gifts</button>
-            <button type="button" class="btn" aria-pressed="false" data-shop-view="favorites">Favorites</button>
-          </div>
-          <label for="gift-search">Search gifts
-            <input id="gift-search" type="search" placeholder="Search by name or keyword">
-          </label>
-          <label for="gift-category">Category
-            <select id="gift-category">
-              <option value="">All categories</option>
-            </select>
-          </label>
+        <div class="filters" role="group" aria-label="Filter souvenirs">
+          <button type="button" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" data-filter="Sculpture" aria-pressed="false">Sculpture</button>
+          <button type="button" data-filter="Decor" aria-pressed="false">Decor</button>
+          <button type="button" data-filter="Bookmarks" aria-pressed="false">Bookmarks</button>
+          <button type="button" data-filter="Tableware" aria-pressed="false">Tableware</button>
+          <button type="button" data-filter="Lighting" aria-pressed="false">Lighting</button>
+          <button type="button" data-filter="Accessories" aria-pressed="false">Accessories</button>
+          <button type="button" data-filter="Favorites" aria-pressed="false">Favorites (0)</button>
         </div>
-        <h2 id="favorites-heading" hidden>Favorites</h2>
-        <p id="gift-results" role="status" hidden></p>
-        <section class="shop-category" aria-labelledby="gift-accessories" data-category="Accessories">
-          <h3 id="gift-accessories">Accessories</h3>
-          <ul class="shop-list">
-            <li data-name="Roman numeral pocket watch">
-              <button type="button" class="photo" aria-label="Enlarge Roman numeral pocket watch">
-                <img src="images/shop/roman-numeral-pocket-watch.jpg" alt="Roman numeral pocket watch" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Roman numeral pocket watch</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Roman numeral pocket watch">♡</button>
-              </div>
-              <small>Accessories · Vintage style</small>
-            </li>
-            <li data-name="Pearl and green stone ring">
-              <button type="button" class="photo" aria-label="Enlarge Pearl and green stone ring">
-                <img src="images/shop/pearl-and-green-stone-ring.jpg" alt="Pearl and green stone ring" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Pearl and green stone ring</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Pearl and green stone ring">♡</button>
-              </div>
-              <small>Accessories · Jewelry</small>
-            </li>
-            <li data-name="Floral band ring">
-              <button type="button" class="photo" aria-label="Enlarge Floral band ring">
-                <img src="images/shop/floral-band-ring.jpg" alt="Floral band ring" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Floral band ring</h4>
-                <button type="button" class="save-item" aria-pressed="false" aria-label="Save Floral band ring">♡</button>
-              </div>
-              <small>Accessories · Jewelry</small>
-            </li>
-            <li data-name="Butterfly blossom ring">
-              <button type="button" class="photo" aria-label="Enlarge Butterfly blossom ring">
-                <img src="images/shop/butterfly-blossom-ring.jpg" alt="Butterfly blossom ring" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Butterfly blossom ring</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Butterfly blossom ring">♡</button>
-              </div>
-              <small>Accessories · Jewelry</small>
-            </li>
-          </ul>
-        </section>
-        <section class="shop-category" aria-labelledby="gift-bookmarks" data-category="Bookmarks">
-          <h3 id="gift-bookmarks">Bookmarks</h3>
-          <ul class="shop-list">
-            <li data-name="Wildflower bookmarks">
-              <button type="button" class="photo" aria-label="Enlarge Wildflower bookmarks">
-                <img src="images/shop/wildflower-bookmarks.jpg" alt="Wildflower bookmarks" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Wildflower bookmarks</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Wildflower bookmarks">♡</button>
-              </div>
-              <small>Bookmarks · Pressed flowers</small>
-            </li>
-            <li data-name="Golden charm bookmark">
-              <button type="button" class="photo" aria-label="Enlarge Golden charm bookmark">
-                <img src="images/shop/golden-charm-bookmark.jpg" alt="Golden charm bookmark" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Golden charm bookmark</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Golden charm bookmark">♡</button>
-              </div>
-              <small>Bookmarks · Floral</small>
-            </li>
-            <li data-name="Fern garden bookmarks">
-              <button type="button" class="photo" aria-label="Enlarge Fern garden bookmarks">
-                <img src="images/shop/fern-garden-bookmarks.jpg" alt="Fern garden bookmarks" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Fern garden bookmarks</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Fern garden bookmarks">♡</button>
-              </div>
-              <small>Bookmarks · Botanical</small>
-            </li>
-          </ul>
-        </section>
-        <section class="shop-category" aria-labelledby="gift-decor" data-category="Decor">
-          <h3 id="gift-decor">Decor</h3>
-          <ul class="shop-list">
-            <li data-name="Rose keepsake box">
-              <button type="button" class="photo" aria-label="Enlarge Rose keepsake box">
-                <img src="images/shop/rose-keepsake-box.jpg" alt="Rose keepsake box" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Rose keepsake box</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Rose keepsake box">♡</button>
-              </div>
-              <small>Decor · Storage</small>
-            </li>
-            <li data-name="Miniature cello">
-              <button type="button" class="photo" aria-label="Enlarge Miniature cello">
-                <img src="images/shop/miniature-cello.jpg" alt="Miniature cello" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Miniature cello</h4>
-                <button type="button" class="save-item" aria-pressed="false" aria-label="Save Miniature cello">♡</button>
-              </div>
-              <small>Decor · Music</small>
-            </li>
-            <li data-name="Autumn miniatures">
-              <button type="button" class="photo" aria-label="Enlarge Autumn miniatures">
-                <img src="images/shop/autumn-miniatures.jpg" alt="Autumn miniatures" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Autumn miniatures</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Autumn miniatures">♡</button>
-              </div>
-              <small>Decor · Framed art</small>
-            </li>
-            <li data-name="Gilded treasure chest">
-              <button type="button" class="photo" aria-label="Enlarge Gilded treasure chest">
-                <img src="images/shop/gilded-treasure-chest.jpg" alt="Gilded treasure chest" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Gilded treasure chest</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Gilded treasure chest">♡</button>
-              </div>
-              <small>Decor · Keepsake box</small>
-            </li>
-            <li data-name="Candlelight miniature">
-              <button type="button" class="photo" aria-label="Enlarge Candlelight miniature">
-                <img src="images/shop/candlelight-miniature.jpg" alt="Candlelight miniature" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Candlelight miniature</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Candlelight miniature">♡</button>
-              </div>
-              <small>Decor · Framed art</small>
-            </li>
-            <li data-name="Ferris wheel miniature">
-              <button type="button" class="photo" aria-label="Enlarge Ferris wheel miniature">
-                <img src="images/shop/ferris-wheel-miniature.jpg" alt="Ferris wheel miniature" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Ferris wheel miniature</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Ferris wheel miniature">♡</button>
-              </div>
-              <small>Decor · Fairground</small>
-            </li>
-            <li data-name="Swing carousel miniature">
-              <button type="button" class="photo" aria-label="Enlarge Swing carousel miniature">
-                <img src="images/shop/swing-carousel-miniature.jpg" alt="Swing carousel miniature" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Swing carousel miniature</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Swing carousel miniature">♡</button>
-              </div>
-              <small>Decor · Fairground</small>
-            </li>
-          </ul>
-        </section>
-        <section class="shop-category" aria-labelledby="gift-lighting" data-category="Lighting">
-          <h3 id="gift-lighting">Lighting</h3>
-          <ul class="shop-list">
-            <li data-name="Enchanted garden lamp">
-              <button type="button" class="photo" aria-label="Enlarge Enchanted garden lamp">
-                <img src="images/shop/enchanted-garden-lamp.jpg" alt="Enchanted garden lamp" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Enchanted garden lamp</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Enchanted garden lamp">♡</button>
-              </div>
-              <small>Lighting · Botanical</small>
-            </li>
-            <li data-name="Crimson petal lamp">
-              <button type="button" class="photo" aria-label="Enlarge Crimson petal lamp">
-                <img src="images/shop/crimson-petal-lamp.jpg" alt="Crimson petal lamp" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Crimson petal lamp</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Crimson petal lamp">♡</button>
-              </div>
-              <small>Lighting · Floral</small>
-            </li>
-            <li data-name="Bluebell pendant">
-              <button type="button" class="photo" aria-label="Enlarge Bluebell pendant">
-                <img src="images/shop/bluebell-pendant.jpg" alt="Bluebell pendant" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Bluebell pendant</h4>
-                <button type="button" class="save-item" aria-pressed="false" aria-label="Save Bluebell pendant">♡</button>
-              </div>
-              <small>Lighting · Floral</small>
-            </li>
-          </ul>
-        </section>
-        <section class="shop-category" aria-labelledby="gift-sculpture" data-category="Sculpture">
-          <h3 id="gift-sculpture">Sculpture</h3>
-          <ul class="shop-list">
-            <li data-name="Seated Spartan">
-              <button type="button" class="photo" aria-label="Enlarge Seated Spartan">
-                <img src="images/shop/seated-spartan.jpg" alt="Seated Spartan" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Seated Spartan</h4>
-                <button type="button" class="save-item" aria-pressed="false" aria-label="Save Seated Spartan">♡</button>
-              </div>
-              <small>Sculpture · Bookshelf</small>
-            </li>
-            <li data-name="Atlas and the globe">
-              <button type="button" class="photo" aria-label="Enlarge Atlas and the globe">
-                <img src="images/shop/atlas-and-the-globe.jpg" alt="Atlas and the globe" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Atlas and the globe</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Atlas and the globe">♡</button>
-              </div>
-              <small>Sculpture · Classical</small>
-            </li>
-            <li data-name="Sophocles bust">
-              <button type="button" class="photo" aria-label="Enlarge Sophocles bust">
-                <img src="images/shop/sophocles-bust.jpg" alt="Sophocles bust" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Sophocles bust</h4>
-                <button type="button" class="save-item" aria-pressed="false" aria-label="Save Sophocles bust">♡</button>
-              </div>
-              <small>Sculpture · Classical</small>
-            </li>
-          </ul>
-        </section>
-        <section class="shop-category" aria-labelledby="gift-tableware" data-category="Tableware">
-          <h3 id="gift-tableware">Tableware</h3>
-          <ul class="shop-list">
-            <li data-name="Starry night teacup">
-              <button type="button" class="photo" aria-label="Enlarge Starry night teacup">
-                <img src="images/shop/starry-night-teacup.jpg" alt="Starry night teacup" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Starry night teacup</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Starry night teacup">♡</button>
-              </div>
-              <small>Tableware · Art inspired</small>
-            </li>
-            <li data-name="Ionic column mug">
-              <button type="button" class="photo" aria-label="Enlarge Ionic column mug">
-                <img src="images/shop/ionic-column-mug.jpg" alt="Ionic column mug" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Ionic column mug</h4>
-                <button type="button" class="save-item" aria-pressed="false" aria-label="Save Ionic column mug">♡</button>
-              </div>
-              <small>Tableware · Classical</small>
-            </li>
-            <li data-name="Woodland teacups">
-              <button type="button" class="photo" aria-label="Enlarge Woodland teacups">
-                <img src="images/shop/woodland-teacups.jpg" alt="Woodland teacups" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Woodland teacups</h4>
-                <button type="button" class="save-item" aria-pressed="false" aria-label="Save Woodland teacups">♡</button>
-              </div>
-              <small>Tableware · Landscape</small>
-            </li>
-            <li data-name="Olive garden teapot">
-              <button type="button" class="photo" aria-label="Enlarge Olive garden teapot">
-                <img src="images/shop/olive-garden-teapot.jpg" alt="Olive garden teapot" loading="lazy">
-              </button>
-              <div class="item-info">
-                <h4>Olive garden teapot</h4>
-                <button type="button" class="save-item" aria-pressed="false"
-                  aria-label="Save Olive garden teapot">♡</button>
-              </div>
-              <small>Tableware · Botanical</small>
-            </li>
-          </ul>
-        </section>
+        <div class="shop-tools">
+          <a class="btn" href="shopping-bag.html" id="bag-link">Shopping bag (0)</a>
+          <span id="bag-status" class="visually-hidden" role="status"></span>
+          <span id="item-count" role="status">24 items</span>
+          <input type="search" aria-label="Search gifts and tags" placeholder="Search gifts and tags">
+        </div>
+        <ul class="shop-list">
+          <li data-group="Tableware" data-name="Starry night teacup">
+            <button type="button" class="photo" aria-label="Enlarge Starry night teacup">
+              <img src="images/shop/starry-night-teacup.jpg" alt="Starry night teacup" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Starry night teacup</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Starry night teacup">♡</button>
+            </div>
+            <small>Tableware · Art inspired</small>
+          </li>
+          <li data-group="Sculpture" data-name="Seated Spartan">
+            <button type="button" class="photo" aria-label="Enlarge Seated Spartan">
+              <img src="images/shop/seated-spartan.jpg" alt="Seated Spartan" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Seated Spartan</h3>
+              <button type="button" class="save-item" aria-pressed="false" aria-label="Save Seated Spartan">♡</button>
+            </div>
+            <small>Sculpture · Bookshelf</small>
+          </li>
+          <li data-group="Bookmarks" data-name="Wildflower bookmarks">
+            <button type="button" class="photo" aria-label="Enlarge Wildflower bookmarks">
+              <img src="images/shop/wildflower-bookmarks.jpg" alt="Wildflower bookmarks" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Wildflower bookmarks</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Wildflower bookmarks">♡</button>
+            </div>
+            <small>Bookmarks · Pressed flowers</small>
+          </li>
+          <li data-group="Lighting" data-name="Enchanted garden lamp">
+            <button type="button" class="photo" aria-label="Enlarge Enchanted garden lamp">
+              <img src="images/shop/enchanted-garden-lamp.jpg" alt="Enchanted garden lamp" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Enchanted garden lamp</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Enchanted garden lamp">♡</button>
+            </div>
+            <small>Lighting · Botanical</small>
+          </li>
+          <li data-group="Tableware" data-name="Ionic column mug">
+            <button type="button" class="photo" aria-label="Enlarge Ionic column mug">
+              <img src="images/shop/ionic-column-mug.jpg" alt="Ionic column mug" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Ionic column mug</h3>
+              <button type="button" class="save-item" aria-pressed="false" aria-label="Save Ionic column mug">♡</button>
+            </div>
+            <small>Tableware · Classical</small>
+          </li>
+          <li data-group="Lighting" data-name="Crimson petal lamp">
+            <button type="button" class="photo" aria-label="Enlarge Crimson petal lamp">
+              <img src="images/shop/crimson-petal-lamp.jpg" alt="Crimson petal lamp" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Crimson petal lamp</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Crimson petal lamp">♡</button>
+            </div>
+            <small>Lighting · Floral</small>
+          </li>
+          <li data-group="Sculpture" data-name="Atlas and the globe">
+            <button type="button" class="photo" aria-label="Enlarge Atlas and the globe">
+              <img src="images/shop/atlas-and-the-globe.jpg" alt="Atlas and the globe" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Atlas and the globe</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Atlas and the globe">♡</button>
+            </div>
+            <small>Sculpture · Classical</small>
+          </li>
+          <li data-group="Decor" data-name="Rose keepsake box">
+            <button type="button" class="photo" aria-label="Enlarge Rose keepsake box">
+              <img src="images/shop/rose-keepsake-box.jpg" alt="Rose keepsake box" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Rose keepsake box</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Rose keepsake box">♡</button>
+            </div>
+            <small>Decor · Storage</small>
+          </li>
+          <li data-group="Tableware" data-name="Woodland teacups">
+            <button type="button" class="photo" aria-label="Enlarge Woodland teacups">
+              <img src="images/shop/woodland-teacups.jpg" alt="Woodland teacups" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Woodland teacups</h3>
+              <button type="button" class="save-item" aria-pressed="false" aria-label="Save Woodland teacups">♡</button>
+            </div>
+            <small>Tableware · Landscape</small>
+          </li>
+          <li data-group="Bookmarks" data-name="Golden charm bookmark">
+            <button type="button" class="photo" aria-label="Enlarge Golden charm bookmark">
+              <img src="images/shop/golden-charm-bookmark.jpg" alt="Golden charm bookmark" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Golden charm bookmark</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Golden charm bookmark">♡</button>
+            </div>
+            <small>Bookmarks · Floral</small>
+          </li>
+          <li data-group="Decor" data-name="Miniature cello">
+            <button type="button" class="photo" aria-label="Enlarge Miniature cello">
+              <img src="images/shop/miniature-cello.jpg" alt="Miniature cello" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Miniature cello</h3>
+              <button type="button" class="save-item" aria-pressed="false" aria-label="Save Miniature cello">♡</button>
+            </div>
+            <small>Decor · Music</small>
+          </li>
+          <li data-group="Sculpture" data-name="Sophocles bust">
+            <button type="button" class="photo" aria-label="Enlarge Sophocles bust">
+              <img src="images/shop/sophocles-bust.jpg" alt="Sophocles bust" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Sophocles bust</h3>
+              <button type="button" class="save-item" aria-pressed="false" aria-label="Save Sophocles bust">♡</button>
+            </div>
+            <small>Sculpture · Classical</small>
+          </li>
+          <li data-group="Accessories" data-name="Roman numeral pocket watch">
+            <button type="button" class="photo" aria-label="Enlarge Roman numeral pocket watch">
+              <img src="images/shop/roman-numeral-pocket-watch.jpg" alt="Roman numeral pocket watch" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Roman numeral pocket watch</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Roman numeral pocket watch">♡</button>
+            </div>
+            <small>Accessories · Vintage style</small>
+          </li>
+          <li data-group="Lighting" data-name="Bluebell pendant">
+            <button type="button" class="photo" aria-label="Enlarge Bluebell pendant">
+              <img src="images/shop/bluebell-pendant.jpg" alt="Bluebell pendant" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Bluebell pendant</h3>
+              <button type="button" class="save-item" aria-pressed="false" aria-label="Save Bluebell pendant">♡</button>
+            </div>
+            <small>Lighting · Floral</small>
+          </li>
+          <li data-group="Tableware" data-name="Olive garden teapot">
+            <button type="button" class="photo" aria-label="Enlarge Olive garden teapot">
+              <img src="images/shop/olive-garden-teapot.jpg" alt="Olive garden teapot" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Olive garden teapot</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Olive garden teapot">♡</button>
+            </div>
+            <small>Tableware · Botanical</small>
+          </li>
+          <li data-group="Decor" data-name="Autumn miniatures">
+            <button type="button" class="photo" aria-label="Enlarge Autumn miniatures">
+              <img src="images/shop/autumn-miniatures.jpg" alt="Autumn miniatures" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Autumn miniatures</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Autumn miniatures">♡</button>
+            </div>
+            <small>Decor · Framed art</small>
+          </li>
+          <li data-group="Bookmarks" data-name="Fern garden bookmarks">
+            <button type="button" class="photo" aria-label="Enlarge Fern garden bookmarks">
+              <img src="images/shop/fern-garden-bookmarks.jpg" alt="Fern garden bookmarks" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Fern garden bookmarks</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Fern garden bookmarks">♡</button>
+            </div>
+            <small>Bookmarks · Botanical</small>
+          </li>
+          <li data-group="Decor" data-name="Gilded treasure chest">
+            <button type="button" class="photo" aria-label="Enlarge Gilded treasure chest">
+              <img src="images/shop/gilded-treasure-chest.jpg" alt="Gilded treasure chest" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Gilded treasure chest</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Gilded treasure chest">♡</button>
+            </div>
+            <small>Decor · Keepsake box</small>
+          </li>
+          <li data-group="Decor" data-name="Candlelight miniature">
+            <button type="button" class="photo" aria-label="Enlarge Candlelight miniature">
+              <img src="images/shop/candlelight-miniature.jpg" alt="Candlelight miniature" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Candlelight miniature</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Candlelight miniature">♡</button>
+            </div>
+            <small>Decor · Framed art</small>
+          </li>
+          <li data-group="Decor" data-name="Ferris wheel miniature">
+            <button type="button" class="photo" aria-label="Enlarge Ferris wheel miniature">
+              <img src="images/shop/ferris-wheel-miniature.jpg" alt="Ferris wheel miniature" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Ferris wheel miniature</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Ferris wheel miniature">♡</button>
+            </div>
+            <small>Decor · Fairground</small>
+          </li>
+          <li data-group="Accessories" data-name="Pearl and green stone ring">
+            <button type="button" class="photo" aria-label="Enlarge Pearl and green stone ring">
+              <img src="images/shop/pearl-and-green-stone-ring.jpg" alt="Pearl and green stone ring" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Pearl and green stone ring</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Pearl and green stone ring">♡</button>
+            </div>
+            <small>Accessories · Jewelry</small>
+          </li>
+          <li data-group="Accessories" data-name="Floral band ring">
+            <button type="button" class="photo" aria-label="Enlarge Floral band ring">
+              <img src="images/shop/floral-band-ring.jpg" alt="Floral band ring" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Floral band ring</h3>
+              <button type="button" class="save-item" aria-pressed="false" aria-label="Save Floral band ring">♡</button>
+            </div>
+            <small>Accessories · Jewelry</small>
+          </li>
+          <li data-group="Decor" data-name="Swing carousel miniature">
+            <button type="button" class="photo" aria-label="Enlarge Swing carousel miniature">
+              <img src="images/shop/swing-carousel-miniature.jpg" alt="Swing carousel miniature" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Swing carousel miniature</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Swing carousel miniature">♡</button>
+            </div>
+            <small>Decor · Fairground</small>
+          </li>
+          <li data-group="Accessories" data-name="Butterfly blossom ring">
+            <button type="button" class="photo" aria-label="Enlarge Butterfly blossom ring">
+              <img src="images/shop/butterfly-blossom-ring.jpg" alt="Butterfly blossom ring" loading="lazy">
+            </button>
+            <div class="item-info">
+              <h3>Butterfly blossom ring</h3>
+              <button type="button" class="save-item" aria-pressed="false"
+                aria-label="Save Butterfly blossom ring">♡</button>
+            </div>
+            <small>Accessories · Jewelry</small>
+          </li>
+        </ul>
+        <p id="no-items" hidden></p>
         <section class="orders mt-4">
           <h3>Saved orders</h3>
           <div id="orders"></div>
@@ -531,13 +505,17 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="js/visit-transition.js"></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
   <script src="js/catalog.js"></script>
   <script src="js/orders.js"></script>
   <script src="js/shopping-bag.js"></script>
   <script src="js/shop.js"></script>
-  <script defer src="js/visit-motion.js"></script>
 </body>
 
 </html>

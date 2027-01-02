@@ -50,7 +50,7 @@
   </header>
 
   <!-- Full menu with all pages -->
-  <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="All pages" hidden>
+  <div class="site-menu" id="site-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="All pages" hidden>
     <div class="wrap">
       <div class="site-menu-top">
         <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true">
@@ -117,15 +117,17 @@
 
   <!-- Main content -->
   <main id="main" class="visit">
-    <section class="about-head">
+    <section class="about-head" data-visit-hero>
       <div class="wrap">
         <p class="breadcrumb"><a href="index.html">Home</a> / <a href="gift-shop.html">Gift shop</a></p>
-        <h1>Shopping bag &amp; checkout</h1>
+        <div data-visit-hero-text>
+          <h1>Shopping bag &amp; checkout</h1>
+        </div>
       </div>
     </section>
     <div class="wrap">
       <p class="checkout-demo mt-4">Demo checkout. No money is charged and no order is sent to the shop.</p>
-      <div class="v-grid checkout-grid">
+      <div class="v-grid checkout-grid" data-visit-reveal data-reveal-stagger>
         <article id="bag" aria-labelledby="bag-title">
           <h2 id="bag-title" tabindex="-1">Items in your bag</h2>
           <ul id="bag-items" class="bag-items"></ul>
@@ -139,20 +141,48 @@
         <article class="checkout-payment">
           <div id="checkout-form">
             <h2>Payment</h2>
-            <p>Collect your order at the museum souvenir shop.</p>
+            <p>Choose where to receive your order and how to pay.</p>
             <form id="payment">
+              <fieldset id="delivery-details" class="delivery-details">
+                <legend>Delivery details</legend>
+                <div class="delivery-name-grid">
+                  <label for="delivery-first-name">First name
+                    <input id="delivery-first-name" name="firstName" type="text"
+                      autocomplete="given-name" maxlength="80" pattern=".*\S.*" required>
+                  </label>
+                  <label for="delivery-last-name">Last name
+                    <input id="delivery-last-name" name="lastName" type="text"
+                      autocomplete="family-name" maxlength="80" pattern=".*\S.*" required>
+                  </label>
+                </div>
+                <label for="delivery-location">Delivery location
+                  <select id="delivery-location" name="deliveryLocation" required>
+                    <option value="" selected disabled>Choose a delivery location</option>
+                    <option value="home">Home</option>
+                    <option value="work">Workplace</option>
+                    <option value="pickup">Museum pickup</option>
+                  </select>
+                </label>
+                <div>
+                  <label for="delivery-address">Delivery address
+                    <textarea id="delivery-address" name="address" autocomplete="street-address"
+                      rows="3" maxlength="500" aria-describedby="delivery-address-hint" required></textarea>
+                  </label>
+                  <small id="delivery-address-hint">Include the street, building number, city and postal code.</small>
+                </div>
+              </fieldset>
               <fieldset id="payment-methods" class="payment-methods" disabled>
                 <legend>Payment method</legend>
                 <label class="payment-option">
-                  <input type="radio" name="method" value="pickup" checked>
-                  <span><strong>Pay at pickup</strong><small>Pay when you collect your order.</small></span>
+                  <input type="radio" name="method" value="pickup">
+                  <span><strong>Pay at pickup</strong><small>Collect and pay at the museum souvenir shop.</small></span>
                 </label>
                 <label class="payment-option">
-                  <input type="radio" name="method" value="card">
+                  <input type="radio" name="method" value="card" checked>
                   <span><strong>Credit or debit card</strong><small>Enter sample card details to complete a demo payment.</small></span>
                 </label>
               </fieldset>
-              <button type="submit" class="btn" disabled>Place demo pickup order</button>
+              <button type="submit" class="btn" disabled>Place demo order</button>
             </form>
           </div>
           <dialog id="card-review" aria-labelledby="card-review-heading" aria-describedby="card-review-note">
@@ -192,6 +222,7 @@
           <section id="confirmation" aria-labelledby="confirmation-heading" hidden>
             <h2 id="confirmation-heading" tabindex="-1">Order confirmed</h2>
             <p>Order reference <strong id="order-reference"></strong></p>
+            <p id="confirmation-delivery"></p>
             <p id="confirmation-payment"></p>
             <a class="btn" href="gift-shop.html#souvenirs">Continue browsing</a>
           </section>
@@ -266,13 +297,17 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="js/visit-transition.js"></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
   <script src="js/catalog.js"></script>
   <script src="js/shopping-bag.js"></script>
   <script src="js/orders.js"></script>
   <script src="js/payment.js"></script>
-  <script defer src="js/visit-motion.js"></script>
 </body>
 
 </html>

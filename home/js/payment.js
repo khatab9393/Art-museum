@@ -1,5 +1,8 @@
 const payment = document.querySelector('#payment')
 const formPanel = document.querySelector('#checkout-form')
+const deliveryDetails = document.querySelector('#delivery-details')
+const deliveryLocation = payment.elements.deliveryLocation
+const deliveryAddress = payment.elements.address
 const methods = document.querySelector('#payment-methods')
 const submitOrder = payment.querySelector('[type=submit]')
 const feedback = document.querySelector('#feedback')
@@ -20,11 +23,17 @@ function showFeedback(message, state = '') {
 }
 
 function updatePaymentControls() {
+  const pickup = deliveryLocation.value === 'pickup'
+  deliveryDetails.disabled = processing
+  deliveryAddress.closest('div').hidden = pickup
+  deliveryAddress.disabled = pickup
+  deliveryAddress.required = !pickup
+
   const card = payment.elements.method.value === 'card'
   methods.disabled = submitOrder.disabled = processing || !total
   submitOrder.textContent = processing
     ? 'Processing…'
-    : card && total ? 'Enter card details' : 'Place demo pickup order'
+    : card && total ? 'Enter card details' : 'Place demo order'
 }
 
 function review(state = shoppingBag.read()) {
@@ -34,14 +43,29 @@ function review(state = shoppingBag.read()) {
   updatePaymentControls()
 }
 
-payment.onchange = () => {
+payment.onchange = event => {
+  if (event.target.name === 'method' && event.target.value === 'pickup') {
+    deliveryLocation.value = 'pickup'
+  }
+  if (event.target === deliveryLocation && deliveryLocation.value !== 'pickup') {
+    payment.elements.method.value = 'card'
+  }
+  if (deliveryLocation.value === 'pickup') deliveryAddress.setCustomValidity('')
   showFeedback('')
   updatePaymentControls()
 }
 
+deliveryAddress.oninput = () => deliveryAddress.setCustomValidity('')
+
 payment.onsubmit = event => {
   event.preventDefault()
   if (processing || !total) return
+
+  if (!deliveryAddress.disabled && !deliveryAddress.value.trim()) {
+    deliveryAddress.setCustomValidity('Enter a delivery address.')
+    deliveryAddress.reportValidity()
+    return
+  }
 
   if (payment.elements.method.value === 'card') {
     refreshCheckout()
@@ -94,6 +118,10 @@ window.addEventListener('pagehide', () => {
 
 async function finishOrder(card) {
   if (processing || !total) return
+  const firstName = payment.elements.firstName.value.trim()
+  const lastName = payment.elements.lastName.value.trim()
+  const location = deliveryLocation.selectedOptions[0].text
+  const address = deliveryAddress.disabled ? '' : deliveryAddress.value.trim()
   processing = true
   updatePaymentControls()
   showFeedback(card ? 'Confirming demo payment…' : 'Saving your demo order…')
@@ -126,10 +154,13 @@ async function finishOrder(card) {
     formPanel.hidden = true
     confirmation.hidden = false
     document.querySelector('#order-reference').textContent = reference
+    document.querySelector('#confirmation-delivery').textContent =
+      firstName + ' ' + lastName + ' · ' + location + (address ? '\n' + address : '')
     document.querySelector('#confirmation-payment').textContent = card
       ? 'Demo card payment confirmed for ' + formatGiftPrice(total) + '. Amount charged: €0 · 0 TL.'
       : 'Amount due at pickup: ' + formatGiftPrice(total) + '.'
     showFeedback('')
+    payment.reset()
     shoppingBag.refresh()
     review()
     document.querySelector('#confirmation-heading').focus()

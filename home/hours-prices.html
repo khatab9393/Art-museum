@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Opening hours &amp; prices | Arté</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Check visiting hours and admission before heading to an exhibition.">
+  <meta name="description" content="Allow one to two hours for the galleries. Walk-ins are welcome.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -48,7 +48,8 @@
   </header>
 
   <!-- Full menu with all pages -->
-  <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="All pages" hidden>
+  <div class="site-menu" id="site-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="All pages"
+    hidden>
     <div class="wrap">
       <div class="site-menu-top">
         <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true">
@@ -75,7 +76,6 @@
             <li><a href="contact.html">Contact</a></li>
             <li><a href="exhibitions.html">Exhibitions</a></li>
             <li><a href="gift-shop.html">Gift shop</a></li>
-            <li><a href="shopping-bag.html">Shopping bag</a></li>
             <li><a href="hours-prices.html" aria-current="page">Opening hours &amp; prices</a></li>
           </ul>
         </section>
@@ -115,11 +115,13 @@
 
   <!-- Main content -->
   <main id="main" class="visit">
-    <section class="about-head">
+    <section class="about-head" data-visit-hero>
       <div class="wrap">
         <p class="breadcrumb"><a href="index.html">Home</a> / Visit</p>
-        <h1>Opening hours &amp; prices</h1>
-        <p>Check visiting hours and admission before heading to an exhibition.</p>
+        <div data-visit-hero-text>
+          <h1>Opening hours &amp; prices</h1>
+          <p data-visit-hero-intro>Allow one to two hours for the galleries. Walk-ins are welcome.</p>
+        </div>
       </div>
     </section>
     <div class="wrap">
@@ -133,13 +135,12 @@
             <a class="nav-link" href="hours-prices.html" aria-current="page">Opening hours &amp; prices</a>
             <a class="nav-link" href="exhibitions.html">Exhibitions</a>
             <a class="nav-link" href="gift-shop.html">Gift shop</a>
-            <a class="nav-link" href="shopping-bag.html">Shopping bag</a>
             <a class="nav-link" href="contact.html">Contact</a>
           </div>
         </div>
       </nav>
 
-      <div class="v-grid visit-hours-grid">
+      <div class="v-grid" data-visit-reveal data-reveal-stagger>
         <article>
           <h2>Opening hours</h2>
           <dl>
@@ -150,14 +151,13 @@
             <dt>Monday</dt>
             <dd>Closed</dd>
           </dl>
-          <p>Please take note of the exhibition and museum opening hours, and ensure you arrive at the venue at least 30
-            minutes in advance.</p>
+          <p>Last entry is 30 minutes before closing. Holiday hours vary by venue. Check the exhibition listing before
+            visiting.</p>
           <p>Thank you for your consideration.</p>
         </article>
         <article>
           <h2>Admission</h2>
-          <p>Admission is free for The Things We Leave Behind at Art Rooms and Gökhan Okur’s exhibition at GÜNSEL Art
-            Museum. Check prices for other exhibitions with each venue.</p>
+          <p>You can access current exhibitons and museums here.</p>
           <a class="btn" href="exhibitions.html">Choose an exhibition →</a>
         </article>
       </div>
@@ -225,9 +225,13 @@
   </footer>
 
 
+  <script src="js/visit-transition.js"></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
-  <script defer src="js/visit-motion.js"></script>
 </body>
 
 </html>
