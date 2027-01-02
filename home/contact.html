@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Arté</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Ask about our art from Cyprus and around the world, plan a school visit or get help with a booking.">
+  <meta name="description" content="Plan a school visit, ask about access or get help with a booking.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -48,7 +48,8 @@
   </header>
 
   <!-- Full menu -->
-  <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="All pages" hidden>
+  <div class="site-menu" id="site-menu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="All pages"
+    hidden>
     <div class="wrap">
       <div class="site-menu-top">
         <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true">
@@ -75,7 +76,6 @@
             <li><a href="contact.html" aria-current="page">Contact</a></li>
             <li><a href="exhibitions.html">Exhibitions</a></li>
             <li><a href="gift-shop.html">Gift shop</a></li>
-            <li><a href="shopping-bag.html">Shopping bag</a></li>
             <li><a href="hours-prices.html">Opening hours &amp; prices</a></li>
           </ul>
         </section>
@@ -115,11 +115,13 @@
 
   <!-- Main cont-->
   <main id="main" class="visit">
-    <section class="about-head">
+    <section class="about-head" data-visit-hero>
       <div class="wrap">
         <p class="breadcrumb"><a href="index.html">Home</a> / Visit</p>
-        <h1>Contact</h1>
-        <p>Ask about our art from Cyprus and around the world, plan a school visit or get help with a booking.</p>
+        <div data-visit-hero-text>
+          <h1>Contact</h1>
+          <p data-visit-hero-intro>Plan a visit, ask about access or get help with a booking.</p>
+        </div>
       </div>
     </section>
     <div class="wrap">
@@ -133,13 +135,12 @@
             <a class="nav-link" href="hours-prices.html">Opening hours &amp; prices</a>
             <a class="nav-link" href="exhibitions.html">Exhibitions</a>
             <a class="nav-link" href="gift-shop.html">Gift shop</a>
-            <a class="nav-link" href="shopping-bag.html">Shopping bag</a>
             <a class="nav-link" href="contact.html" aria-current="page">Contact</a>
           </div>
         </div>
       </nav>
 
-      <div class="v-grid">
+      <div class="v-grid" data-visit-reveal data-reveal-stagger>
         <article>
           <h2>Visitor desk</h2>
           <p>Find us inside the main entrance, beside the gift shop. Our team is available during <a
@@ -153,14 +154,17 @@
             <label class="form-label mb-0">Full name
               <input class="form-control" name="sender" autocomplete="name" maxlength="100" required pattern=".*\S.*">
             </label>
-            <label class="form-label mb-0">Message<textarea class="form-control" name="message" rows="5" required maxlength="800"></textarea></label>
+            <label class="form-label mb-0">Message<textarea class="form-control" name="message" rows="5" required
+                maxlength="800"></textarea></label>
             <div class="row g-2">
               <div class="col-12 col-sm-6">
                 <div class="d-flex flex-column gap-2 h-100 p-3 rounded-3" style="background:var(--wall)">
                   <button type="button" class="btn w-100" id="save-contact">Save draft</button>
                   <small>Keep a copy in this browser to finish later.</small>
                   <small id="draft-status" role="status"></small>
-                  <button type="button" id="forget-contact" class="bg-transparent border-0 text-reset text-decoration-underline" hidden>Delete saved copy</button>
+                  <button type="button" id="forget-contact"
+                    class="bg-transparent border-0 text-reset text-decoration-underline" hidden>Delete saved
+                    copy</button>
                 </div>
               </div>
               <div class="col-12 col-sm-6">
@@ -173,8 +177,8 @@
             </div>
             <div id="contact-preview-controls" hidden>
               <label class="d-inline-flex align-items-center gap-2">
-                <input id="contact-preview-toggle" class="form-check-input m-0 p-0" style="width:1em"
-                  type="checkbox" aria-controls="contact-preview">
+                <input id="contact-preview-toggle" class="form-check-input m-0 p-0" style="width:1em" type="checkbox"
+                  aria-controls="contact-preview">
                 Show message preview
               </label>
             </div>
@@ -247,9 +251,13 @@
   </footer>
 
 
+  <script src="js/visit-transition.js"></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/main.js"></script>
-  <script defer src="js/visit-motion.js"></script>
 </body>
 
 </html>

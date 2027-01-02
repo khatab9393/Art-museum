@@ -422,8 +422,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { background: var(--sunset-dark); } }
 .hero-text { max-width: 820px; }
 .hero h1 { font-size: clamp(2.9rem, 1.4rem + 5.4vw, 6.4rem); line-height: .96; margin-bottom: var(--space-4); color: var(--chocolate); }
-.hero h1 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-.hero h1 .word > span { display: inline-block; }
+:is(.hero, [data-visit-hero]) h1 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+:is(.hero, [data-visit-hero]) h1 .word > span { display: inline-block; }
 .hero-intro { font-size: var(--text-lg); color: #5A3A26; max-width: 42ch; margin-bottom: var(--space-5); }
 .hero .btn-quiet { color: var(--chocolate); border-color: var(--chocolate); }
 :root[data-theme="dark"] .hero h1, :root[data-theme="dark"] .hero-intro { color: #FBF1E3; }
