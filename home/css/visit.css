@@ -1,4 +1,16 @@
 .visit { padding-bottom: 5rem }
+.visit .about-head {
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+  background: linear-gradient(135deg, var(--wall), var(--plaster));
+  overflow: clip;
+}
+.visit .about-head h1 {
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -.05em;
+  margin-bottom: 1rem;
+}
+.visit .about-head h1 + p { max-width: 48ch; color: var(--ink-soft); }
 .visit nav { display:flex; flex-wrap:wrap; gap:1rem 2rem; padding:1.5rem 0; border-bottom:1px solid var(--line) }
 .visit nav a { font-weight:600 }
 .visit nav [aria-current], .visit article p a { color:var(--accent); text-decoration:underline; text-underline-offset:5px }
@@ -15,7 +27,12 @@
 .visit :is(select,input,textarea) { width:100%; min-width:0; font:inherit; border:1px solid var(--accent); border-radius:6px; background:var(--plaster); color:var(--ink); padding:.75rem }
 .visit .btn { background:var(--chocolate); color:var(--cream); padding:.85rem 1.25rem; border-radius:30px; cursor:pointer; justify-self:start; white-space:normal }
 .visit .btn:hover { background:#78401d }
-@media(max-width:760px){ .visit .v-grid {grid-template-columns:1fr} }
+@media(max-width:760px) {
+  .visit .v-grid:not(.visit-hours-grid) { grid-template-columns: 1fr; }
+  .visit-hours-grid { gap: .75rem; }
+  .visit-hours-grid > article { padding: clamp(.625rem, 3vw, 1rem); }
+  .visit-hours-grid dl { column-gap: .35rem; }
+}
 
 /* Keep Bootstrap navigation in the museum palette. */
 .site-header .navbar-nav .nav-link, .visit .navbar .nav-link { color:var(--ink) }
@@ -36,4 +53,9 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--wall);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .visit .v-grid > article { transition: border-color .25s, box-shadow .25s; }
+  .visit .v-grid > article:hover { border-color: var(--accent); box-shadow: 0 12px 30px #170f0929; }
 }
